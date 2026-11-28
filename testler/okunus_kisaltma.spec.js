@@ -49,7 +49,9 @@ const OZEL_AD = [
   /* 2026-11-14 haberleri: tayfölçer/teleskop/tarama/görev/kurum adları ve yerleşik yıldız sınıfı kısaltmaları */
   'DEIMOS ESCAPADE GMOS GNIRS GOTO HST KAIT LBV SOAR TNS UC ULA ULX',
   /* 2026-11-21 haberleri: gök cismi adları (AR Scorpii, GPM J0715) ve BepiColombo'nun X-ışını aleti */
-  'AR GPM MIXS'
+  'AR GPM MIXS',
+  /* 2026-11-28 haberleri: ABD Federal İletişim Komisyonu ve Hera'nın ısıl kızılötesi kamerası */
+  'FCC TIRI'
 ];
 /* 2. Türkçe kurum, kurum içi birim, yasa ve araç kısaltmaları (TÜBİTAK, TUA, RG = Resmî Gazete, BKK = Bakanlar Kurulu
       Kararı, TSİ = Türkiye saati …): Türkçe ses motoru Türkçe kısaltmayı harf adlarıyla doğru okur. */

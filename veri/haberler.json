@@ -1,6 +1,446 @@
 {
- "guncelleme": "2026-11-21",
+ "guncelleme": "2026-11-28",
  "haberler": [
+  {
+   "id": "2026-11-26-eso-milyon-uydu-veri-merkezi",
+   "tarih": "2026-11-26",
+   "eklenme": "2026-11-28",
+   "tur": "haber",
+   "baslik": "ABD, SpaceX'in bir milyon uyduluk veri merkezi ağına izin verdi; ESO gökyüzü için uyarıyor",
+   "ozet": [
+    "ABD'nin iletişim düzenleyicisi Federal İletişim Komisyonu (FCC), 25 Kasım 2026'da SpaceX'e \"Starmind\" adlı, en çok bir milyon uydudan oluşacak bir uydu ağı (uzay sektöründe böyle ağlara İngilizce \"constellation\", yani \"takımyıldız\" deniyor; gökteki takımyıldızlarla ilgisi yok) için izin verdi. Bu uydular yörüngede veri merkezi, yani büyük ölçekli bilgisayar tesisi olarak çalışacak. Avrupa Güney Gözlemevi (ESO) ertesi gün yayımladığı açıklamada, kararın gökbilim için \"derin sonuçları\" olacağını ve gece gökyüzünü herkes için temelden değiştireceğini söyledi.",
+    "FCC'nin karar belgesine göre izin koşullara bağlı ve kısmi. Uydular 500 ile 1.002 kilometre arasındaki yüksekliklerde, her biri 50 km kalınlığında katmanlara (\"yörünge kabukları\") yerleşecek; bu bölge alçak Dünya yörüngesi diye adlandırılır. FCC'nin yetkisi radyo iletişimiyle sınırlı olduğundan izin, uyduların yalnızca arıza ve acil durumlarda kullanacağı yedek bir radyo bağlantısını kapsıyor: 18,8–19,3 ve 28,6–29,1 gigahertz bantlarında, başka hiçbir sisteme parazit yapmamak koşuluyla. SpaceX'e göre uydular asıl olarak radyo yerine ışıkla çalışan (optik) bağlantılarla Starlink uydularıyla haberleşecek. Takvim de belirlendi: İlk uydu en geç 25 Kasım 2033'te çalışıyor olmalı, uyduların yüzde 10'u 2035'e, yarısı 2038'e, tamamı 2040'a kadar yörüngede olmalı. 600 kilometrenin üstündeki uyduların görev sonunda atmosfere sokulmak yerine başka yörüngelere gönderilmesi isteği ise ertelendi; SpaceX bu uydulardan önce yeni başvuru yapmak zorunda.",
+    "FCC kararı \"kamu yararına\" buluyor: Belgeye göre izin, SpaceX'in yeni bir teknolojiye öncülük etmesini sağlayacak ve ABD'nin uzay ile yapay zekâdaki liderliğini güçlendirecek. FCC Başkanı Brendan Carr, kararın bilgisayar altyapısı için \"cesur yeni bir ufuk\" açtığını söyledi. Amazon'un Kuiper şirketi, Viasat ve Amerikan Astronomi Derneği'nin (AAS) başvurunun reddedilmesini isteyen dilekçeleri kabul edilmedi. FCC, kendi kurallarının görünür ışıkla yapılan gökbilimi korumayı kapsamadığını, SpaceX'in ABD Ulusal Bilim Vakfı (NSF) ile eşgüdüm sözünün kaygıları gidermeye yettiğini yazdı. AAS'nin uyduların yayacağı atık ısının kızılötesi gözlemleri bozabileceği itirazını yetki alanı dışında saydı. Uyduların atmosferde yanarken havaya etkisi kaygılarını ise \"spekülatif\" buldu. Uzay çöpü konusunda 600 kilometrenin altındaki uydular için planın kurallara uyduğunu belirtti. SpaceX, uyduları denetimli biçimde okyanus üzerine indireceğini ve her uydunun atmosferde tümüyle yanacağını taahhüt ediyor.",
+    "ESO'nun Genel Direktörü Andreas Kaufer, bu etkileri kapsamlı bir teknik çalışmayla gösterdiklerini ve FCC'ye bildirdiklerini, dünyanın başka kuruluşlarının da aynısını yaptığını hatırlattı. Kaufer'e göre bu onay, sınırların çok ötesine uzanan ve herkesin ortak malı olan gökyüzünü etkileyen işleri değerlendirecek uluslararası düzeneklere acil ihtiyaç olduğunu gösteriyor. ESO bu yanıtı İngiltere Kraliyet Astronomi Derneği ve Uluslararası Astronomi Birliği ile birlikte hazırlamıştı.",
+    "ESO'nun kaygısı şu: Güneş ışığını yansıtan uydular, uzak galaksilerden çok daha parlaktır ve bir teleskobun görüş alanından geçtiklerinde fotoğrafın üzerinde parlak bir çizgi, yani \"uydu izi\" bırakırlar. ESO, SpaceX dahil şirketlerin tek tek uyduları daha sönük yaptığını kabul ediyor; ama onaylanan uydu sayısı o kadar büyük ki, görüntülerdeki iz sayısının bu önlemlerle bastırılabilecek düzeyi aşacağını söylüyor. Bunun sonucunda uzak galaksiler, Dünya benzeri bazı ötegezegenler ve hatta Dünya için tehlikeli olabilecek asteroitler gibi sönük hedefleri gözlemek zorlaşacak. Açıklama ayrıca bir milyon uydunun radyo gökbilimini etkileyecek radyo gürültüsü üreteceğini, çok sayıda fırlatma ve atmosfere geri dönüşle havayı kirleteceğini ve alçak yörüngeyi kalabalıklaştırıp zincirleme çarpışma riskini artıracağını belirtiyor.",
+    "Bu uyarıların dayanağı, ESO gökbilimcisi Olivier Hainaut'nun Astronomy & Astrophysics dergisinde yayımlanan hakemli çalışması. ESO'nun Temmuz 2026'daki duyurusuna göre Hainaut, var olan ve planlanan bütün uyduların konumunu, hareketini ve parlaklığını bilgisayarda canlandırdı. Bir milyon uyduluk SpaceX ağı için, gece başladıktan iki saat sonra Şili'deki Çok Büyük Teleskop (VLT) ile alınan her görüntüde onlarca iz çıkacağını ve görüş alanının yüzde 28'e kadarının kaybedileceğini hesapladı. Bu hesap uyduların çıplak gözle görülemeyecek kadar sönük olduğunu varsayıyor; biraz daha parlak olurlarsa Rubin Gözlemevi'ninki gibi bir kameranın görüntülerinin çoğu her gece birkaç saat boyunca kullanılamaz hâle gelebilir. Çalışma, gökbilimin korunması için toplam uydu sayısının 100.000'i geçmemesini ve hepsinin 7. kadirden sönük olmasını öneriyor. Kadir, gökbilimin parlaklık ölçeğidir; sayı büyüdükçe cisim sönükleşir. ESO'ya göre 7. kadirden sönük bir uydu, Rubin'inki gibi kameraların algılayıcısını aşırı ışıkla doyurmaz ve en karanlık gökte bile çıplak gözle görülmez.",
+    "Bunlar ESO'nun hesapları ve değerlendirmesi; FCC ise kararında görünür ışık gökbilimi için ek koşul koymayı gereksiz buldu. FCC başka yörünge veri merkezi başvurularını da incelemeyi sürdürdüğünü duyurdu. Space.com'un haberine göre SpaceX, ilk Starmind uydularını 2027'nin üçüncü çeyreğinde fırlatmayı hedefliyor."
+   ],
+   "neden_onemli": "ESO'ya göre Temmuz 2026'da yörüngede (ölü uydular ve uzay çöpü sayılmadan) 14.000'den fazla uydu vardı; izin verilen ağ bunun yaklaşık 70 katı. Yerdeki teleskopların gelecekte ne kadar temiz görüntü alabileceği, bu ve benzeri kararlara bağlı.",
+   "kesinlik": "kesin",
+   "ilgili_dersler": [
+    "d23",
+    "d12",
+    "d24"
+   ],
+   "kaynaklar": [
+    {
+     "ad": "ESO: ESO statement on approval of launch of one million space data centres (eso2614)",
+     "url": "https://www.eso.org/public/news/eso2614/",
+     "tarih": "2026-11-26"
+    },
+    {
+     "ad": "FCC: Space Exploration Holdings LLC, SpaceX Orbital Data Center System, Memorandum Opinion and Order and Authorization (DA 26-1273)",
+     "url": "https://docs.fcc.gov/public/attachments/DA-26-1273A1.pdf",
+     "tarih": "2026-11-25"
+    },
+    {
+     "ad": "FCC: FCC Authorizes 1 Million Satellites for Data Centers in Space (basın bülteni)",
+     "url": "https://docs.fcc.gov/public/attachments/DOC-427572A1.txt",
+     "tarih": "2026-11-25"
+    },
+    {
+     "ad": "GeekWire: FCC clears SpaceX to put up to a million satellites in orbit for Starmind data center network",
+     "url": "https://www.geekwire.com/2026/fcc-clears-spacex-million-satellites-starmind-data-center/",
+     "tarih": "2026-11-25"
+    },
+    {
+     "ad": "Space.com: Green light for Starmind: SpaceX gets approval to deploy 1 million AI satellites",
+     "url": "https://www.space.com/space-exploration/launches-spacecraft/green-light-for-starmind-spacex-gets-approval-to-deploy-1-million-ai-satellites",
+     "tarih": "2026-11-25"
+    },
+    {
+     "ad": "ESO: \"Beyond the limit\": one million satellites and mirrors in space pose grave threat to the night sky (eso2607)",
+     "url": "https://www.eso.org/public/news/eso2607/",
+     "tarih": "2026-07-01"
+    }
+   ],
+   "gorsel": {
+    "dosya": "img/haber/2026-11-26-eso-milyon-uydu-veri-merkezi.jpg",
+    "alt": "Gece göğünde çapraz uzanan çok sayıda ince, parlak çizgi; ön planda kayalık bir tepe üzerinde yapım hâlindeki bir teleskop kubbesi ve uzakta göğe uzanan sarı-turuncu lazer ışınları.",
+    "aciklama": "Gerçek fotoğraf: Şili'deki Atacama Çölü'nün kuzeyinde, 15 Ekim 2025'te gün batımından yaklaşık iki saat sonra çekilen bir zaman atlamalı videonun bir saatlik karelerinin üst üste bindirilmesi. Göğü kesen çizgilerin çoğu uydu izi; yanıp sönen renkli ışıklarından tanınan birkaç tanesi uçak. Ön planda ESO'nun yapım hâlindeki Aşırı Büyük Teleskobu'nun (ELT) kubbesi, arkada 22 km uzaktaki Paranal Gözlemevi'nde Çok Büyük Teleskop'un (VLT) lazerleri görülüyor. Bu fotoğraf bugünkü uydularla çekildi; Starmind uydularını göstermiyor.",
+    "kredi": "F. Kamphues, ESO/M. Kornmesser",
+    "lisans": "CC BY 4.0",
+    "kaynak_url": "https://www.eso.org/public/images/eso2607a/"
+   }
+  },
+  {
+   "id": "2026-11-25-europa-clipper-dunya-yakin-gecis",
+   "tarih": "2026-11-25",
+   "eklenme": "2026-11-28",
+   "tur": "gorev",
+   "baslik": "Europa Clipper, Jüpiter yolunda hız kazanmak için 3 Aralık'ta Dünya'nın yanından geçiyor",
+   "ozet": [
+    "NASA'nın Europa Clipper aracı 3 Aralık 2026'da Dünya'nın yakınından geçiyor. Bu \"kütleçekim yardımı\" manevrası araca yakıt harcamadan hız kazandırıp Jüpiter'e giden yola sokacak; araç Nisan 2030'da Jüpiter'in çevresinde yörüngeye girecek. Geçiş aynı zamanda bir prova: Aracın dokuz bilim aletinin hepsi açık olacak ve iyi tanıdığımız Dünya'yı bir ayar hedefi olarak kullanacak. Asıl hedef, Jüpiter'in buzla kaplı uydusu Europa.",
+    "NASA'nın 25 Kasım'daki duyurusuna göre en yakın geçiş, Afrika'nın batısında, Türkiye saatiyle 3 Aralık akşamı 23.14'te (20.14 UTC) gerçekleşecek. NASA aracın Dünya'ya yaklaşık 3.140 ile 3.450 km arasında yaklaşacağını yazıyor; görevin geçiş sayfası bunu \"yaklaşık 3.200 km\" diye yuvarlıyor. Europa Clipper, NASA'nın derin uzaya gönderdiği en büyük araç: Kütlesi yaklaşık 6.000 kg, güneş panelleri açıkken bir ucundan öbür ucuna 30 metreden uzun, yani aşağı yukarı bir basketbol sahası boyunda. 14 Ekim 2024'te Florida'daki Kennedy Uzay Merkezi'nden fırlatılan araç Jüpiter'e varana kadar toplam 2,9 milyar km yol alacak.",
+    "Kütleçekim yardımı, bir gezegenin çekiminden ve Güneş çevresindeki hareketinden yararlanarak aracın hızını ve yönünü değiştirme yöntemi. Görevin proje bilimcisi Robert Pappalardo bunu, aracın Dünya'nın çekim çukuruna inip onun eğrisini izledikten sonra yeniden dışarı fırlaması diye anlatıyor: Araç biraz değişmiş bir rotayla ve öncekinden hızlı yoluna devam ediyor. Aynı yöntem ters yönde de işler. Europa Clipper Mart 2025'te Mars'ın 884 km üzerinden geçmiş, bu kez Mars'ın çekimiyle frenlenip Güneş çevresindeki yörüngesini yeniden biçimlendirmişti. NASA'ya göre bu iki geçiş birlikte, aracın 2030'da Jüpiter'e varması için gereken enerjiyi sağlıyor. Urania'da haberini verdiğimiz Avrupa'nın Jüpiter aracı JUICE da 28 Eylül 2026'da benzer bir Dünya geçişi yapmıştı.",
+    "Bilim ekipleri geçişte topladıkları verileri, Dünya hakkında zaten bilinenlerle karşılaştırıp aletleri ince ayarlayacak. En önemlisi manyetometre, yani manyetik alanı ölçen alet. Jüpiter'in manyetik alanının Europa ile etkileşimini ölçerek uydunun buz kabuğu altındaki büyük okyanusu doğrulamayı amaçlıyor. Pappalardo'ya göre ölçülen değerleri iyi bilinen bir şeye bağlamak gerekiyor; Dünya'nın manyetik alanı bu işi görecek ve aletin mutlak ayarını sağlayacak. Isıyı, yani kızılötesi ışığı gören görüntüleyici ise yaklaşırken Dünya'yı sekiz saatte bir tarayacak. Bu alet Europa'da yüzeyin daha sıcak olduğu yerleri arayacak; bunlar, buzun altındaki suyun yüzeye en çok yaklaştığı, belki de yüzeye çıktığı noktaları gösterebilir.",
+    "Bir de ortak gözlem planlanıyor. Europa Clipper'ın morötesi ışığı ayrıştıran tayfölçeri ve NASA'nın Ay çevresindeki LRO aracı, aynı anda Dünya atmosferinin en dış katmanına, jeokorona denen bölgeye bakacak; amaç atomların buradan uzaya nasıl kaçtığını anlamak. Alet ekibinin başındaki Kurt Retherford, Europa'nın da kaçan hidrojen ve başka atomlardan oluşan kendi \"korona\"sı olduğunu, farklı araçlardan yapılan bu ortak gözlemin Jüpiter'deki çalışmaların provası olduğunu söylüyor. Ekipten Erin Leonard'a göre aletler kadar insanlar da prova yapıyor: Birlikte çalışarak en iyi bilimi çıkarmayı öğreniyorlar.",
+    "Araç gökyüzünde görülebilecek mi? NASA'ya göre en yakın geçiş rotasına yakın yerlerden, özellikle güney Avrupa ve Afrika'dan, görece büyük amatör teleskoplarla gözlenebilir. NASA dürbünden değil, görece büyük amatör teleskoplardan söz ediyor; ajans bir parlaklık tahmini ya da gözlem saatleri de yayımlamadı. Geçişi izlemenin en kolay yolu, NASA'nın \"Eyes on the Solar System\" adlı internet uygulamasındaki benzetim.",
+    "Europa Clipper Jüpiter'e yaklaştığında bu kez Jüpiter'in bir başka uydusu Ganymede'nin çekimini kullanarak yavaşlayacak ve gezegenin çekimine yakalanacak. Ardından Jüpiter'in çevresinde dolanırken Europa'nın yakınından 49 kez geçecek; buz kabuğunun kalınlığını, uydunun bileşimini ve yüzey yapısını inceleyecek. Bilim insanları, Europa'nın buzunun altında Dünya'daki bütün okyanusların iki katından fazla su içerebilecek tuzlu bir okyanus olduğunu düşünüyor. Araç doğrudan yaşam aramayacak; bu okyanusun yaşam için gerekli koşulları barındırıp barındırmadığını araştıracak."
+   ],
+   "neden_onemli": "Bu geçiş, Europa Clipper'ın Jüpiter'e varmadan önceki son kütleçekim yardımı; NASA'ya göre Mars ve Dünya geçişleri birlikte aracın 2030'da varması için gereken enerjiyi sağlıyor. Dünya'da yapılan ayar ölçümleri, ileride Europa'nın buz altı okyanusu hakkında yapılacak ölçümlerin doğru yorumlanmasına yardım edecek.",
+   "kesinlik": "kesin",
+   "ilgili_dersler": [
+    "d40",
+    "d37",
+    "d23"
+   ],
+   "kaynaklar": [
+    {
+     "ad": "NASA Science: NASA's Europa Clipper Zooming by Earth on Way to Jupiter's Icy Moon",
+     "url": "https://science.nasa.gov/blogs/europa-clipper/2026/11/25/nasas-europa-clipper-zooming-by-earth-on-way-to-jupiters-icy-moon/",
+     "tarih": "2026-11-25"
+    },
+    {
+     "ad": "NASA Science: Europa Clipper Earth Flyby",
+     "url": "https://science.nasa.gov/mission/europa-clipper/earth-flyby/",
+     "tarih": "2026-11-25"
+    },
+    {
+     "ad": "NASA Science: Europa Clipper (görev sayfası)",
+     "url": "https://science.nasa.gov/mission/europa-clipper/",
+     "tarih": "2026-11-28"
+    },
+    {
+     "ad": "Newsweek: NASA Spacecraft To Fly Past Earth On Mission To Find 'Ingredients for Life'",
+     "url": "https://www.newsweek.com/nasa-spacecraft-to-fly-past-earth-on-mission-to-find-ingredients-for-life-12771132",
+     "tarih": "2026-11-26"
+    },
+    {
+     "ad": "Tech Times: Europa Clipper Earth Flyby December 3 Runs All Nine Instruments, Calibrates Magnetometer",
+     "url": "https://www.techtimes.com/articles/331552/20261125/europa-clipper-earth-flyby-december-3-runs-all-nine-instruments-calibrates-magnetometer.htm",
+     "tarih": "2026-11-25"
+    }
+   ],
+   "gorsel": {
+    "dosya": "img/haber/2026-11-25-europa-clipper-dunya-yakin-gecis.jpg",
+    "alt": "Kara uzay boşluğunda bulutlarla kaplı mavi Dünya; Güney Amerika görünüyor. Önünde iki uzun güneş paneli kanadı ve çanak anteni olan bir uzay aracı.",
+    "aciklama": "Sanatçı çizimi (gerçek fotoğraf değil): Europa Clipper'ın 3 Aralık 2026'daki Dünya geçişi. Aracın iki büyük güneş paneli kanadı ve ortadaki çanak anteni görülüyor; arkada Güney Amerika.",
+    "kredi": "NASA/JPL-Caltech",
+    "lisans": "Kamu malı (NASA)",
+    "kaynak_url": "https://science.nasa.gov/blogs/europa-clipper/2026/11/25/nasas-europa-clipper-zooming-by-earth-on-way-to-jupiters-icy-moon/"
+   }
+  },
+  {
+   "id": "2026-11-25-hera-dimorphos-krater",
+   "tarih": "2026-11-25",
+   "eklenme": "2026-11-28",
+   "tur": "gorev",
+   "baslik": "Hera, DART'ın Dimorphos'ta açtığı krateri gördü: Asteroidin bir yüzü düzleşmiş",
+   "ozet": [
+    "Avrupa Uzay Ajansı'nın (ESA) Hera aracı, NASA'nın DART aracının 2022'de bilerek çarptığı küçük asteroit Dimorphos'un ilk yakın görüntülerini gönderdi. ESA'nın 25 Kasım 2026'da Berlin'de açıkladığı görüntülere göre çarpma, Dimorphos'un bir yüzünü bir spor stadyumu büyüklüğünde, asteroidin bütün genişliğini kaplayan bir kratere çevirmiş. Asteroit ayrıca yörüngesinde düzensiz biçimde takla atıyor ve ikili sistemin çevresinde daha önce bilinmeyen yüzlerce kaya parçası dolanıyor.",
+    "Hatırlatalım: Dimorphos, kendisinden çok daha büyük Didymos asteroidinin çevresinde dolanan küçük bir \"uydu asteroit\". 26 Eylül 2022'de yaklaşık yarım ton kütleli DART aracı ona saniyede 6,1 km hızla çarptı. Bu, bir asteroidi çarparak yolundan saptırma yönteminin (\"kinetik çarpıcı\" denir) ilk denemesiydi. Dünya'daki teleskoplar, Dimorphos'un 11 saat 55 dakikalık dolanma süresinin yaklaşık 33 dakika (artı eksi bir dakika) kısaldığını ölçtü; ESA'ya göre bu, öngörülenden çok daha büyük bir etkiydi. Ama yörüngedeki değişimi uzaktan ölçmek mümkün olsa da asteroidin kendisine ne olduğu bilinmiyordu. Hera bu soruyu yanıtlamak için gönderildi; Ekim'de iki asteroidi ilk kez ayrı ayrı görmüştü, şimdi ise ilk yakın görüntüler geldi.",
+    "Hera'nın baş araştırmacısı, Côte d'Azur Gözlemevi'nden Patrick Michel, bilim insanlarının Dimorphos'ta krater mi oluştuğunu, biçiminin mi değiştiğini, yoksa olduğu gibi mi kaldığını tartıştığını, şaşırtıcı biçimde yanıtın \"üçü birden\" çıktığını söylüyor: bir krater var, asteroidin biçimi değişmiş, geri kalan kısmı ise eskisi gibi. ESA'nın paylaştığı görüntülerden biri 7 Kasım'da 29 km uzaklıktan, piksel başına 2,7 metre ayrıntıyla çekildi. Görüntünün açıklamasına göre eskiden yuvarlak olan yüz düzleşmiş, kraterin içinde de ortasında puro biçimli bir yapı dahil tuhaf oluşumlar seçiliyor. Kraterin metre cinsinden ölçüsü henüz açıklanmadı; ESA yalnızca çarpılan yüzün tamamı kadar geniş göründüğünü söylüyor. Dimorphos'un çapı 151 metre olduğuna göre bu, gerçekten bir stadyum ölçeği.",
+    "Değişiklik yalnızca çarpılan yüzde. ESA'ya göre Dimorphos'un öteki bölgelerini kaplayan kaya alanları, DART'ın 2022'de çektiği görüntülerdekiyle aynı görünüyor. Büyük asteroit Didymos'ta da belirgin bir değişiklik görülmüyor: ekvatoru boyunca uzanan sırt ve kaya alanları yerinde. Öte yandan ESA görev bilimcisi Michael Kueppers, görüntüler geldikçe Dimorphos'un yörüngesinde \"çılgınca\" takla attığının anlaşıldığını, bir başka sürprizin de iki asteroidin çevresinde birkaç metre boyunda yüzlerce kayanın dolanması olduğunu söylüyor. ESA bu kayaların kökenini açıklamadı; ekip, araç yaklaştıkça bu cisimleri hesaba katmak zorunda kalacak.",
+    "Görüntüler üç aletle çekiliyor: tek renkli (siyah-beyaz) Asteroit Çerçeveleme Kamerası; aynı anda 25 ayrı renkte (dalga boyunda) gözlem yaparak yüzeyin malzemesi hakkında ipucu veren Hyperscout H; ve Japonya Uzay Ajansı JAXA'nın yüzey sıcaklıklarını ölçen ısıl kızılötesi kamerası TIRI. Küçük bir otomobil boyundaki Hera şu anda asteroitlerden yaklaşık 25–30 km uzakta. Kütleçekimleri son derece zayıf olan bu iki cismin çevresinde iticilerini kullanarak \"dikdörtgen yörünge\" denen bir yol izliyor; ortalama hızı saniyede yalnızca 12 santimetre.",
+    "Bir düzeltme de var: ESA, 23 Kasım'da DART görüntülerinin ayrıntılı çözümlemesine dayanarak Didymos'un çapı için tahmini 780 metreden yaklaşık 730 metreye indirdi. Ekim'deki haberimizde eski değer olan 780 metre geçiyordu. ESA, Hera yaklaştıkça bu ölçülerin daha da kesinleşeceğini belirtiyor. Asteroitler şu anda Dünya'dan 193,5 milyon km uzakta. Aynı hafta ESA, Dimorphos'un gölgesinin Didymos'un üzerine düştüğü, yani bir asteroitte yaşanan bir Güneş tutulmasını gösteren bir Hera görüntüsü de paylaştı.",
+    "Sırada ne var? ESA'nın planına göre Hera Aralık'ta asteroitlere yaklaşık 13 km'ye kadar sokulup giderek daha ayrıntılı görüntüler çekecek. Ocak 2027'de ayakkabı kutusu büyüklüğündeki iki küçük uyduyu bırakacak: Lüksemburg önderliğindeki Juventas, düşük frekanslı radarla ilk kez bir asteroidin içini tarayacak ve sonunda iniş deneyecek; İtalya önderliğindeki Milani ise asteroit malzemesini ve çevredeki tozu inceleyecek. Görev ekibi, bu ölçümlerle Dimorphos'un kütlesini ve iç yapısını belirleyerek çarpmanın etkisinin neden beklenenden büyük çıktığını anlamayı amaçlıyor."
+   ],
+   "neden_onemli": "DART yöntemin işe yaradığını göstermişti; Hera ise çarpmanın asteroide ne yaptığını yerinde ölçüyor. Bu bilgiler, gelecekte Dünya'ya yönelen bir asteroidi saptırmak gerekirse ne kadar güçlü bir çarpmanın yeteceğini hesaplamak için gerekli.",
+   "kesinlik": "kesin",
+   "ilgili_dersler": [
+    "d19",
+    "d23"
+   ],
+   "kaynaklar": [
+    {
+     "ad": "ESA: Hera reveals stadium-sized asteroid crater from spacecraft impact",
+     "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-reveals-stadium-sized-asteroid-crater-left-after-spacecraft-impact",
+     "tarih": "2026-11-25"
+    },
+    {
+     "ad": "ESA görsel sayfası: Didymos and Dimorphos with DART impact site visible",
+     "url": "https://www.esa.int/media/didymos-and-dimorphos-with-dart-impact-site-visible",
+     "tarih": "2026-11-25"
+    },
+    {
+     "ad": "ESA görsel sayfası: Pre- and post-DART impact comparison of the Didymos system",
+     "url": "https://www.esa.int/media/pre-and-post-dart-impact-comparison-of-the-didymos-system",
+     "tarih": "2026-11-25"
+    },
+    {
+     "ad": "ESA: Didymos asteroid size estimate updated by terrestrial research",
+     "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/didymos-asteroid-size-estimate-updated-by-terrestrial-research",
+     "tarih": "2026-11-23"
+    },
+    {
+     "ad": "ESA: Hera's Didymos asteroid in eclipse",
+     "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-didymos-asteroid-in-eclipse",
+     "tarih": "2026-11-23"
+    },
+    {
+     "ad": "Space.com: Hera spacecraft gets 1st up-close look at stadium-sized hole punched in asteroid by NASA DART mission",
+     "url": "https://www.space.com/astronomy/asteroids/hera-spacecraft-gets-1st-up-close-look-at-stadium-sized-hole-punched-in-asteroid-by-nasa-dart-mission",
+     "tarih": "2026-11-25"
+    }
+   ],
+   "gorsel": {
+    "dosya": "img/haber/2026-11-25-hera-dimorphos-krater.jpg",
+    "alt": "Kayalarla kaplı gri bir asteroit yüzeyinin üzerinde, iki uzun güneş paneli olan küçük bir uzay aracı; arkada yıldızlı kara bir gökyüzü.",
+    "aciklama": "Sanatçı çizimi, gerçek fotoğraf değil: ESA'nın 2024'te yayımladığı bu çizim, Hera'nın kaya dolu Dimorphos'a yaklaşmasını canlandırıyor ve kraterin keşfinden önce yapıldı. Hera'nın krateri gösteren gerçek görüntüleri ESA'nın sayfasında; serbest lisans belirtilmediği için burada kullanılmadı.",
+    "kredi": "ESA-Science Office",
+    "lisans": "CC BY-SA 3.0 IGO",
+    "kaynak_url": "https://www.esa.int/media/hera-approaches-dimorphos"
+   }
+  },
+  {
+   "id": "2026-11-24-euclid-en-uzak-kuasar",
+   "tarih": "2026-11-24",
+   "eklenme": "2026-11-28",
+   "tur": "arastirma",
+   "baslik": "Euclid kendi rekorunu kırdı: Büyük Patlama'dan 630 milyon yıl sonrasından bir kuasar",
+   "ozet": [
+    "Avrupa Uzay Ajansı'nın (ESA) Euclid uzay teleskobu, bilinen en uzak kuasarı buldu. J1504+6252 adlı, ekibin İrlanda'daki tarih öncesi bir kale olan Dún Aonghasa'nın adını verdiği bu cismin ışığı, evren yalnızca yaklaşık 630 milyon yaşındayken yola çıkmış. Kuasarın merkezindeki kara deliğin kütlesi Güneş'in yaklaşık 360 milyon katı. Sonuç, 24 Kasım 2026'da hakemli dergi Astronomy & Astrophysics'te yayımlandı.",
+    "Kuasar nedir? Birçok galaksinin merkezinde, kütlesi Güneş'in milyonlarca hatta milyarlarca katı olan \"süper kütleli\" bir kara delik bulunur. Bu kara deliğe hızla gaz döküldüğünde gaz ısınır ve çok güçlü ışır; galaksinin çekirdeği bütün galaksiden daha parlak hâle gelir. ESA'ya göre bu, bir galaksinin yaşamında kısa süren bir evre. Kuasarlar bu kadar parlak oldukları için evrenin en uzak köşelerinden bile görülebilir; bu da onları erken evreni incelemek için değerli kılar.",
+    "Uzaklık \"kırmızıya kayma\" ile ölçülür. Evren genişledikçe, uzak bir kaynaktan bize gelen ışığın dalgaları yolda gerilir; dalga boyu uzadığı için ışık tayfın kırmızı ucuna doğru kayar. Gökbilimciler bunu z harfiyle gösterir: dalga boyları 1+z katına çıkar. Yeni kuasar için Webb teleskobunun tayfından ölçülen değer z = 8,129 (±0,005). Yani bu ışığın dalga boyları yolculuk boyunca yaklaşık dokuz katına uzamış; morötesi olarak yola çıkan ışık bize kızılötesi olarak ulaşıyor. Bu kayma, evrenin genişleme tarihi kullanılarak zamana çevrilir. ESA'ya göre bu, evreni yaklaşık 13,1 milyar yıl önceki, bugünkü yaşının yalnızca yüzde 5'i kadarken gördüğümüz anlamına geliyor. Dún Aonghasa, kırmızıya kayması 8'i aşan ilk doğrulanmış kuasar.",
+    "ESA'nın duyurusundaki \"40 milyon yıl daha eskiye\" ifadesi ne demek? Önceki rekor da Euclid'indi: Temmuz 2026'da açıklanan 31 yeni kuasarın en uzağı z = 7,77'deydi; makaleye göre o kuasarı Büyük Patlama'dan yaklaşık 660 milyon yıl sonraki hâliyle görüyoruz (ESA Temmuz'da bu değeri 670 milyon yıl olarak vermişti). Yeni kuasar, makaleye göre yaklaşık 39 milyon yıl, ESA'nın yuvarlatmasıyla 40 milyon yıl daha eskiye uzanıyor. 13,8 milyar yıllık evren tarihinde küçük bir fark gibi görünse de, makale bunun o dönemdeki evren yaşının yaklaşık yüzde 6'sı olduğunu vurguluyor: o kadar erken bir evrede kara deliklerin büyümek için her milyon yılı önemli.",
+    "Keşif adım adım doğrulandı. Euclid'in geniş gökyüzü taramasının yaklaşık 18 aylık görüntülerinde milyonlarca cisim arasından aday olarak seçilen kaynağa önce 18 Ocak 2026'da Keck Gözlemevi'nden bakıldı; bu tayf kuasar olabileceğini gösterdi ama uzaklığı kesinleştiremedi. Ardından Mayıs'ta Hubble Uzay Teleskobu ve Büyük Dürbün Teleskobu (LBT, Large Binocular Telescope), 26 Haziran'da da James Webb Uzay Teleskobu'nun NIRSpec tayfölçeri gözlem yaptı. Webb'in tayfında daha yakın kuasarlarda görülen geniş salma çizgileri (kara deliğin çevresinde hızla dönen gazın ışığı) açıkça seçiliyor. Kara deliğin kütlesi bu çizgilerin genişliğinden hesaplandı. Kullanılan yönteme göre sonuç Güneş'in yaklaşık 210 milyon ile 780 milyon katı arasında değişiyor; 360 milyon, makalenin temel aldığı yöntemin verdiği değer. Makale bir olasılığı da açıkça not ediyor: Euclid görüntüsünde kuasarın ışığını büken ve onu olduğundan parlak gösteren güçlü bir kütleçekimsel mercek izi (çoklu görüntü ya da yay) yok, ama küçük ve çözülemeyen bir büyütme şimdilik dışlanamıyor.",
+    "Asıl ilginç olan, bu kara deliğin şu anda yavaş beslenmesi. Bir kara deliğin büyüme hızının kabaca bir üst sınırı vardır (Eddington sınırı): içeri düşen gazın yaydığı ışık, yeni gelen gazı geri iter. Makaleye göre Dún Aonghasa bu sınırın yalnızca yüzde 12–44'ü kadar bir hızla besleniyor; oysa o döneme ait bilinen kuasarların çoğu sınıra çok daha yakın. Bu hızla bugünkü kütlesine ulaşamazdı. Yazarlara göre bu durum, kara deliğin ya çok kütleli bir \"tohumdan\", örneğin doğrudan çöken bir gaz bulutundan doğduğunu ya da daha önce çok hızlı ve neredeyse kesintisiz büyüdüğünü gösteriyor.",
+    "Euclid'in taraması sürüyor. ESA'ya göre z = 8 civarındaki kuasarlar o kadar seyrek ki Euclid'in bütün taramasında en fazla birkaç düzine bulunması bekleniyor. Yazarlar, Dún Aonghasa'nın yavaş beslenen bir kuasar olarak bulunmasının, aynı dönemde çok daha parlak ve benzer kütleli başka kuasarların da keşfedilmeyi beklediğine işaret edebileceğini yazıyor."
+   ],
+   "neden_onemli": "Büyük Patlama'dan bu kadar kısa süre sonra Güneş'in yüz milyonlarca katı kütleli bir kara deliğin bulunması, ilk kara deliklerin nasıl doğup bu kadar hızlı büyüdüğü sorusuna yeni ve sıkı bir sınır koyuyor.",
+   "kesinlik": "kesin",
+   "ilgili_dersler": [
+    "d48",
+    "d46",
+    "d8"
+   ],
+   "makale": {
+    "baslik": "Euclid: Discovery of a quasar at z = 8.13 hosting a 360-million-solar-mass black hole",
+    "yazarlar": "Wolf, Belladitta, Yang vd.",
+    "dergi": "Astronomy & Astrophysics",
+    "url": "https://doi.org/10.1051/0004-6361/202662243",
+    "ilk_yazar": "Wolf",
+    "doi": "10.1051/0004-6361/202662243",
+    "yayin_tarihi": "2026-11-24",
+    "yayin_tarihi_alan": "published-online",
+    "cilt": "715",
+    "sayfa": "A356",
+    "lisans": {
+     "ad": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "hakemli": true
+   },
+   "kaynaklar": [
+    {
+     "ad": "ESA: Euclid breaks own quasar record by 40 million years",
+     "url": "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-breaks-own-quasar-record-by-40-million-years",
+     "tarih": "2026-11-24"
+    },
+    {
+     "ad": "Wolf vd., Astronomy & Astrophysics 715, A356 (makale; arXiv:2611.31385)",
+     "url": "https://doi.org/10.1051/0004-6361/202662243",
+     "tarih": "2026-11-24"
+    },
+    {
+     "ad": "ESA: Euclid discovers the most ancient quasar in the Universe (önceki rekor)",
+     "url": "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-discovers-the-most-ancient-quasar-in-the-universe",
+     "tarih": "2026-07-06"
+    },
+    {
+     "ad": "Universe Magazine: Euclid telescope breaks its own record in the search for distant quasars",
+     "url": "https://universemagazine.com/en/euclid-telescope-breaks-its-own-record-in-the-search-for-distant-quasars/",
+     "tarih": "2026-11-25"
+    }
+   ],
+   "gorsel": {
+    "dosya": "img/haber/2026-11-24-euclid-en-uzak-kuasar.jpg",
+    "alt": "Kara bir gökyüzü zemininde çok sayıda küçük beyaz, mavi ve turuncu ışık lekesi; tam ortada küçük, belirgin kırmızı bir nokta.",
+    "aciklama": "Gerçek gözlem: Euclid'in görünür ışık ve kızılötesi kameralarının verisinden yapılmış renkli bir görüntü kesiti. Tam ortadaki küçük kırmızı nokta, kuasar J1504+6252 (Dún Aonghasa). Kırmızı görünmesinin nedeni, ışığının evrenin genişlemesiyle kızılötesine kaymış olması; çevredeki öteki lekeler çok daha yakın galaksiler ve yıldızlar. Renkler, gözün göremediği kızılötesi ışığı da gösterecek biçimde farklı filtrelere atanmıştır.",
+    "kredi": "ESA/Euclid/Euclid Consortium/NASA, Wolf et al. 2026",
+    "lisans": "CC BY-SA 3.0 IGO",
+    "kaynak_url": "https://www.esa.int/media/about-us/directorates/science/euclid/euclid-s-image-of-farthest-quasar"
+   }
+  },
+  {
+   "id": "2026-11-23-bepicolombo-merkur-yorungesinde",
+   "tarih": "2026-11-23",
+   "eklenme": "2026-11-28",
+   "tur": "gorev",
+   "baslik": "BepiColombo Merkür yörüngesinde: Yazılım hatası frenlemeyi kısa kesti ama araç yakalandı",
+   "ozet": [
+    "Avrupa (ESA) ile Japonya'nın (JAXA) ortak Merkür görevi BepiColombo, 21 Kasım 2026 akşamı Merkür'ün çevresinde yörüngeye girdi, ama planlandığı gibi değil. Aracı yavaşlatmak için ateşlenen iticiler bir yazılım hatası yüzünden erken durdu ve araç kendini \"güvenli kip\"e aldı. Yine de yapılan frenleme yetti: BepiColombo artık gezegenin çevresinde kararlı bir yörüngede. ESA'nın 23 Kasım'daki açıklamasına göre bu aksilik takvimi bozmuyor; aracın iki bilim modülü 9 Aralık'ta birbirinden ayrılacak.",
+    "Her şey önceden yüklenmiş komutlarla, yani yerden anlık müdahale olmadan yürüdü. Araç 16.51 UTC'de (Türkiye saatiyle 19.51) manevra için döndü; anteni Dünya'dan uzaklaştığı için bağlantı planlı olarak kesildi. Saat 18.24 UTC'de (TSİ 21.24), Merkür yüzeyinin yalnızca 635 km üzerinden geçerken, ESA'nın Merkür Gezegen Yörünge Aracı'ndaki (MPO) dört itici ateşlendi. Bu yanmanın 37 dakika sürmesi gerekiyordu. Sinyal yeniden alındığında ise aracın manevrayı kendiliğinden yarıda kestiği ve güvenli kipe geçtiği görüldü. Güvenli kip, bir sorun sezen aracın yalnızca hayati sistemlerini açık bırakıp yerden talimat beklediği koruma durumudur. CNN'in aktardığına göre ilk uyarı, sinyalin beklenenden erken gelmesiydi: Yanma 37 değil, yaklaşık 28 dakika sürmüştü.",
+    "Uçuş ekibinin önündeki soru basitti ama korkutucuydu: Araç Merkür'ün çevresinde yakalanmış mıydı, yoksa yanından geçip gitmiş miydi? Hesaplar, yanmanın planlanan hız değişiminin yaklaşık yüzde 77'sini sağladığını gösterdi. Gece yaklaşık 01.00'de (Almanya saati; TSİ 03.00) ESA'nın uçuş dinamiği sorumlusu Frank Budnik yörüngeye yakalanmayı doğruladı. Ancak yörünge hedeflenen yörünge değildi: Araç Merkür'ün çevresini 58 saatte bir dolaşacaktı, şimdi 75 saatte bir dolaşıyor. CNN'e göre yörüngenin gezegenden en uzak noktası beklenenden yaklaşık 10.000 km daha yüksekte. Uçuş operasyonları direktörü Ignacio Tanco, araç yakalanmasaydı Güneş çevresindeki yoluna devam edeceğini ve geri dönüşün çok yakıt yiyeceğini anlattı.",
+    "ESA ve aracın ana üreticisi Airbus, sorunu aracın yönelimini, yani nereye baktığını yöneten yazılım ile iticilerin denetimi arasındaki bir hataya bağladı; inceleme sürüyor. CNN'in aktardığı ayrıntılara göre bu iki parça arasında beklenmeyen bir zamanlama uyuşmazlığı, manevrayı kesen olağandışı güçlü bir komut üretti. Bu senaryo benzetimlerde vardı ama provalarda kullanılmamıştı; ESA bu hatanın çıkma olasılığını sonradan altıda bir olarak hesapladı. Tanco'ya göre Eylül'de taşıyıcı Merkür Transfer Modülü (MTM) ayrıldığından beri ekip adeta yeni bir araç uçuruyor ve yazılım uçuşta ilk kez bu biçimde kullanılıyor. Bir komutun araca gidip yanıtın dönmesi yaklaşık 20 dakika sürdüğü için her şeyin önceden planlanması gerekiyor.",
+    "Bu varışın bir de \"ilk\"i var. BepiColombo sekiz yıllık yolculuğunda güneş enerjili elektrikli itki ve dokuz gezegen yakın geçişiyle Merkür'e göre hızını iyice düşürdü. Böylece gezegene \"zayıf yakalanma\" denen yöntemle, yani çok yavaş yaklaşarak vardı: Merkür'ün çekimi aracı birkaç tur boyunca kendiliğinden tutabiliyor, ama yalnızca geçici olarak. Bu yüzden kalıcı bir yörünge için itici ateşlemek şart. ESA'ya göre bu yöntem daha önce yalnızca Ay'a giden bazı araçlarda kullanılmıştı; başka bir gezegende ilk kez kullanıldı.",
+    "Yörüngeye giriş tek bir ateşleme de değil; önümüzdeki aylarda yörüngeyi adım adım küçültecek bir dizi yanmanın ilki. Frenlemenin en verimli olduğu an, aracın gezegene en yakın olduğu andır. Saatlerce süren tek bir yanma bu noktadan uzaklaşıp yakıt boşa harcardı; uzmanlar bu kayba \"kütleçekim kaybı\" diyor. Ayrıca her yanmadan sonra elde edilen yörünge ölçülüp bir sonraki manevra ona göre tasarlanıyor. Dizi baştan esnek kurulduğu için kalan yanmalar yeni yörüngeye uyarlandı ve ek yanma gerekmedi.",
+    "Sıradaki büyük adım, ESA'nın MPO aracı ile JAXA'nın Mio adlı manyetik ortam aracının 9 Aralık'ta (Japonya saatiyle 10 Aralık) birbirinden ayrılması. Mio'yu Güneş'ten koruyan kalkan 16 Aralık'a kadar MPO'ya bağlı kalacak, sonra bırakılacak. MPO, Mart 2027'ye kadar yeni yanmalarla son bilim yörüngesine inecek; bilim gözlemleri Nisan 2027'de başlayacak. ESA'ya göre yeni yörünge ne ayrılmayı ne de MPO'nun bilim yörüngesine ulaşmasını etkiliyor. Yine de CNN'e göre ESA, 27 Kasım'daki basın toplantısında yeni yörüngenin olası yeni sorunlar için payı azalttığını kabul etti: Ayrılma öncesindeki manevralar için zaman kısaldı, bazıları daha uzun sürecek ve farklı saatlere kaydı. Tanco, ayrılmadan sonra ekibin yine farklı davranan bir aracı uçurmak zorunda kalacağını da hatırlattı."
+   ],
+   "neden_onemli": "Sekiz yıllık yolculuğun en kritik adımı, bir yazılım hatasına rağmen başarıyla atlatıldı. Merkür'ü iki ayrı araçla aynı anda inceleyecek görev hâlâ planlandığı gibi Nisan 2027'de bilime başlamayı hedefliyor.",
+   "kesinlik": "kesin",
+   "ilgili_dersler": [
+    "d35",
+    "d23",
+    "d3"
+   ],
+   "kaynaklar": [
+    {
+     "ad": "ESA: BepiColombo safely in Mercury orbit despite unexpected challenge",
+     "url": "https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-safely-in-mercury-orbit-despite-unexpected-challenge",
+     "tarih": "2026-11-23"
+    },
+    {
+     "ad": "ESA: Latest updates: BepiColombo's arrival at Mercury",
+     "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury",
+     "tarih": "2026-11-23"
+    },
+    {
+     "ad": "CNN: Software glitch disrupts spacecraft's long-awaited arrival at Mercury",
+     "url": "https://www.cnn.com/2026/11/27/science/bepicolombo-esa-jaxa-mercury",
+     "tarih": "2026-11-27"
+    },
+    {
+     "ad": "The Register: BepiColombo takes the long way around Mercury after software glitch",
+     "url": "https://www.theregister.com/science/2026/11/24/bepicolombo-takes-the-long-way-around-mercury-after-software-glitch/5311825",
+     "tarih": "2026-11-24"
+    },
+    {
+     "ad": "European Spaceflight: BepiColombo Enters Orbit Around Mercury Despite \"Software Glitch\"",
+     "url": "https://europeanspaceflight.com/bepicolombo-enters-orbit-around-mercury-despite-software-glitch/",
+     "tarih": "2026-11-24"
+    }
+   ],
+   "gorsel": {
+    "dosya": "img/haber/2026-11-23-bepicolombo-merkur-yorungesinde.jpg",
+    "alt": "Siyah, yıldızlı bir uzayda solda Merkür'ün gri, kraterli hilali; sağda beyaz renkli, koni biçimli kalkanlı bir uzay aracı iticilerinden gaz püskürtüyor.",
+    "aciklama": "Sanatçı çizimi (gerçek fotoğraf değil): BepiColombo'nun 21 Kasım 2026'da Merkür yörüngesine girişi. Üst üste bağlı araçta ESA'nın MPO aracı ve koni biçimli güneş kalkanının içinde korunan JAXA'nın Mio aracı var. MPO'nun dört iticisi aracı yavaşlatmak için Merkür'e doğru ateşleniyor.",
+    "kredi": "ESA (Teşekkür: ATG Europe)",
+    "lisans": "CC BY-SA 3.0 IGO",
+    "kaynak_url": "https://www.esa.int/media/about-us/directorates/science/bepicolombo/bepicolombo-entering-orbit-around-mercury-artist-impression"
+   }
+  },
+  {
+   "id": "2026-11-23-cas-a-toz-kabuk-birlesmesi",
+   "tarih": "2026-11-23",
+   "eklenme": "2026-11-28",
+   "tur": "arastirma",
+   "baslik": "Webb, Cassiopeia A'nın tozunda yıldız katmanlarının karıştığına dair iz buldu",
+   "ozet": [
+    "James Webb Uzay Teleskobu, Kraliçe (Cassiopeia) takımyıldızındaki süpernova kalıntısı Cassiopeia A'nın (kısaca Cas A) tozunu, tek tek topakları ayırt ederek inceledi. Hangi tozun nerede oluştuğu, patlayan yıldızın içindeki katmanların patlamadan kısa süre önce birbirine karıştığı fikrini destekliyor. Gökbilimciler bu olaya \"kabuk birleşmesi\" diyor. Tea Temim (Columbia Üniversitesi) önderliğindeki 23 kişilik ekibin makalesi 23 Kasım 2026'da The Astrophysical Journal Letters dergisinde yayımlandı.",
+    "Süpernova, büyük kütleli bir yıldızın ömrünün sonundaki dev patlamasıdır. Geriye, uzaya saçılan gaz ve tozdan oluşan, yavaş yavaş genişleyen bir bulut kalır: süpernova kalıntısı. Cas A, makaleye göre Samanyolu'nda bilinen en genç \"çekirdek çöküşü\" süpernova kalıntısı ve yaklaşık 350 yaşında. Çekirdek çöküşü, yakıtı biten yıldız merkezinin kendi ağırlığı altında çökmesiyle başlayan patlama türüdür. Universe Today ve Sci.News'e göre Cas A bizden yaklaşık 11.000 ışık yılı uzakta.",
+    "ESA/Webb'in anlatımıyla, büyük bir yıldız soğan gibi katmanlıdır. Merkezde önce hidrojen kaynaşarak helyuma dönüşür. Bu yakıt bitince merkez büzülüp ısınır ve helyum daha ağır elementlere dönüşmeye başlar. Bu döngü merkezde demire kadar sürerken, dıştaki kabuklarda daha hafif elementler yanmaya devam eder. Her kabuğun bileşimi, yıldızın geçmişinin bir kaydıdır. Kabuk birleşmesinde bu sınırlar yıkılır: Makaleye göre oksijenin yandığı kabuk, dışındaki karbon ve neonun yandığı kabuklarla birleşir ve malzeme karışır. Temim'e göre bu, yıldızın yapısını ve patlamadan sonra saçılan elementlerin oranlarını belirgin biçimde değiştirir. Bilgisayar modelleri böyle birleşmeleri uzun süredir öngörüyor, ama makaleye göre bunlar büyük yıldızların son evrelerine ilişkin en büyük belirsizliklerden biri.",
+    "Ekip, Webb'in MIRI aletinin orta çözünürlüklü tayfölçerini kullandı. Tayfölçer, ışığı dalga boylarına ayırır. Bu tayfta her maddenin kendine özgü \"parmak izi\" görülür. Gözlemler orta kızılötesinde, yani gözün göremediği, ısı ışınımına yakın dalga boylarında yapıldı. Veriler Kasım 2022'de alınmıştı. Görevi sona ermiş Spitzer Uzay Teleskobu tozu daha önce de görmüştü, ama ayrıntı gücü tek tek topakları ayırmaya yetmiyordu. Bu yüzden her tayf birkaç toz türünün karışımı gibi görünüyordu. Spitzer'in haritaları, Webb'in bakacağı üç noktanın seçilmesine yardım etti. Webb'in incelediği topakların her biri Güneş Sistemi büyüklüğünde.",
+    "Sonuçlar net çıktı: Her topakta bir ya da birkaç toz türü baskın. Hedeflerden ikisi \"ters şok\" bölgesinde. Ters şok, patlamanın dışarı fırlattığı enkaza içeri doğru ilerleyerek çarpan bir şok dalgasıdır. Bunlardan argonca zengin olanında toz çoğunlukla silisyum dioksitten, yani kumun ana maddesi olan silikadan oluşuyor. Neon ve karbon monoksitçe zengin öbüründe ise biçimsiz karbon, kabaca is baskın. Üçüncü hedef, Webb'in daha önce keşfettiği ve \"Yeşil Canavar\" adı verilen yapı. Bu yapı sıcak magnezyum silikat tozu içeriyor ve patlamadan değil, yıldızın patlamadan önce saldığı malzemeden geliyor. Ekip bu üç tayfı şablon olarak kullanıp bütün kalıntının toz haritasını çıkardı. Silika tozu ters şoklu bölgenin büyük kısmında var, karbon tozu ise iki hilal biçimli bölgede toplanmış.",
+    "Silika tozu, silisyumun magnezyuma göre bol olduğuna işaret ediyor. Karbon tozu ise orada karbonun oksijenden bol olduğunu gösteriyor: Oksijenin tamamı karbonla birleşip karbon monoksite dönüştükten sonra bile geriye toz oluşturacak kadar karbon kalmış. Ekip bu koşulları, Güneş'in yaklaşık 13 katı kütleli, dönen yıldızların patlamasına ilişkin tek boyutlu bilgisayar modelleriyle karşılaştırdı. Yalnızca kabuk birleşmesi geçirmiş modeller, gözlenen koşulların dördünü birden sağladı: bir bölgede silisyumun magnezyumdan bol olması ve argonun fazlalığı, öbüründe karbonun oksijenden bol olması ve neonun fazlalığı. Bu sonuç, Chandra ve Japonya önderliğindeki XRISM gözlemevlerinin X-ışını ölçümleri gibi daha önceki kanıtlara ekleniyor. Dan Milisavljevic (Purdue Üniversitesi), verilerin \"düşündüğümüz kadarıyla\" çekirdek çöküşünden önceki saatlerde olanları anlattığını söylüyor.",
+    "Yazarlar sonucun sınırlarını açıkça yazıyor: Karşılaştırılan modeller özellikle Cas A için kurulmamış, tek boyutlu ve gerçek patlamadaki üç boyutlu karışmayı hesaba katmıyor. Senaryonun sınanması için üç boyutlu patlama modelleri ve kalıntının başka noktalarında yeni Webb tayfları gerekiyor. Yöntem, başka kalıntılarda da patlayan yıldızın yapısını tozdan okumanın yolunu açıyor. Ilse De Looze (Gent Üniversitesi) ayrıca bunun, süpernovaların galaksideki toza ne kadar katkı yaptığını anlamaya da yardım edeceğini belirtiyor."
+   ],
+   "neden_onemli": "Patlamış bir yıldızın içinde, son saatlerinde neler olduğunu yüzyıllar sonra tozdan okumak mümkün olabilir. Bu da süpernovaların galaksiye hangi elementleri ne oranda saçtığını anlamaya yardım ediyor.",
+   "kesinlik": "ön sonuç",
+   "kesinlik_neden": "benzetim",
+   "ilgili_dersler": [
+    "d6",
+    "d5",
+    "d2"
+   ],
+   "makale": {
+    "baslik": "JWST Resolves Dust Emission from Individual Ejecta Clumps in Cassiopeia A: Dominant Grain Compositions Point to a Shell Merger in the Progenitor",
+    "yazarlar": "Temim vd.",
+    "dergi": "The Astrophysical Journal Letters",
+    "url": "https://doi.org/10.3847/2041-8213/aea901",
+    "ilk_yazar": "Temim",
+    "doi": "10.3847/2041-8213/aea901",
+    "yayin_tarihi": "2026-11-23",
+    "yayin_tarihi_alan": "published-online",
+    "cilt": "1012",
+    "sayfa": "L26",
+    "lisans": {
+     "ad": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "hakemli": true
+   },
+   "kaynaklar": [
+    {
+     "ad": "ESA/Webb: Webb shows how supernova dust chronicles star evolution (weic2624)",
+     "url": "https://esawebb.org/news/weic2624/",
+     "tarih": "2026-11-23"
+    },
+    {
+     "ad": "Temim vd., The Astrophysical Journal Letters 1012, L26 (makale)",
+     "url": "https://doi.org/10.3847/2041-8213/aea901",
+     "tarih": "2026-11-23"
+    },
+    {
+     "ad": "NASA: NASA's Webb Shows How Supernova Dust Chronicles Star Evolution",
+     "url": "https://science.nasa.gov/missions/webb/nasas-webb-shows-how-supernova-dust-chronicles-star-evolution/",
+     "tarih": "2026-11-23"
+    },
+    {
+     "ad": "Universe Today: Making Sense of Chaotic Supernova Ejecta With the JWST",
+     "url": "https://universetoday.com/articles/making-sense-of-chaotic-supernova-ejecta-with-the-jwst",
+     "tarih": "2026-11-23"
+    },
+    {
+     "ad": "Sci.News: Dust 'Fingerprints' in Cassiopeia A Hint at Original Star's Pre-Explosion Shake-Up",
+     "url": "https://www.sci.news/astronomy/cassiopeia-a-dust-fingerprints-15221.html",
+     "tarih": "2026-11-27"
+    }
+   ],
+   "gorsel": {
+    "dosya": "img/haber/2026-11-23-cas-a-toz-kabuk-birlesmesi.jpg",
+    "alt": "Siyah uzay zemininde kabaca yuvarlak, renkli bir bulut: kenarlara doğru uzanan duman gibi yeşil ve turuncu iplikler, merkezle kenar arasında sık turuncu ipliklerden düzensiz bir halka ve sağ üst ile sol altta açık mavi gaz ve toz cepleri.",
+    "aciklama": "Gerçek gözlem verisinden işlenmiş görüntü: Webb'in MIRI aletiyle orta kızılötesinde çekilmiş Cassiopeia A süpernova kalıntısı. Kızılötesi ışık gözle görülmediği için renkler yapay olarak atanmış; görüntü sıcak tozun dağılımını gösteriyor. Görüş alanı yaklaşık 5,4 × 4,9 yay dakikası.",
+    "kredi": "NASA, ESA, CSA, T. Temim (Columbia University), R. Arendt (UMBC), D. Milisavljevic (Purdue University). Image Processing: J. DePasquale (STScI).",
+    "lisans": "CC BY 4.0",
+    "kaynak_url": "https://esawebb.org/images/weic2624a/"
+   }
+  },
+  {
+   "id": "2026-11-23-betta-baligi-bulutsusu",
+   "tarih": "2026-11-23",
+   "eklenme": "2026-11-28",
+   "tur": "haber",
+   "baslik": "Karanlık Enerji Kamerası'ndan \"Beta Balığı Bulutsusu\": patlamış bir yıldızın mavi tülleri",
+   "ozet": [
+    "NSF NOIRLab, 23 Kasım 2026'da Şili'deki Karanlık Enerji Kamerası (DECam) ile çekilmiş yeni bir fotoğraf yayımladı. Fotoğrafta SNR G295.5+09.7 adlı süpernova kalıntısı görülüyor. Kalıntı, ince mavi ipliklerinin süs balığı beta balığının dalgalanan yüzgeçlerine benzemesi yüzünden \"Beta Balığı Bulutsusu\" (Betta Fish Nebula) diye anılıyor. NOIRLab'a göre bu, cismin bugüne kadarki en ayrıntılı görüntüsü; bulutsu daha önce hiçbir profesyonel gözlemevince görüntülenmemiş de olabilir.",
+    "Bulutsu, yıldızlararası ortamda, yani yıldızların arasındaki boşlukta yüzen, gaz, toz ve yıldız malzemesinden oluşmuş ışıklı bir buluttur. Adının başındaki \"SNR\" İngilizcede \"süpernova kalıntısı\" demek. Süpernova, Güneş'ten kat kat büyük kütleli bir yıldızın ömrünün sonundaki patlamasıdır. NOIRLab'ın anlatımına göre patlamada yıldızın dış katmanları uzaya fırlatıldı. Bu malzeme çevredeki gaza çarparak onu parlattı ve bugün gördüğümüz mavi şeritler böyle oluştu.",
+    "Yıldızın geri kalanı kendi kütleçekimine dayanamayıp içine çöktü. Ama çöküş, bir nötron yıldızı oluşunca durdu; NOIRLab'a göre bu nötron yıldızı fotoğrafta bulutsunun dış kabuğuyla çevrili olarak duruyor. Nötron yıldızları inanılmaz küçük ve yoğundur: Güneş'in yaklaşık 1,4 katı kütleyi 20 kilometre çaplı bir küreye sıkıştırırlar. Çöküş tam olsaydı nötron yıldızı yerine bir kara delik oluşurdu.",
+    "Beta Balığı Bulutsusu, güney gökyüzündeki Erboğa (Centaurus) takımyıldızında, bizden yaklaşık 6.800 ışık yılı uzakta. Samanyolu'nun Karina–Yay kolunda bulunuyor ve fotoğrafın arka planındaki binlerce yıldız da bu kola ait. NOIRLab, yıldız kalabalığının arasında Samanyolu dışındaki galaksilerin de saklandığını belirtiyor. Arka plandaki kahverengi, puslu lekeler ise Samanyolu'ndaki yıldızlararası bulutlar. Bunlar bulutsulara benzer ama çok daha seyrektir; Güneş Sistemi'miz de böyle bir bulutun, Yerel Yıldızlararası Bulut'un içinde yer alıyor.",
+    "Fotoğraf, ABD Ulusal Bilim Vakfı'nın (NSF) Cerro Tololo Amerikalar Arası Gözlemevi'ndeki 4 metrelik Víctor M. Blanco Teleskobu'na takılı DECam ile çekildi. 570 megapiksellik bu kamera, evrenin hızlanarak genişlemesinin nedenini, yani \"karanlık enerji\"yi araştıran Karanlık Enerji Taraması (DES) için tasarlandı. ABD Enerji Bakanlığı'nın parasıyla, Fermilab'da yapılıp sınandı. Geniş alanı tek seferde görebildiği için bulutsuları ve çevrelerini ayrıntılı görüntülemekte de çok işe yarıyor. Görüntü dört süzgeçle alındı: 473, 501, 784 ve 926 nanometre. Bunlar, her süzgecin geçirdiği ışığın dalga boyları (nanometre, metrenin milyarda biri).",
+    "Görüntü, NOIRLab'ın Miras Görüntüleme Programı kapsamında çekildi. Bu program, NOIRLab teleskoplarında halkla paylaşılacak renkli görüntüler için ayrılmış gözlem zamanını kullanıyor. Program, Uluslararası Gemini Gözlemevi'nde 2002'de başlayan Gemini Miras Görüntüleme Programı'nın devamı. Bilimsel bir keşif değil, bir görüntü duyurusu; ama az bilinen bir süpernova kalıntısını ilk kez bu ayrıntıda gösteriyor."
+   ],
+   "neden_onemli": "Az incelenmiş bir süpernova kalıntısının şimdiye kadarki en ayrıntılı görüntüsü. Büyük bir yıldızın patlamasının çevresindeki gazı nasıl biçimlendirdiğini ve geride nasıl bir nötron yıldızı kaldığını gözle görülür kılıyor.",
+   "kesinlik": "kesin",
+   "istanbul": "NOIRLab'ın görsel sayfasına göre bulutsunun dik açıklığı (gökteki enlemi) yaklaşık −52,3°. İstanbul'dan (41° K) bakıldığında böyle bir cisim en yüksek noktasında bile ufkun yaklaşık 3° altında kalır (90 − 41 − 52,3 ≈ −3,3°). Yani İstanbul'dan hiç doğmaz; dürbünle de teleskopla da görülemez. Erboğa takımyıldızının bu bölgesi ancak güney enlemlerinden gözlenebilir.",
+   "ilgili_dersler": [
+    "d6",
+    "d45",
+    "d47"
+   ],
+   "kaynaklar": [
+    {
+     "ad": "NOIRLab: Dark Energy Camera Captures the Betta Fish Nebula Swimming Through Space (noirlab2629)",
+     "url": "https://noirlab.edu/public/news/noirlab2629/",
+     "tarih": "2026-11-23"
+    },
+    {
+     "ad": "NOIRLab görsel sayfası: DECam captures Betta Fish Nebula (noirlab2629a; konum, süzgeçler)",
+     "url": "https://noirlab.edu/public/images/noirlab2629a/",
+     "tarih": "2026-11-23"
+    },
+    {
+     "ad": "Sci.News: Astronomers Capture Striking New Image of Betta Fish Nebula",
+     "url": "https://www.sci.news/astronomy/betta-fish-nebula-15216.html",
+     "tarih": "2026-11-23"
+    },
+    {
+     "ad": "The Daily Galaxy: Astronomers Capture the Stunning Remains of a Dead Star 6,800 Light-Years Away",
+     "url": "https://dailygalaxy.com/2026/11/remains-dead-star-6800-light-years-away/",
+     "tarih": "2026-11-27"
+    }
+   ],
+   "gorsel": {
+    "dosya": "img/haber/2026-11-23-betta-baligi-bulutsusu.jpg",
+    "alt": "Sık yıldızlı bir arka plan önünde, solda ve sağda, yüzgeç gibi dalgalanan ince mavi gaz iplikleri; arka planda yer yer turuncu yıldızlar ve kahverengi puslu lekeler.",
+    "aciklama": "Gerçek gözlem: Víctor M. Blanco Teleskobu'ndaki DECam ile g (473 nm), N501 (501 nm), i (784 nm) ve z (926 nm) süzgeçlerinden alınan görüntülerin birleştirilmesiyle renklendirilmiş süpernova kalıntısı SNR G295.5+09.7. Mavi iplikler patlamadan saçılan malzemenin çarparak parlattığı gaz; kahverengi lekeler Samanyolu'ndaki seyrek yıldızlararası bulutlar. Görüş alanı yaklaşık 81 × 51 yay dakikası.",
+    "kredi": "CTIO/NOIRLab/DOE/NSF/AURA. Image Processing: T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), D. de Martin & M. Zamani (NSF NOIRLab)",
+    "lisans": "CC BY 4.0",
+    "kaynak_url": "https://noirlab.edu/public/images/noirlab2629a/"
+   }
+  },
   {
    "id": "2026-11-20-bepicolombo-mixs-ilk-isik",
    "tarih": "2026-11-20",
@@ -1725,8 +2165,8 @@
      "tarih": "2026-09-23"
     },
     {
-     "ad": "Amsterdam Üniversitesi (Anton Pannekoek Enstitüsü): First microblazar",
-     "url": "https://www.uva.nl/en/shared-content/subsites/anton-pannekoek-instituut-voor-sterrenkunde/en/news/2026/09/first-microblazar.html",
+     "ad": "NOVA (astronomie.nl; ASTRON, JIVE ve Amsterdam Üniversitesi ortak duyurusu): First microblazar found could produce the fastest particles in the Milky Way",
+     "url": "https://www.astronomie.nl/nieuws/en/first-microblazar-found-could-produce-the-fastest-particles-in-the-milky-way-4843",
      "tarih": "2026-09-22"
     },
     {

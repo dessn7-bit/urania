@@ -163,9 +163,9 @@
     {
       "baslik": "Atmosfer pencereleri: hangi ışık yere ulaşır?",
       "paragraflar": [
-        "Atmosferimiz tayfın büyük kısmını süzer. Gama ışınları, X ışınları ve morötesinin bir bölümü yere ulaşmaz; ozon, morötesine karşı neredeyse tam bir engel oluşturur. Su buharı ve karbondioksit ise kızılötesinin pek çok dalga boyunu soğurur. Atmosferin büyük ölçüde geçirdiği bölgelere atmosfer pencereleri denir.",
+        "Atmosferimiz tayfın büyük kısmını süzer. Gama ışınları, X ışınları ve morötesinin bir bölümü yere ulaşmaz; en zararlı, en kısa dalga boylu morötesi ışınları atmosfer neredeyse tümüyle soğurur, güneş yanığına yol açanların da yaklaşık yüzde 95'ini ozon tutar. Su buharı ve karbondioksit ise kızılötesinin pek çok dalga boyunu soğurur. Atmosferin büyük ölçüde geçirdiği bölgelere atmosfer pencereleri denir.",
         "Optik pencere yaklaşık 300 nm'den başlar ve kızılötesinde yaklaşık 2 μm'ye kadar uzanır; gözümüzün gördüğü bölüm bunun içindedir. Ayrıca 8 ile 14 μm arasında ayrı bir kızılötesi pencere vardır. Radyo penceresi çok daha geniştir: alt sınırı yaklaşık 10 megahertz, yani yaklaşık 30 metre dalga boyudur; bundan uzun dalgalar iyonküre tarafından uzaya geri yansıtılır. Üst sınırı en iyi yerlerde yaklaşık 1 terahertz, yani yaklaşık 0,3 mm dalga boyudur; burada sınırı troposferdeki su buharı ve oksijenin soğurması çizer.",
-        "Pencerelerin sınırları sabit değildir. Radyo penceresinin alt sınırı iyonküredeki serbest elektron yoğunluğuna bağlıdır; bu yüzden gündüz ve gece arasında, Güneş etkinliğine ve coğrafi konuma göre değişir. Kızılötesi pencere ise yalnızca gökbilimcilerin işine yaramaz: 10 ile 12 μm arasındaki ısıl kızılötesi, uydulardan kara, deniz ve bulut yüzeylerinin sıcaklığını ölçmekte kullanılır. Wien örneğinde gördüğün gibi Dünya'nın kendi ışıması da tam bu bölgededir.",
+        "Pencerelerin sınırları sabit değildir. Radyo penceresinin alt sınırı iyonküredeki serbest elektron yoğunluğuna bağlıdır; bu yüzden gündüz ve gece arasında, Güneş etkinliğine ve coğrafi konuma göre değişir. Kızılötesi pencere ise yalnızca gökbilimcilerin işine yaramaz: yaklaşık 10,6 ile 12,5 μm arasındaki ısıl kızılötesi, uydulardan yer yüzeyinin sıcaklığını ölçmekte kullanılır (örneğin Landsat uydularının ısıl kızılötesi algılayıcısı). Wien örneğinde gördüğün gibi Dünya'nın kendi ışıması da tam bu bölgededir.",
         "Atmosfer ışığı yalnızca soğurmaz, saçar da. Havadaki moleküllerin ışığı saçma verimi dalga boyunun dördüncü kuvvetiyle ters orantılıdır; buna Rayleigh saçılması denir. 450 nm'lik mavi ışık ile 700 nm'lik kırmızı ışığı karşılaştır: (700 ÷ 450)⁴ ≈ 5,9, yani mavi yaklaşık altı kat daha verimli saçılır. Gündüz göğünün mavi görünmesinin nedeni budur. Gün doğumunda ve batımında Güneş ışığı havada çok daha uzun yol alır ve mavisinin büyük kısmını yolda yitirir; geriye kalan ışık Güneş'i turuncu ve kırmızı gösterir. Aynı nedenle ufka yakın yıldızların ışığı da daha kalın havadan geçerken mavisini daha çok yitirir; gökyüzünü okuma dersindeki hava kütlesi kavramını hatırla.",
         "Işık kirliliğinin de bir tayfı vardır. Alçak basınçlı sodyum lambalarının ışığı neredeyse tamamen 589,0 ve 589,6 nm'deki koyu sarı dalga boylarından oluşur; bunlar tayf çizgileri bölümünde gördüğün sodyum D çizgileridir. Tek bir dar dalga boyuna toplanmış bu ışık bir süzgeçle kolayca ayıklanabilir. Bu yüzden gökbilimciler bu lambalardan gelen gök parıltısını diğerlerine yeğler ve büyük gözlemevlerine ev sahipliği yapan bazı kentler gece aydınlatmasını neredeyse tamamen bu lambalara çevirmiştir. Kaynağa göre başka hiçbir ışık kaynağı gece göğündeki parıltının bu kadar kolay süzülmesine izin vermez; ışığı tayfın geniş bir bölümüne yayılan lambalar için tek bir dar bandı kesmek yetmez.",
         "Bu pencereler gökbilimin tarihini de şekillendirdi. 1940'lara kadar gökbilimciler yalnızca görünür ve yakın kızılötesi ışıkta gözlem yapabiliyordu; radyo teleskopları radyo penceresini açarak radyo gökbilimini doğurdu. Su buharının etkisini azaltmak için gözlemevleri sık sık yüksek dağlara kurulur. Atmosferin hiç geçirmediği gama ışınları, X ışınları ve morötesinin çoğu için ise aletleri atmosferin dışına, uzaya çıkarmak gerekir. İstanbul'dan gece gökyüzüne baktığında gördüğün her şey, bu dar optik pencereden geçmiş ışıktır.",
@@ -597,7 +597,7 @@
     },
     {
       "soru": "Hidrojenin Lyman çizgileri neden yerdeki teleskoplarla gözlenemez?",
-      "cevap": "Lyman çizgilerinin hepsi yaklaşık 122 nm ve daha kısa dalga boylarında, yani morötesindedir. Atmosferin optik penceresi yaklaşık 300 nm'de başlar ve ozon morötesine neredeyse tam bir engeldir; bu yüzden Lyman çizgileri için uzaydaki aletler gerekir.",
+      "cevap": "Lyman çizgilerinin hepsi yaklaşık 122 nm ve daha kısa dalga boylarında, yani morötesindedir. Atmosferin optik penceresi yaklaşık 300 nm'de başlar ve atmosfer bu kadar kısa dalga boylu morötesini neredeyse tümüyle soğurur; bu yüzden Lyman çizgileri için uzaydaki aletler gerekir.",
       "kid": "d2s11"
     },
     {
@@ -713,8 +713,16 @@
       "url": "https://en.wikipedia.org/wiki/Radio_window"
     },
     {
-      "ad": "ESA Eduspace – Atmospheric interference",
-      "url": "https://www.esa.int/SPECIALS/Eduspace_EN/SEMUYP3Z2OF_2.html"
+      "ad": "NASA Earth Observatory – Remote Sensing: Absorption Bands and Atmospheric Windows",
+      "url": "https://earthobservatory.nasa.gov/features/RemoteSensing/remote_04.php"
+    },
+    {
+      "ad": "NASA Science – Ultraviolet Waves",
+      "url": "https://science.nasa.gov/ems/10_ultravioletwaves/"
+    },
+    {
+      "ad": "NASA Science – Landsat Thermal Infrared Sensor (TIRS)",
+      "url": "https://science.nasa.gov/mission/landsat/tirs"
     },
     {
       "ad": "Wikipedia – Speed of light",
