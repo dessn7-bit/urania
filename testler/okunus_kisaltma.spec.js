@@ -22,6 +22,7 @@ const { okunus } = require('../okunus.js');
       site ve ürün adları ile yerleşik bilim kısaltmaları (CMB, WIMP, MOND, QED …). Türkçe karşılığı olmayan özel addır;
       konuşma motoru bunları harf harf ya da sözcük gibi okur, metinde de böyle geçer (NASA'nın, ESA'ya). Açılmaz. */
 const OZEL_AD = [
+  'COSMOS CW EMBER', // 2026-12-05: CW-LRD-z10, COSMOS-Web, EMBER (özel adlar)
   'AAS AAVSO AB ACS ACT ADMX ADONIS AGB AGN ALH ALHA ALMA ALPHA ALPO AM AME AMNH AMPS ANAIS AP APEX APIN APM',
   'APOD APOGEE APS ARAS arXiv ASAS ASASSN ASLA AT ATERUI ATLAS BAA BAO BAV BBC BBN BD BELA BepiColombo BGS BH',
   'BICEP BIPM BL BOOMERanG CAI CAM CaSSIS CCAPP CCC CCD CDF CDM CelesTrak CERN CF CfA CFT CGPM CHARA CHIME',
