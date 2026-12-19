@@ -221,11 +221,14 @@ def tarih_cr(x):
 
 def lisans_cr(x):
     ls = x.get('license') or []
-    # yayımlanmış sürümün (vor) lisansı; yoksa açık (Creative Commons) bir lisans. Metin madenciliği (tdm) lisansı makalenin
-    # yeniden kullanım lisansı DEĞİLDİR, alınmaz.
-    vor = [l for l in ls if l.get('content-version') == 'vor'] or [l for l in ls if 'creativecommons.org' in l.get('URL', '')]
-    if not vor:
+    # Yalnız yayımlanmış sürümün (vor) lisansı makalenin yeniden kullanım lisansıdır (YONTEM). Kabul edilmiş el yazmasının (am)
+    # ya da metin madenciliğinin (tdm) Creative Commons lisansı yayımlanmış sürüme geçmez: vor kaydı yoksa "açık lisans değil".
+    if not ls:
         return None
+    vor = [l for l in ls if l.get('content-version') == 'vor']
+    if not vor:
+        return {'ad': 'açık lisans değil (yayıncı koşulları)'}
+    vor = [l for l in vor if 'creativecommons.org' in l.get('URL', '')] or vor
     u = vor[0].get('URL', '')
     if 'text-and-data-mining' in u or 'tdm' in u.lower().split('/')[-1]:
         u = ''          # metin madenciliği sayfası yeniden kullanım lisansı değil: bağlantı verilmez
