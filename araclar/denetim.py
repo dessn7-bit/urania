@@ -18,7 +18,7 @@ Alt komutlar (her biri bir JSON sonuç ve bir Markdown özet yazar; bulgu varsa 
                                      ile aynı mı.
   horizons-indir <klasor>            Sabit zaman ve cisim ızgarası için JPL Horizons (İstanbul 41,0 K 29,1 D): görünür RA/Dec
                                      (kırılmasız) ve meridyen geçiş anları. İstekler sırayla. Karşılaştırma: node araclar/denetim_gok.js.
-  kutuphane <klasor>                 lib/SURUMLER.json ↔ npm'deki son sürüm (yalnız bilgi; kendiliğinden güncelleme YOK).
+  kutuphane <klasor>                 lib/SURUMLER.json ↔ npm'deki son sürüm (yalnız "bilinen_son"dan yenisi bildirilir; kendiliğinden güncelleme YOK).
 İstek başlığı: User-Agent "urania-linkcheck/1.0 (+https://github.com/dessn7-bit/urania)"; e-posta ya da kişisel veri yok.
 Tarayıcı gibi davranılmaz, bot koruması atlatılmaz; istekler yavaş ve sırayla.
 """
@@ -518,6 +518,16 @@ def horizons_indir(kl):
 
 
 # ---------------------------------------------------------------- kütüphaneler
+def surum_sirasi(s):
+    """'7.10.0' → (7, 10, 0): sayısal karşılaştırma ('7.10' > '7.9'). Ön sürüm eki ('-beta') atılır."""
+    return tuple(int(x) for x in re.findall(r'\d+', s.split('-')[0].split('+')[0]))
+
+
+def kutuphane_yeni_mi(k, son):
+    """npm'deki son sürüm, bildiğimiz en yeni sürümden (bilinen_son, yoksa depodaki) daha yeni mi?"""
+    return bool(son) and surum_sirasi(son) > max(surum_sirasi(k['surum']), surum_sirasi(k.get('bilinen_son') or '0'))
+
+
 def kutuphane(kl):
     os.makedirs(kl, exist_ok=True)
     S = json.load(open(os.path.join(KOK, 'lib', 'SURUMLER.json'), encoding='utf-8'))['kutuphaneler']
@@ -525,10 +535,10 @@ def kutuphane(kl):
     for ad, k in S.items():
         kod, ham, _ = al('https://registry.npmjs.org/' + urllib.parse.quote(ad, safe='') + '/latest', 'npm', 1.0)
         son = json.loads(ham).get('version') if kod == 200 else None
-        sonuc.append({'ad': ad, 'depoda': k['surum'], 'npm_son': son, 'yeni': bool(son and son != k['surum'])})
+        sonuc.append({'ad': ad, 'depoda': k['surum'], 'npm_son': son, 'bilinen_son': k.get('bilinen_son'), 'yeni': kutuphane_yeni_mi(k, son)})
     json.dump(sonuc, open(os.path.join(kl, 'kutuphane_sonuc.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     yeni = [x for x in sonuc if x['yeni']]
-    md = ['## Kütüphaneler', f"**Yeni sürüm: {len(yeni)}** (kendiliğinden güncellenmez)."] + [f"- {x['ad']}: depoda {x['depoda']}, npm'de {x['npm_son'] or 'okunamadı'}" for x in sonuc]
+    md = ['## Kütüphaneler', f"**Yeni sürüm: {len(yeni)}** (kendiliğinden güncellenmez)."] + [f"- {x['ad']}: depoda {x['depoda']}, npm'de {x['npm_son'] or 'okunamadı'}" + (f" ({x['bilinen_son']} sürümüne kadar incelendi, bilerek alınmadı: lib/SURUMLER.json)" if x['bilinen_son'] else '') for x in sonuc]
     open(os.path.join(kl, 'kutuphane.md'), 'w', encoding='utf-8').write('\n'.join(md) + '\n')
     open(os.path.join(kl, 'kutuphane_sayi.txt'), 'w').write(str(len(yeni)))
     print('\n'.join(md))

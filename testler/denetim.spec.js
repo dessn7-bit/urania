@@ -49,7 +49,7 @@ test('Bağlantı gruplama: en.wikipedia → MediaWiki API, arXiv → API; celest
 test('Taban listesi: 2026-10-30 denetiminin 156 "erişilemedi" URL\'si askıda; tabandaki kırık yeni sayılmaz', () => {
   const T = JSON.parse(oku('arastirma/denetim/baglanti_taban.json'));
   const say = s => T.urller.filter(x => x.sinif === s).length;
-  expect(say('erisilemedi')).toBe(156);
+  expect(say('erisilemedi')).toBe(155);   // 156 − 1: iau1812 adresi 22.12.2026'da düzeltilip tabandan çıkarıldı
   expect(T.urller.every(x => /^https?:\/\//.test(x.url) && x.not)).toBe(true);
 });
 
@@ -78,6 +78,17 @@ test('Gök denetimi: kayıtlı Horizons yanıtıyla geçiş zamanı ≤ 60 sn; b
   s = JSON.parse(fs.readFileSync(path.join(d, 'gok_sonuc.json'), 'utf8'));
   expect(s.yeni.map(x => x.cisim)).toEqual(['Mars']);
   expect(fs.readFileSync(path.join(d, 'gok_sayi.txt'), 'utf8')).toBe('1');
+});
+
+test('Kütüphane denetimi: yalnız "bilinen_son"dan daha yeni sürüm kayıt açar; karşılaştırma sayısal', () => {
+  const r = pyc(`S = json.load(open('lib/SURUMLER.json', encoding='utf-8'))['kutuphaneler']; k = S['satellite.js']
+print(json.dumps({'k': k, 'gercek': {v: D.kutuphane_yeni_mi(k, v) for v in ['6.0.2', '7.1.0', '7.2.0', '7.2.1', '7.10.0', '8.0.0', None]},
+  'alansiz': {v: D.kutuphane_yeni_mi({'surum': '2.1.19'}, v) for v in ['2.1.9', '2.1.19', '2.1.20', '2.2.0']}}))`);
+  expect(r.k.surum).toBe('6.0.2');
+  expect(r.k.bilinen_son).toBe('7.2.0');
+  expect(r.k.gerekce.length).toBeGreaterThan(80);
+  expect(r.gercek).toEqual({ '6.0.2': false, '7.1.0': false, '7.2.0': false, '7.2.1': true, '7.10.0': true, '8.0.0': true, null: false });
+  expect(r.alansiz).toEqual({ '2.1.9': false, '2.1.19': false, '2.1.20': true, '2.2.0': true });
 });
 
 test('Yayın kapısı (a): bozuk JSON kapıyı düşürür, sağlam veri geçer', () => {

@@ -2,7 +2,7 @@
 
 Tarih: 2026-10-28. Sütunlar: iddia | kaynak URL | kaynaktaki ifade.
 [B] = bu oturumda WebFetch ile okundu (alıntılar WebFetch özet modelinin aktardığı metindir; doğrulama ajanı bir kez daha bakmalı); [Ö] = projede önceden doğrulanmış (d1, d2, d3, d7, d10, d11, d12, d15, d17 kaynak dosyaları); [H] = bu derste yapılan hesap ya da akıl yürütme.
-Kısaltmalar: WP = en.wikipedia.org/wiki/...; TDV = https://islamansiklopedisi.org.tr/takiyyuddin-er-rasid ; MH = https://muslimheritage.com/taqi-al-din-works-sci-method/ ; RJ = https://retrospectjournal.com/2021/04/25/the-istanbul-and-uraniborg-observatories-a-comparative-study/ ; UCAR = https://www2.hao.ucar.edu/education/scientists/tycho-brahe-1546-1601 ; MAC = https://digfir-published.macmillanusa.com/universe10e/universe10e_ch4_4.html
+Kısaltmalar: WP = en.wikipedia.org/wiki/...; TDV = https://islamansiklopedisi.org.tr/takiyyuddin-er-rasid ; MH = https://muslimheritage.com/taqi-al-din-works-sci-method/ ; RJ = https://retrospectjournal.com/2021/04/25/the-istanbul-and-uraniborg-observatories-a-comparative-study/ ; UCAR = https://www2.hao.ucar.edu/education/scientists/tycho-brahe-1546-1601 ; MAC = https://mathshistory.st-andrews.ac.uk/Biographies/Brahe/ (22.12.2026: eski Macmillan sayfası universe10e_ch4_4 kalktı; aşağıdaki MAC satırlarının bilgisi MacTutor, UCAR ve WP:Tycho_Brahe'de yeniden bulundu, tırnak içi sözler eski sayfadandır)
 
 ## Bölüm 0 — Gökyüzü neden ilk bilimdi?
 

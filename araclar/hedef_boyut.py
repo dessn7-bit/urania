@@ -105,6 +105,10 @@ def main(argv):
                 kayit['buyukEksen'] = maj
                 kayit['kucukEksen'] = mn if mn else maj
                 kayit['kaynak']['boyut'] = 'OpenNGC ' + ('addendum.csv' if anahtar[0] == 'Name' and not r['Name'].startswith(('NGC', 'IC')) else 'NGC.csv') + (' (yalnız büyük eksen; daire kabul)' if not mn else '')
+            pa = sayi(r['PosAng'])
+            if pa is not None and mn and mn != maj:   # büyük eksenin yönü: kuzeyden doğuya derece (yalnız OpenNGC'de varsa)
+                kayit['konumAcisi'] = pa
+                kayit['kaynak']['konumAcisi'] = 'OpenNGC PosAng'
             v, bm = sayi(r['V-Mag']), sayi(r['B-Mag'])
             if v is not None:
                 kayit['vKadir'] = v
@@ -133,7 +137,7 @@ def main(argv):
     sonuc = {
         'aciklama': 'Dürbün hedeflerinin boyutu ve parlaklığı (görünürlük eşiği hesabı için). Türetilmiş veri; alan kaynakları her kayıtta.',
         'lisans': 'OpenNGC verisi: CC BY-SA 4.0 — Mattia Verga, OpenNGC, https://github.com/mattiaverga/OpenNGC. Bu dosya OpenNGC\'den türetilmiştir ve aynı lisansla (CC BY-SA 4.0) dağıtılır. hedefler.json\'dan alınan değerlerin kaynakları arastirma/hedefler_dogrulanmis.json ve dogrulama_messier.md.',
-        'birimler': {'buyukEksen': 'yay dakikası', 'kucukEksen': 'yay dakikası', 'vKadir': 'kadir (V)', 'bKadir': 'kadir (B)', 'yuzeyParlakligiB': 'kadir/yay sn² (B)'},
+        'birimler': {'buyukEksen': 'yay dakikası', 'kucukEksen': 'yay dakikası', 'konumAcisi': 'derece, kuzeyden doğuya (büyük eksen)', 'vKadir': 'kadir (V)', 'bKadir': 'kadir (B)', 'yuzeyParlakligiB': 'kadir/yay sn² (B)'},
         'uretim': {'tarih': datetime.date.today().isoformat(), 'arac': 'araclar/hedef_boyut.py'},
         'hedefler': cikis
     }

@@ -73,7 +73,7 @@ Not: "(hesap)" satırları kaynaklı sayılardan yapılan aritmetiktir. "(d4)", 
 - Beta bozunumu | (d31)
 - Aşağı kuarkın yukarı kuarka dönüşmesi | proton/nötron kuark bileşiminden akıl yürütme (Quark sayfası)
 - 1967 Weinberg ve Salam, elektrozayıf model | https://en.wikipedia.org/wiki/Timeline_of_particle_physics | "1967 ... Weinberg ... electroweak model"
-- Z'nin dolaylı kanıtı 1973 | https://home.cern/news/series/cern70/cern70-announcing-higgs-boson-discovery | "Indirect evidence for the Z boson came in 1973"
+- Z'nin dolaylı kanıtı 1973 | https://web.archive.org/web/20260501091556/https://home.cern/news/series/cern70/cern70-announcing-higgs-boson-discovery | "Indirect evidence for the Z boson came in 1973"
 - W Ocak 1983, Z Mayıs 1983, UA1 ve UA2, CERN; Nobel 1984 Rubbia ve van der Meer; Gargamelle nötr akımlar 1973 | https://en.wikipedia.org/wiki/W_and_Z_bosons | ilgili satırlar (denetçi yeniden açtı)
 - W 80,369 ± 0,013 (80,3692 ± 0,0133); Z 91,188 ± 0,002 (91,1880 ± 0,0020) GeV, PDG Mayıs 2024 | https://en.wikipedia.org/wiki/W_and_Z_bosons (denetçi düzeltti: önceki 80,377 ± 0,012 ve 91,1876 ± 0,0021 eski PDG değerleriydi); W ±1 yüklü, Z yüksüz; yarı ömür ~3 × 10⁻²⁵ s | aynı sayfa ve https://en.wikipedia.org/wiki/Standard_model ("W± carries an electric charge of +1 and −1"; "electrically neutral Z")
 - Örnek: 80,4 ÷ 0,938 ≈ 86; 91,2 ÷ 0,938 ≈ 97; 3 × 10⁸ × 3 × 10⁻²⁵ = 9 × 10⁻¹⁷ m = 0,09 fm; 0,09 ÷ 1,7 ≈ 0,05 | (hesap; denetçi yeniden hesapladı). Denetçi: c × t "üst sınır" değildir, zaman genişlemesiyle yol γ katı uzar; metin "zaman genişlemesini bir yana bırakırsak, kaba ölçek" diye düzeltildi
@@ -81,7 +81,7 @@ Not: "(hesap)" satırları kaynaklı sayılardan yapılan aritmetiktir. "(d4)", 
 ## Bölüm 7 — Higgs
 - 1964: Englert, Brout, Higgs, Guralnik, Hagen, Kibble; Higgs alanı | https://en.wikipedia.org/wiki/Timeline_of_particle_physics | "postulated a fundamental quantum field, now called the Higgs field"
 - Alanla etkileşme gücü → kütle | BEH mekanizmasının kavramsal özeti (CERN SM sayfası: kütlenin kökeni); ayrıntılı alıntı alınmadı
-- 4 Temmuz 2012, ATLAS ve CMS, ~125 GeV, beş sigma, iki foton ve dört lepton kanalları, ~6.000 kişi, spin sıfır tek temel parçacık, Nobel 2013, 48 yıl önce öngörülmüş, LHC 2010'dan beri ve Nisan 2012'de yeniden, sunumlar 9:00, Gianotti ATLAS sözcüsü beş sigmayı duyurdu | https://home.cern/news/series/cern70/cern70-announcing-higgs-boson-discovery | ilgili satırlar
+- 4 Temmuz 2012, ATLAS ve CMS, ~125 GeV, beş sigma, iki foton ve dört lepton kanalları, ~6.000 kişi, spin sıfır tek temel parçacık, Nobel 2013, 48 yıl önce öngörülmüş, LHC 2010'dan beri ve Nisan 2012'de yeniden, sunumlar 9:00, Gianotti ATLAS sözcüsü beş sigmayı duyurdu | https://web.archive.org/web/20260501091556/https://home.cern/news/series/cern70/cern70-announcing-higgs-boson-discovery | ilgili satırlar
 - Duyuruda "yaklaşık 126 GeV"; Nobel 8 Ekim 2013 Englert ve Higgs | https://home.cern/fr/science/physics/standard-model/ | "environ 126 GeV"; "8 octobre 2013"
 - 125,09 ± 0,24 GeV | https://en.wikipedia.org/wiki/Standard_model | parametre tablosu — 2015 ATLAS+CMS birleşimi, artık güncel değil; metinden çıkarıldı
 - Güncel ölçümler: ATLAS 2023 125,11 ± 0,11; CMS 2022 125,35 ± 0,15 GeV | https://en.wikipedia.org/wiki/Higgs_boson | "125.11±0.11 GeV/c2 by ATLAS (2023)"; "125.35±0.15 GeV/c2 by CMS (2022)" (denetçi). Metin: "yaklaşık 125,1–125,4; ATLAS 2023: 125,11 ± 0,11"
@@ -110,7 +110,7 @@ Not: "(hesap)" satırları kaynaklı sayılardan yapılan aritmetiktir. "(d4)", 
 
 ## Bölüm 10 — Parçacıkları nasıl görüyoruz?
 - Anderson: bulut odası, büyük elektromıknatıs, izlerin bükülmesi yükü ve momentumu verir, kurşun levha yönü verir | https://www.aps.org/apsnews/2004/08/discovery-positron-1932 | ilgili açıklamalar
-- Higgs: iki foton ve dört lepton kanalları, aday olaylar | https://home.cern/news/series/cern70/cern70-announcing-higgs-boson-discovery
+- Higgs: iki foton ve dört lepton kanalları, aday olaylar | https://web.archive.org/web/20260501091556/https://home.cern/news/series/cern70/cern70-announcing-higgs-boson-discovery
 - 1,5 milyar çarpışma/s | https://home.cern/resources/faqs/facts-and-fi
 - Cowan-Reines gecikmeli çakışma, saatte ~3 olay | https://physics.aps.org/story/v19/st13
 - Dedektörlerin elektronik kaydı ve yeniden kurma | genel açıklama; ayrı kaynak açılmadı

@@ -21,7 +21,7 @@ Biçim: iddia | kaynak URL | kaynaktaki ifade (kısa alıntı ya da değer). "(W
 | Chiron ~200 km (Satürn yörüngesi içindeki en büyük); kentorlar 250–300 km, Chariklo 258 km | aynı | (WebFetch özeti) |
 | 67P kütle (9.982 ± 3) × 10⁹ kg... GM 666,2 m³/s²; yoğunluk 533 ± 6; gözeneklilik %72–74; toz/buz kütlece ~4, hacimce ~2; iç türdeş, büyük boşluk yok; uçuşlarda hız sapmaları 10–100 km | https://sci.esa.int/web/rosetta/-/57310-patzold-et-al-2015 | "GM = 666.2 ± 0.2 cubic metres per second squared"; "533 ± 6 kilograms per cubic metre"; "highly porous (72–74 per cent)"; "approximately four times more dust than ice by mass"; "homogeneous ... without large voids" |
 | Not: Pätzold kütleyi İngilizce yazımla (9,982 ± 3) × 10⁹ kg verir; bu Türkçe yazımla 9.982 × 10⁹ = 9,982 × 10¹² kg eder ve Jorda'nın 9,982 × 10¹² kg değeriyle aynıdır; sağlama: GM / G = 666,2 / 6,674 × 10⁻¹¹ ≈ 9,98 × 10¹² kg | (hesap) | — |
-| Hacim 18,8 km³; yoğunluk 532 ± 7 | https://www.iaa.es/node/12759 | "18.8 ± 0.3 km³"; "532 ± 7 kg/m³" |
+| Hacim 18,8 km³; yoğunluk 532 ± 7 | https://archive.iaa.csic.es/en/node/12759 | "18.8 ± 0.3 km³"; "532 ± 7 kg/m³" |
 | Katı kısım yoğunluğu ≈ 1.970 kg/m³; su 1.000 kg/m³ | (hesap) | suyun yoğunluğu tanım gereği ~1.000 kg/m³ |
 
 ## Bölüm 2 — Uyanış
@@ -33,7 +33,7 @@ Biçim: iddia | kaynak URL | kaynaktaki ifade (kısa alıntı ya da değer). "(W
 | Halley ve Borrelly gazı küçük alanlardan saldı | https://en.wikipedia.org/wiki/Comet_nucleus | released gas only from small areas where crust holes exposed ice (WebFetch özeti) |
 | Whipple: gecikme + dönüş → itiş; Encke ivmesi; tur başına ~%0,2 kütle kaybı | https://articles.adsabs.harvard.edu/pdf/1950ApJ...111..375W | "Retrograde rotation can produce an acceleration in mean motion"; ~0.2% mass per revolution (WebFetch özeti) |
 | 3I/ATLAS su buharının çoğunu Güneş'e bakan yüzünden saldı (ESA, Nisan 2026) | https://en.wikipedia.org/wiki/3I/ATLAS | "most of its water vapor is emitted toward the Sun" (WebFetch özeti) |
-| 67P dönme 12,4041 → 12,4304 (19 Mayıs 2015) → 12,305 sa (günberi öncesi) | https://www.iaa.es/node/12759 | (WebFetch özeti) |
+| 67P dönme 12,4041 → 12,4304 (19 Mayıs 2015) → 12,305 sa (günberi öncesi) | https://archive.iaa.csic.es/en/node/12759 | (WebFetch özeti) |
 | 'Oumuamua ve 3I/ATLAS'ta kütleçekim dışı ivme | https://en.wikipedia.org/wiki/1I/%CA%BBOumuamua ; https://en.wikipedia.org/wiki/3I/ATLAS | Micheli et al. (2018); "Non-gravitational acceleration suggests a diameter..." |
 | ~5,9 dk, %0,8 | (hesap) | — |
 
@@ -119,7 +119,7 @@ Biçim: iddia | kaynak URL | kaynaktaki ifade (kısa alıntı ya da değer). "(W
 | Steins 2008 ~800 km; Lutetia 2010 | aynı | "Steins at about 800 km (2008)"; Lutetia flyby July 2010 |
 | Philae 12 Kasım 2014; üç temas; zıpkınlar ateşlenmedi; ilk sıçrama ~1 km, 1 sa 50 dk, 38 cm/s; ikinci sıçramadan 7 dk sonra durdu | aynı | "the lander did not just touch down once, but three times" (WebFetch özeti) |
 | Günberi 13 Ağustos 2015; görev sonu 30 Eylül 2016 | aynı | (WebFetch özeti) |
-| Boyutlar 4,34 × 2,60 × 2,12 km; loblar 4,10 × 3,52 × 1,63 ve 2,50 × 2,14 × 1,64; boyun %7 | https://www.iaa.es/node/12759 | (WebFetch özeti) |
+| Boyutlar 4,34 × 2,60 × 2,12 km; loblar 4,10 × 3,52 × 1,63 ve 2,50 × 2,14 × 1,64; boyun %7 | https://archive.iaa.csic.es/en/node/12759 | (WebFetch özeti) |
 | ROSINA; (5,3 ± 0,7) × 10⁻⁴; ~3 kat; Science, 9 Aralık 2014 çevrimiçi; Altwegg | https://cosmochemistry-papers.com/2014/12/11/67pchuryumov-gerasimenko-a-jupiter-family-comet-with-a-high-dh-ratio/ | "(5.3 ± 0.7) × 10−4"; "~3 times the terrestrial value" |
 | Kurtulma hızı ≈ 0,82 m/s; Dünya 11,2 km/s (d19) | (hesap) | — |
 

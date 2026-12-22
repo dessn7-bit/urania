@@ -154,7 +154,7 @@ Kısaltmalar: WIMPWP = https://en.wikipedia.org/wiki/Weakly_interacting_massive_
 - Örnek: v⁴ = GMa0; 5×10¹⁰ M☉ → 168 km/s; 10¹¹ → 200 km/s; ⁴√2 = 1,19 | hesap | (6,6743e-11 × 9,94e40 × 1,2e-10)^0,25 = 1,680e5 m/s
 
 ## Bölüm 13 — Euclid, Rubin
-- Euclid 1 Temmuz 2023 17:12 CEST, Falcon 9, Cape Canaveral; L2 ~1,5 milyon km; 1,2 m; 6 yıl; gökyüzünün üçte biri; milyarlarca galaksi, 10 milyar ışık yılı | https://m.esa.int/Newsroom/Press_Releases/ESA_s_Euclid_lifts_off_on_quest_to_unravel_the_cosmic_mystery_of_dark_matter_and_dark_energy | ilgili değerler
+- Euclid 1 Temmuz 2023 17:12 CEST, Falcon 9, Cape Canaveral; L2 ~1,5 milyon km; 1,2 m; 6 yıl; gökyüzünün üçte biri; milyarlarca galaksi, 10 milyar ışık yılı | https://www.esa.int/Newsroom/Press_Releases/ESA_s_Euclid_lifts_off_on_quest_to_unravel_the_cosmic_mystery_of_dark_matter_and_dark_energy | ilgili değerler
 - DR1-Foundation Kasım 2026 (~1900 deg²); tam DR1 2027 ortası; güncelleme 15 Haziran 2026 | https://www.cosmos.esa.int/web/euclid/dr1-timeline | "November 2026: DR1-Foundation" ; "Mid-2027: The complete DR1" ; ~1,900 deg²
 - Rubin LSST 29 Haziran 2026; 10 yıl; 3200 MP, en büyük dijital kamera; ~3 günde bir, ~800 kez; 20 milyar galaksi, 17 milyar yıldız; Cerro Pachón, Şili | https://www.lapp.in2p3.fr/en/2026-07-science-en-10092 | "officially began on Monday 29 June 2026" ; "3,200 megapixels" ; "every three days or so" ; "20 billion galaxies and 17 billion stars"
 - Roman 30 Ağustos 2026 fırlatıldı; karanlık madde haritası | veri/haberler.json (2026-08-30-roman-firlatildi) ; https://science.nasa.gov/blogs/roman/2026/08/30/nasas-roman-space-telescope-launches/ | haber özeti

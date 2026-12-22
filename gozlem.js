@@ -1477,7 +1477,7 @@
       const bul = e.target.closest('.bul');
       if (bul) {
         const h = durum.veri.hedefler.find(x => x.id === bul.dataset.hedef);
-        if (h && window.Bulucu) Bulucu.ac(h, { zaman: new Date(Number(bul.dataset.zaman)), gzl: durum.gzl }).catch(h => { if (window.Tani) Tani.hataEkle('bulucu: ' + (h && h.message)); });
+        if (h && window.Bulucu) Bulucu.ac(h, { zaman: new Date(Number(bul.dataset.zaman)), gzl: durum.gzl, ortam: ortamKur }).catch(h => { if (window.Tani) Tani.hataEkle('bulucu: ' + (h && h.message)); });
         return;
       }
       const b = e.target.closest('.haritada'); if (!b) return;
@@ -1581,7 +1581,7 @@
     const m = durum.veri.meteor;
     el.querySelector('#gkKaynak').innerHTML =
       'Konum ve zaman hesapları <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a> ile cihazında yapılır. ' +
-      'Yıldız ve takımyıldız verisi <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">d3-celestial</a>. ' +
+      'Yıldız ve takımyıldız verisi <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">d3-celestial</a>; bulma haritasındaki 6–8 kadir yıldızlar <a href="https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=I/259" target="_blank" rel="noopener">Tycho-2</a> (Høg ve ark. 2000; VizieR, CDS). ' +
       'Meteor verisi: <a href="' + U.guvenliUrl(m.kaynak_url) + '" target="_blank" rel="noopener">' + U.kacis(m.kaynak) + '</a>. ' +
       'Hedef koordinatları: ' + U.kacis(durum.veri.hedefKaynak) + '. ' +
       'Algol efemerisi: <a href="' + U.guvenliUrl(durum.veri.algol.kaynak_url) + '" target="_blank" rel="noopener">AAVSO VSX</a> (HJD ' + durum.veri.algol.donem_hjd + ' + ' + U.sayi(durum.veri.algol.periyot, 6) + '·E), 2020–2025 CCD minimumlarıyla 6 dk içinde uyumlu (JAAVSO). ' +

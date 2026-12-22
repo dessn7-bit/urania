@@ -1,9 +1,11 @@
 {
- "aciklama": "lib/ altındaki üçüncü taraf kütüphanelerin sürümleri. Haftalık denetim (araclar/denetim.py kutuphane) npm'deki son sürümle karşılaştırır; yeni sürüm varsa yalnız bilgi kaydı (issue) açılır, kendiliğinden güncelleme YAPILMAZ.",
+ "aciklama": "lib/ altındaki üçüncü taraf kütüphanelerin sürümleri. Haftalık denetim (araclar/denetim.py kutuphane) npm'deki son sürümle karşılaştırır; yeni sürüm varsa yalnız bilgi kaydı (issue) açılır, kendiliğinden güncelleme YAPILMAZ. \"bilinen_son\": incelenmiş ama bilerek alınmamış son sürüm; kayıt ancak bundan daha yeni bir sürüm çıkınca açılır, gerekçe \"gerekce\" alanında.",
  "belirlenme": "2026-11-10",
  "kutuphaneler": {
   "astronomy-engine": {"surum": "2.1.19", "dosya": "lib/astronomy.browser.min.js", "kanit": "md5 007e65c53e9f162e2b6ec87ed0c08b96 = npm astronomy-engine@2.1.19 paketindeki astronomy.browser.min.js"},
-  "satellite.js": {"surum": "6.0.2", "dosya": "lib/satellite.min.js", "kanit": "md5 e785db80894d4a623477f28ded4b11bb = npm satellite.js@6.0.2 paketindeki dist/satellite.min.js (4.1.1–7.1.0 arası paketlerle karşılaştırıldı)"},
+  "satellite.js": {"surum": "6.0.2", "dosya": "lib/satellite.min.js", "kanit": "md5 e785db80894d4a623477f28ded4b11bb = npm satellite.js@6.0.2 paketindeki dist/satellite.min.js (4.1.1–7.1.0 arası paketlerle karşılaştırıldı)",
+   "bilinen_son": "7.2.0",
+   "gerekce": "6.0.2'de kalınıyor (karar 2026-12-22). 7.0.0'dan beri paket yalnızca ESM; klasik ve küçültülmüş derlemeler kaldırıldı, Urania ise lib/satellite.min.js'i klasik betik olarak yüklüyor. 7.0.0–7.2.0 değişiklik günlüğünde güvenlik düzeltmesi yok; kullandığımız işlevlere değen tek düzeltme 7.2.0'daki json2satrec EPOCH mikrosaniyeleri. Depodaki 105 GP kaydıyla 5 gün boyunca ölçülen en büyük fark: konumda 7,7 m, yükseklikte 0,0001°, azimutta 0,0006° (görünür sonuç değişmiyor). Kaynak: https://github.com/shashwatak/satellite-js/blob/develop/CHANGELOG.md"},
   "geomagnetism": {"surum": "0.2.0", "dosya": "lib/geomag.min.js", "kanit": "dosya tek pakete derlenmiş (birebir karşılaştırılamaz); içindeki WMM-2025 modeli npm'de yalnız geomagnetism@0.2.0'da (2024-12-22) var (data/wmm-2025.json)"}
  }
 }

@@ -33,7 +33,7 @@
     kuiperNasa: { ad: 'NASA Science: Kuiper Belt Facts', url: 'https://science.nasa.gov/solar-system/kuiper-belt/facts/' },
     rubin: { ad: 'SLAC: Rubin\'in ilk cüce gezegen adayı (2026)', url: 'https://www6.slac.stanford.edu/news/2026-10-27-nsf-doe-vera-c-rubin-observatory-reveals-its-first-dwarf-planet-candidate-our-solar' },
     patzold: { ad: 'ESA: Pätzold ve ark., 67P\'nin yoğunluğu ve gözenekliliği', url: 'https://sci.esa.int/web/rosetta/-/57310-patzold-et-al-2015' },
-    jorda: { ad: 'IAA: Jorda ve ark., 67P\'nin biçimi', url: 'https://www.iaa.es/node/12759' },
+    jorda: { ad: 'IAA: Jorda ve ark., 67P\'nin biçimi', url: 'https://archive.iaa.csic.es/en/node/12759' },
     oortNasa: { ad: 'NASA Science: Oort Cloud Facts', url: 'https://science.nasa.gov/solar-system/oort-cloud/facts' },
     gaiaGliese: { ad: 'ESA: Close encounters of the stellar kind', url: 'https://www.esa.int/Science_Exploration/Space_Science/Gaia/Close_encounters_of_the_stellar_kind' },
     oumuamua: { ad: 'Wikipedia: 1I/ʻOumuamua', url: 'https://en.wikipedia.org/wiki/1I/%CA%BBOumuamua' },

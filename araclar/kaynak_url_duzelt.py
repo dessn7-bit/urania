@@ -2,6 +2,7 @@
 IPFS yansıları, cavac.at, wikiwand.com, Kiwix aynaları ve Wikipedia'nın web arşivi anlık görüntüleri (UNT web arşivi,
 web.archive.org). Kopyalar eski anlık görüntü olabilir ve bazılarında (cavac.at) sayfaya gizlenmiş talimatlar bulundu;
 okura her zaman asıl kaynak gösterilir. Wikipedia DIŞI sitelerin arşiv kopyalarına dokunulmaz (asıl sayfa kalkmış olabilir).
+Ayrıca kalkmış (404) ya da taşınmış sayfaların adresini TASINAN tablosundaki doğrulanmış yeni adrese çevirir.
 Kullanım: python3 araclar/kaynak_url_duzelt.py   (arastirma/dersler_v2/*.json, *_kaynak.md, arastirma/*.md, cizim_*.js)
 İki kez çalıştırılırsa ikincisi 0 değişiklik verir."""
 import glob, os, re
@@ -28,6 +29,26 @@ ETIKET = [  # kaynak adındaki kopya notu
     (re.compile(r'Wikipedia \((?:Wikiwand|IPFS kopyası)\)'), 'Wikipedia'),
     (re.compile(r'Cavacopedia \(Wikipedia kopyası\) – '), 'Wikipedia: '),
 ]
+# Kalkmış ya da taşınmış sayfalar (22.12.2026 denetimi, kayıt #2): eski tam adres → (yeni adres, varsa yeni kaynak adı (eski ad, yeni ad)).
+# Her yeni sayfa açıldı ve derste dayanılan bilgi içinde bulundu. Önce aynı kurumun güncel sayfası, yoksa web arşivi kopyası.
+WA = 'https://web.archive.org/web/'
+# IMO takvimi (d19) burada yok: değerler iki ayrı sayfaya bölündü, kaynakta tek tek düzeltildi; d22_kaynak.md'deki eski kayıt yerinde kalır.
+TASINAN = {
+    'https://apex.asteroidmission.org/preview/About/About_Apophis.html': ('https://science.nasa.gov/solar-system/asteroids/apophis-facts/', ('OSIRIS-APEX (Arizona Üniv./NASA) – About Apophis', 'NASA – Apophis Facts')),
+    'https://m.esa.int/Newsroom/Press_Releases/ESA_s_Euclid_lifts_off_on_quest_to_unravel_the_cosmic_mystery_of_dark_matter_and_dark_energy': ('https://www.esa.int/Newsroom/Press_Releases/ESA_s_Euclid_lifts_off_on_quest_to_unravel_the_cosmic_mystery_of_dark_matter_and_dark_energy', None),
+    'https://exploration.jsc.nasa.gov/interaction/lmdp/documents/Comets_Lithograph_h.pdf': ('https://www.nasa.gov/wp-content/uploads/2009/12/comets_lithograph.pdf', None),
+    'https://repository.ias.ac.in/55225': ('https://arxiv.org/abs/0804.0116', None),
+    'https://www.iaa.es/node/12759': ('https://archive.iaa.csic.es/en/node/12759', None),
+    'https://www.aavso.org/index.php/node/74419': (WA + '20230801174008/https://www.aavso.org/node/74419', None),
+    'https://grahamfarmelo.com/?p=1293': (WA + '20160103184751/http://grahamfarmelo.com:80/why-trust-a-theory/', None),
+    'https://iau.org/news/pressreleases/detail/iau1812': ('https://www.iau.org/Iau/News/PR2018/hubble-lemaitre-law-renamed.aspx', None),
+    'https://home.cern/news/series/cern70/cern70-announcing-higgs-boson-discovery': (WA + '20260501091556/https://home.cern/news/series/cern70/cern70-announcing-higgs-boson-discovery', None),
+    'https://dunlap.utoronto.ca/coolcosmos/bigbang.php': (WA + '20241205153804/https://www.dunlap.utoronto.ca/coolcosmos/bigbang.php', None),
+    'https://newatlas.com/space/reservoir-salty-water-found-ceres-dwarf-planet': (WA + '20251213111703/https://newatlas.com/space/reservoir-salty-water-found-ceres-dwarf-planet/', None),
+    'https://slittlefair.staff.shef.ac.uk/teaching/phy241/lectures/l03': (WA + '20240908043045/https://slittlefair.staff.shef.ac.uk/teaching/phy241/lectures/l03/', None),
+    'https://www.lickobservatory.org/explore/historical-resources/the-lick-observatory-eclipse-expeditions-general-relativity-and-the-bending-of-starlight/': (WA + '20231202044817/https://www.lickobservatory.org/explore/historical-resources/the-lick-observatory-eclipse-expeditions-general-relativity-and-the-bending-of-starlight/', None),
+    'https://digfir-published.macmillanusa.com/universe10e/universe10e_ch24_2.html': ('https://imagine.gsfc.nasa.gov/science/objects/active_galaxies2.html', ('Freedman ve Kaufmann, Universe 10. baskı, 24-1 Quasars', 'NASA Imagine the Universe – Active Galaxies as X-ray and Gamma-ray Sources')),
+}
 dosyalar = (glob.glob(os.path.join(K, 'arastirma/dersler_v2/d*.json')) + glob.glob(os.path.join(K, 'arastirma/dersler_v2/d*_kaynak.md'))
             + glob.glob(os.path.join(K, 'arastirma/*.md')) + glob.glob(os.path.join(K, 'cizim_*.js')))
 toplam = etiket = 0
@@ -36,6 +57,9 @@ for yol in dosyalar:
     for d, y in DESEN: s, n = d.subn(y, s); toplam += n
     for a, b in BASLIK.items():
         s, n = re.subn(re.escape(a) + r'(?=["\'\s|)]|$)', b, s); toplam += n
+    for a, (b, ad) in TASINAN.items():   # arşiv adresinin içinde geçen eski adres yeniden çevrilmez (önünde "/" var)
+        s, n = re.subn(r'(?<!/)' + re.escape(a) + r'(?=["\'\s|)]|$)', lambda _: b, s); toplam += n
+        if n and ad: s = s.replace(ad[0], ad[1])
     for d, y in ETIKET: s, n = d.subn(y, s); etiket += n
     if s != s0: open(yol, 'w', encoding='utf-8', newline='').write(s)
 print('çevrilen adres:', toplam, '· temizlenen kopya etiketi:', etiket)

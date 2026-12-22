@@ -132,7 +132,7 @@ Kısaltmalar:
 |---|---|---|---|
 | 1 | Uzaklığa orantılı uzaklaşma; v = H0 D | WP:Hubble%27s_law | "galaxies are moving away from Earth at speeds proportional to their distance" ; "It is described by the equation v = H0D" |
 | 2 | Lemaître 1927 (Hubble'dan iki yıl önce), Fransızca, az etkili dergi; Hubble 1929 | WP:Hubble%27s_law | "In 1927, two years before Hubble published his own article, the Belgian priest and astronomer Georges Lemaître was the first to publish research deriving what is now known as Hubble's law." ; "published in French in a low-impact journal" ; "work published by Edwin Hubble in 1929" |
-| 3 | IAU 2018, %78 | https://iau.org/news/pressreleases/detail/iau1812 (WebFetch) | "The proposed resolution has been accepted with 78% of the votes in favour and 20% against (and 2% abstaining)." |
+| 3 | IAU 2018, %78 | https://www.iau.org/Iau/News/PR2018/hubble-lemaitre-law-renamed.aspx (WebFetch) | "The proposed resolution has been accepted with 78% of the votes in favour and 20% against (and 2% abstaining)." |
 | 4 | H0 = 67,4 ± 0,5 | PLANCK | "Hubble constant $H_0 = (67.4\pm 0.5)$km/s/Mpc" |
 | 5 | 1 Mpc ≈ 3,26 milyon ışık yılı | WP:Hubble%27s_law + HESAP | "1 megaparsec (3.09×1019 km)" ; 3,09×10^19 / 9,461×10^12 km = 3,27×10^6 ışık yılı |
 | 6 | Genişleme bir şeyin içine doğru değil | WP:Expansion_of_the_universe | "It is an intrinsic expansion, so it does not mean that the universe expands into anything or that space exists outside it." |

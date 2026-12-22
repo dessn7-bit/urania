@@ -1,0 +1,12 @@
+{
+ "kaynak": "Tycho-2 (Høg ve ark. 2000, A&A 355, L27; CDS I/259 tyc2 + suppl_1), VizieR CfA aynası https://vizier.cfa.harvard.edu, 22.12.2026; üreten araclar/sonuk_yildiz.py, ayrıntı arastirma/sonuk_yildiz_kaynak.md",
+ "adet": 40362,
+ "sinir": 8.0,
+ "donem": "J2000 (ICRS)",
+ "enBuyukKonumHatasi_derece": 0.00306,
+ "bicim": "küçük uçlu, sütun sütun: ra uint16[n], dec uint16[n], kadir uint8[n], bv uint8[n]; kadire göre sıralı; 6 kadirlik yildizlar.json içindeki yıldızlar yok",
+ "ra": "kod*360/65536",
+ "dec": "kod*180/65535-90",
+ "kadir": "2+kod*0.025",
+ "bv": "kod*0.02-0.5 (255: bilinmiyor)"
+}

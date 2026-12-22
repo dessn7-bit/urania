@@ -442,5 +442,5 @@
     return { ciz, yerlesim: () => yerlesim };
   }
 
-  window.Harita = { olustur };
+  window.Harita = { olustur, bvRenk };
 })();

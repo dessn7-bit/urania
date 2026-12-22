@@ -61,7 +61,7 @@ Not: Tüm satırlar bu oturumda (30 Ekim 2026) WebFetch ile açılan sayfalardan
 ## Bölüm 8 — Işığın bükülmesi ve 1919
 - Soldner 1801 (yayın 1804) Newton hesabı | Tests of general relativity (arşiv) | "Soldner calculated Newtonian deflection in 1801 (published 1804)"
 - Brovary bugün Ukrayna'da (Kyiv Oblast) | https://en.wikipedia.org/wiki/Brovary | "City in Kyiv Oblast, Ukraine" (wikitext; 1914'te Rus İmparatorluğu)
-- 1911 Einstein önerisi; Lick 1914 Brovary (Rusya), bulut, savaş başladı | https://www.lickobservatory.org/explore/historical-resources/the-lick-observatory-eclipse-expeditions-general-relativity-and-the-bending-of-starlight/ | August 1914 Brovary; "Clouds prevent any photographic plates"; WWI broke out
+- 1911 Einstein önerisi; Lick 1914 Brovary (Rusya), bulut, savaş başladı | https://web.archive.org/web/20231202044817/https://www.lickobservatory.org/explore/historical-resources/the-lick-observatory-eclipse-expeditions-general-relativity-and-the-bending-of-starlight/ | August 1914 Brovary; "Clouds prevent any photographic plates"; WWI broke out
 - 1,75″ GR, 0,87″ Newton | https://arxiv.org/pdf/2010.13744 | "1.75 arcsec at the Sun's limb"; Newtonian "half that, 0.87"
 - 29 Mayıs 1919; Sobral ve Príncipe; Sobral 4 inç 1,98 ± 0,12; Príncipe 1,61 ± 0,30; 6 Kasım 1919 ortak toplantı; 7 Kasım basın | aynı | değerler ve tarihler sayfada
 - Eddington ve Dyson; İngiliz ekipleri | aynı (Dyson, Eddington) ve Lick sayfası ("British expeditions")

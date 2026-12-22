@@ -4,6 +4,7 @@
  "birimler": {
   "buyukEksen": "yay dakikası",
   "kucukEksen": "yay dakikası",
+  "konumAcisi": "derece, kuzeyden doğuya (büyük eksen)",
   "vKadir": "kadir (V)",
   "bKadir": "kadir (B)",
   "yuzeyParlakligiB": "kadir/yay sn² (B)"
@@ -49,6 +50,7 @@
    "tur": "galaksi",
    "kaynak": {
     "boyut": "OpenNGC NGC.csv",
+    "konumAcisi": "OpenNGC PosAng",
     "vKadir": "OpenNGC",
     "bKadir": "OpenNGC",
     "yuzeyParlakligiB": "OpenNGC SurfBr (B bandı, 25 kadir eş-ışık eğrisi içi ortalama)",
@@ -58,6 +60,7 @@
    "openngcTur": "G",
    "buyukEksen": 177.83,
    "kucukEksen": 69.66,
+   "konumAcisi": 35.0,
    "vKadir": 3.44,
    "bKadir": 4.29,
    "yuzeyParlakligiB": 23.63,

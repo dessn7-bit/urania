@@ -727,6 +727,18 @@ dialog.bulucu { width: min(560px, calc(100vw - 16px)); max-height: calc(100dvh -
 .bulucu-alan { fill: none; stroke: var(--soluk); stroke-width: 1.2; stroke-dasharray: 5 4; }
 .bulucu-yildiz { fill: var(--yildiz); }
 .bulucu-yildiz.altta { fill-opacity: .45; }
+.bulucu-sonuk { fill: var(--yildiz); }
+.bulucu-sonuk.s1 { fill-opacity: .62; }
+.bulucu-sonuk.s2 { fill-opacity: .5; }
+.bulucu-sonuk.s3 { fill-opacity: .4; }
+.bulucu-sonuk.s4 { fill-opacity: .32; }
+.bulucu-sonuk.altta { fill-opacity: .18; }
+.bulucu-secim { margin: 0 0 10px; }
+.bulucu-secim .dugme { min-height: 44px; }
+.durbun-dis { fill: var(--levha); }
+.durbun-gok { fill: var(--gece); }
+.durbun-kenar { fill: none; stroke: var(--soluk); stroke-width: 1.2; }
+.durbun-cisim-renk { stop-color: var(--hedef); }
 .bulucu-adim { stroke: var(--pirinc); stroke-width: 1.6; stroke-linecap: round; }
 .bulucu-ok { fill: var(--pirinc); }
 .bulucu-durak { fill: none; stroke: var(--pirinc); stroke-width: 1.2; }

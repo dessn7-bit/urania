@@ -23,7 +23,7 @@ Kısaltmalar: WP:X = https://en.wikipedia.org/wiki/X ; PLANCK = https://arxiv.or
 | Üç doğrudan kanıt | WP:Big_Bang (WF) | "the expansion of the universe according to Hubble's law," "discovery and measurement of the cosmic microwave background," and "the relative abundances of light elements produced by Big Bang nucleosynthesis." |
 | Uzaklığa orantılı uzaklaşma | WP:Hubble%27s_law (ÖNCEKİ DOĞRULAMA d8 #1) | "galaxies are moving away from Earth at speeds proportional to their distance" |
 | Lemaître 1927, Hubble 1929 | WP:Hubble%27s_law (ÖNCEKİ DOĞRULAMA d8 #2) | "In 1927, two years before Hubble published his own article, the Belgian priest and astronomer Georges Lemaître was the first to publish research deriving what is now known as Hubble's law." ; "work published by Edwin Hubble in 1929" |
-| IAU 2018 oylaması | https://iau.org/news/pressreleases/detail/iau1812 (ÖNCEKİ DOĞRULAMA d8 #3) | "The proposed resolution has been accepted with 78% of the votes in favour" |
+| IAU 2018 oylaması | https://www.iau.org/Iau/News/PR2018/hubble-lemaitre-law-renamed.aspx (ÖNCEKİ DOĞRULAMA d8 #3) | "The proposed resolution has been accepted with 78% of the votes in favour" |
 | Kararlı Durum; 1960'ların sonunda yanlış kabul; 1964 arka plan ışıması | WP:Big_Bang (WF) | "By the late 1960s most cosmologists were convinced that competing steady-state model of cosmic evolution was incorrect." ; "The discovery and confirmation of the CMB in 1964 secured the Big Bang" |
 
 ## Bölüm 3 — İlk saniyeler
@@ -194,7 +194,7 @@ Bu oturumda WF = WebFetch ile okunan sayfa (alıntı WebFetch çıktısının ak
 | Digges ilk; Kepler 1610; Halley ve de Cheseaux 18. yy; Poe Eureka 1848 | aynı (WF) | "the first to conceive of anything like the paradox was Thomas Digges." ; Kepler "also posed the problem in 1610." ; "the paradox took its mature form in the 18th-century work of Edmond Halley and Jean-Philippe Loys de Cheseaux." ; Eureka (1848) "anticipated some qualitative aspects of the solution." |
 | Görünen yıldız sayısı evrenin yaşıyla sınırlı; genişleme dalga boyunu uzatır; yıldız yüzeyi enerjisinden 2,73 K'e; mm dalga boyu göze karanlık; tam açıklama sonlu yaş + kırmızıya kayma | aynı (WF) | "the number of visible stars is limited by the age of the universe." ; "increases the wavelength of visible light" ; "dramatically redshifted from the energy similar to star surfaces down to 2.73 K" ; "millimeters instead of nanometers), which appear dark to the naked eye." ; "A full explanation involves a combination of finite age and redshifts." |
 | Orman benzetmesi | Öğretici benzetme (paradoksun bakış çizgisi biçimi; aynı sayfa) | — |
-| Eski TV karıncalanmasının küçük bir kısmı arka plan ışımasından | https://dunlap.utoronto.ca/coolcosmos/bigbang.php (WF; arama sonucu) | "Tune into static on your old TV." ; "A small fraction of that static is caused by the microwave afterglow from the origin of the universe." (yüzde verilmiyor; derse yüzde yazılmadı) |
+| Eski TV karıncalanmasının küçük bir kısmı arka plan ışımasından | https://web.archive.org/web/20241205153804/https://www.dunlap.utoronto.ca/coolcosmos/bigbang.php (22.12.2026: arşiv kopyası açıldı) | "Some of the static picked up by the old TV includes a bit of the white-hot light of the early universe" (yüzde verilmiyor; derse yüzde yazılmadı) |
 | Şehirde göğün parıltısı ışık kirliliği | d1 (Bortle ölçeği) | — |
 
 ### Bölüm: İlk saniyeler (eklemeler)
@@ -318,7 +318,7 @@ Yeniden açılan sayfalar (WebFetch): WP Cosmic microwave background, Big Bang n
 | Değişiklik / bulgu | Kaynak URL | Kaynaktaki ifade |
 |---|---|---|
 | DÜZELTME (yanlış aktarım): LAP1-B'nin üç öngörüsünden üçüncüsü "5×10⁷ M☉ hale" değil, "birkaç bin M☉'lik küçük kümeler halinde oluşma"; 5×10⁷ M☉ hale yazarların uyum sonucu. Metin düzeltildi | https://scholars.utoledo.edu/display/other_activity-59821 | üç öngörü: "formation in extremely low-metallicity halos..." ; "a top-heavy initial mass function" ; low-mass clusters "of a few thousand solar masses" ; "consistent with ... a dark matter halo of ~5×10⁷ M☉" (WebFetch özeti) |
-| YUMUŞATMA: CoolCosmos sayfası yayıncısını belirtmiyor; "Toronto Üniversitesi'nde yayımlanan" → "CoolCosmos adlı eğitim sayfası" | https://dunlap.utoronto.ca/coolcosmos/bigbang.php | "A small fraction of that static is caused by the microwave afterglow from the origin of the universe." ; yayıncı adı yok |
+| YUMUŞATMA: CoolCosmos sayfası yayıncısını belirtmiyor; "Toronto Üniversitesi'nde yayımlanan" → "CoolCosmos adlı eğitim sayfası" | https://web.archive.org/web/20241205153804/https://www.dunlap.utoronto.ca/coolcosmos/bigbang.php | "A small fraction of that static is caused by the microwave afterglow from the origin of the universe." ; yayıncı adı yok |
 | DÜZELTME (atıf): Olbers 1826 "başka kaynak" değil, kaynakçadaki Olbers yayını | https://en.wikipedia.org/wiki/Olbers_paradox | "who described it in 1823" ; kaynakça: "H. W. M. Olbers (1826)" |
 | EK (güncellik): HD 140283 uzaklığı NASA 2013'te 190,1 ışık yılı; güncel WP ~200 ışık yılı; ikisi de metinde | https://en.wikipedia.org/wiki/HD_140283 ; NASA 2013 | "about 200 light years away" ; "190.1 light-years" |
 | DÜZELTME (Türkçe/sayı): "birkaç binde biri kadar enerji" belirsizdi → "yaklaşık 3.000 ile 5.000 kat küçük" | HESAP | 1,8/6,33×10⁻⁴ = 2.845 ; 3,3/6,33×10⁻⁴ = 5.217 |

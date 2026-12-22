@@ -134,7 +134,7 @@ Kısaltmalar: WP:X = https://en.wikipedia.org/wiki/X
 |---|---|---|
 | Aktif galaksi: küçük, parlak, değişken çekirdek | https://imagine.gsfc.nasa.gov/science/objects/active_galaxies1.html (WF) | "Active galaxies are galaxies that have a small core of emission embedded at the center of an otherwise typical galaxy." (WF özeti: core bright and variable) |
 | Dev kara delik merkezden madde çeker; yığılma diski; kütleçekimi ve sürtünmeyle ısınır | aynı | "In an active galaxy, its supermassive black hole is accreting material from the galaxy's dense central region." ; "This disk, called an accretion disk, heats up due to the gravitational and frictional forces at work." |
-| Hızlı değişkenlik → küçük bölge | https://digfir-published.macmillanusa.com/universe10e/universe10e_ch24_2.html (WF) | "The rapid variability of active galactic nuclei tells us that they must be very small" |
+| Hızlı değişkenlik → küçük bölge | https://imagine.gsfc.nasa.gov/science/objects/active_galaxies2.html (22.12.2026: eski Macmillan sayfası kalktı) | "change brightness over fairly short timescales. Such variability pointed to emission coming from a fairly small area." |
 | Tüm AGN'ler sıcak gaz + dev kara delik | aynı | "all AGN are powered by hot gas accreting around a supermassive black hole" |
 | Jetler: ışık hızına yakın, radyo; AGN'lerin ~onda biri | NASA active_galaxies1 (WF) | "These jets, which emerge at nearly the speed of light, become a powerful source of radio wave emission." ; "In about one out of ten AGN" |
 | Radyo galaksileri, kuasarlar, blazarlar güçlü jetli | aynı | "Radio galaxies, quasars, and blazars are AGN with strong jets" |

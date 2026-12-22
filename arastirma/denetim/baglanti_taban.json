@@ -1,13 +1,8 @@
 {
  "aciklama": "Haftalık bağlantı denetiminin taban listesi (araclar/denetim.py). Buradaki URL kırık ya da doğrulanamaz çıksa da kayıt açılmaz; yalnız bu listede OLMAYAN yeni kırıklar raporlanır. Kaynak: arastirma/denetim/2026-10-30/alan5_icerik.md tablosu (156 erişilemedi + 21 ölü + 5 alan adı yok + 4 atlandı).",
  "olusturma": "2026-11-10",
+ "guncelleme": "2026-12-22: düzeltilen 16 kırık adres çıkarıldı (arastirma/denetim/2026-12-22_kirik_baglanti.md)",
  "urller": [
-  {
-   "sinif": "olu",
-   "kod": "404",
-   "url": "https://apex.asteroidmission.org/preview/About/About_Apophis.html",
-   "not": "bilinen kırık (2026-10-30, 404/410); düzeltilene kadar tabanda"
-  },
   {
    "sinif": "olu",
    "kod": "404",
@@ -53,43 +48,7 @@
   {
    "sinif": "olu",
    "kod": "404",
-   "url": "https://dunlap.utoronto.ca/coolcosmos/bigbang.php",
-   "not": "bilinen kırık (2026-10-30, 404/410); düzeltilene kadar tabanda"
-  },
-  {
-   "sinif": "olu",
-   "kod": "404",
-   "url": "https://grahamfarmelo.com/?p=1293",
-   "not": "bilinen kırık (2026-10-30, 404/410); düzeltilene kadar tabanda"
-  },
-  {
-   "sinif": "olu",
-   "kod": "404",
-   "url": "https://home.cern/news/series/cern70/cern70-announcing-higgs-boson-discovery",
-   "not": "bilinen kırık (2026-10-30, 404/410); düzeltilene kadar tabanda"
-  },
-  {
-   "sinif": "olu",
-   "kod": "410",
-   "url": "https://newatlas.com/space/reservoir-salty-water-found-ceres-dwarf-planet",
-   "not": "bilinen kırık (2026-10-30, 404/410); düzeltilene kadar tabanda"
-  },
-  {
-   "sinif": "olu",
-   "kod": "404",
    "url": "https://rallypoint.com/shared-links/michael-faraday-s-generator",
-   "not": "bilinen kırık (2026-10-30, 404/410); düzeltilene kadar tabanda"
-  },
-  {
-   "sinif": "olu",
-   "kod": "404",
-   "url": "https://repository.ias.ac.in/55225",
-   "not": "bilinen kırık (2026-10-30, 404/410); düzeltilene kadar tabanda"
-  },
-  {
-   "sinif": "olu",
-   "kod": "404",
-   "url": "https://slittlefair.staff.shef.ac.uk/teaching/phy241/lectures/l03",
    "not": "bilinen kırık (2026-10-30, 404/410); düzeltilene kadar tabanda"
   },
   {
@@ -101,61 +60,13 @@
   {
    "sinif": "olu",
    "kod": "404",
-   "url": "https://www.aavso.org/index.php/node/74419",
-   "not": "bilinen kırık (2026-10-30, 404/410); düzeltilene kadar tabanda"
-  },
-  {
-   "sinif": "olu",
-   "kod": "404",
-   "url": "https://www.iaa.es/node/12759",
-   "not": "bilinen kırık (2026-10-30, 404/410); düzeltilene kadar tabanda"
-  },
-  {
-   "sinif": "olu",
-   "kod": "404",
    "url": "https://www.imo.net/calendar/2024",
-   "not": "bilinen kırık (2026-10-30, 404/410); düzeltilene kadar tabanda"
-  },
-  {
-   "sinif": "olu",
-   "kod": "404",
-   "url": "https://www.imo.net/resources/calendar/",
-   "not": "bilinen kırık (2026-10-30, 404/410); düzeltilene kadar tabanda"
-  },
-  {
-   "sinif": "olu",
-   "kod": "404",
-   "url": "https://www.lickobservatory.org/explore/historical-resources/the-lick-observatory-eclipse-expeditions-general-relativity-and-the-bending-of-starlight/",
    "not": "bilinen kırık (2026-10-30, 404/410); düzeltilene kadar tabanda"
   },
   {
    "sinif": "alan-adi-yok",
    "kod": "DNS",
    "url": "https://digfir-published.macmillanusa.com/universe10e/universe10e_ch12_5.html",
-   "not": "bilinen kırık: alan adı yok (2026-10-30)"
-  },
-  {
-   "sinif": "alan-adi-yok",
-   "kod": "DNS",
-   "url": "https://digfir-published.macmillanusa.com/universe10e/universe10e_ch24_2.html",
-   "not": "bilinen kırık: alan adı yok (2026-10-30)"
-  },
-  {
-   "sinif": "alan-adi-yok",
-   "kod": "DNS",
-   "url": "https://digfir-published.macmillanusa.com/universe10e/universe10e_ch4_4.html",
-   "not": "bilinen kırık: alan adı yok (2026-10-30)"
-  },
-  {
-   "sinif": "alan-adi-yok",
-   "kod": "DNS",
-   "url": "https://exploration.jsc.nasa.gov/interaction/lmdp/documents/Comets_Lithograph_h.pdf",
-   "not": "bilinen kırık: alan adı yok (2026-10-30)"
-  },
-  {
-   "sinif": "alan-adi-yok",
-   "kod": "DNS",
-   "url": "https://m.esa.int/Newsroom/Press_Releases/ESA_s_Euclid_lifts_off_on_quest_to_unravel_the_cosmic_mystery_of_dark_matter_and_dark_energy",
    "not": "bilinen kırık: alan adı yok (2026-10-30)"
   },
   {
@@ -342,12 +253,6 @@
    "sinif": "erisilemedi",
    "kod": "403",
    "url": "https://iaea.org/node/47311",
-   "not": "askıda: 2026-10-30 denetiminde ulaşılamadı (403/429, bot koruması, zaman aşımı, 5xx); ölü olduğu kanıtlanmadı"
-  },
-  {
-   "sinif": "erisilemedi",
-   "kod": "cok-yonlendirme",
-   "url": "https://iau.org/news/pressreleases/detail/iau1812",
    "not": "askıda: 2026-10-30 denetiminde ulaşılamadı (403/429, bot koruması, zaman aşımı, 5xx); ölü olduğu kanıtlanmadı"
   },
   {
