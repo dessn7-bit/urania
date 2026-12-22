@@ -115,14 +115,6 @@ test.describe('Dürbün görünümü hesabı', () => {
     }
   });
 
-  test('Sınır metni: 8 kadirden sönük küme üyesi çiziliyorsa söylenir', () => {
-    for (const [id, var_] of [['M11', true], ['M37', true], ['M45', false], ['M31', false]]) {
-      const d = Bulucu.durbunHesapla(veri, hedef(id), new Date(ZAMAN), gzl, 500, 500, null);
-      expect(d.yildizlar.some(y => y.kadir > 8.0001), id).toBe(var_);
-      expect(Bulucu.durbunSinirMetni('karanlik', {}, d), id).toBe('Karanlık gökte: 8 kadire kadar bütün yıldızlar' + (var_ ? ' ve kümenin daha sönük birkaç üyesi' : '') + '.');
-    }
-  });
-
   test('Yaygın cisim gerçek boyutunda; M31\'in büyük ekseni kuzeyden doğuya 35°; nokta hedefte elips yok', () => {
     const d = Bulucu.durbunHesapla(veri, hedef('M31'), new Date(ZAMAN), gzl, 500, 500, null);
     expect(2 * d.cisim.rx / d.olcek * 60).toBeCloseTo(177.83, 1);
@@ -256,6 +248,20 @@ test('"Bu gece": görünürlük modelinin sınırından sönük yıldız çizilm
     const hepsi = await cizilen(page);
     expect(hepsi.length).toBeGreaterThan(gece.length);
     expect(hepsi.filter(k => k <= m.s - 0.01).length).toBeLessThanOrEqual(gece.length);
+    await page.keyboard.press('Escape');
+  }
+});
+
+test('Sınır metni: 8 kadirden sönük küme üyesi çiziliyorsa söylenir, çizilmiyorsa söylenmez', async ({ page }) => {
+  await kur(page);
+  for (const [id, uyeVar] of [['M11', true], ['M37', true], ['M45', false], ['M31', false]]) {
+    await ac(page, id);
+    await page.locator('#bulucuGorunum button[data-deger="durbun"]').click();
+    await page.locator('#bulucuGok button[data-deger="karanlik"]').click();
+    expect((await cizilen(page)).some(k => k > 8.0001), id).toBe(uyeVar);
+    const bekle = 'Karanlık gökte: 8 kadire kadar bütün yıldızlar' + (uyeVar ? ' ve kümenin daha sönük birkaç üyesi' : '') + '. Alanda';
+    await expect(page.locator('#bulucuAlan')).toContainText(bekle);
+    expect(await page.locator('svg.durbun-svg').getAttribute('aria-label')).toContain(bekle);
     await page.keyboard.press('Escape');
   }
 });
