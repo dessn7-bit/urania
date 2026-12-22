@@ -1,7 +1,7 @@
 # Kırık bağlantılar (kayıt #2) — 22.12.2026
 
 Tabandaki ve son denetim koşusundaki (50473052643) kırık adresler yeniden denendi. 403, 429 ve zaman aşımı "doğrulanamadı"dır, dokunulmadı
-(dictionary.obspm.fr'nin üç sayfası 403 veriyor). Alan adı kalkmış beş adres de kırık sayıldı. Eşleme: `araclar/kaynak_url_duzelt.py` TASINAN.
+(dictionary.obspm.fr'nin dört sayfası 403 veriyor). Alan adı kalkmış beş adres de kırık sayıldı. Eşleme: `araclar/kaynak_url_duzelt.py` TASINAN.
 Her yeni sayfa açıldı, dersin dayandığı bilgi sayfada bulundu.
 
 | Ders | Eski adres | Yeni adres | Sayfada bulunan |
@@ -17,7 +17,7 @@ Her yeni sayfa açıldı, dersin dayandığı bilgi sayfada bulundu.
 | d8, d17, d57 | iau.org/news/pressreleases/detail/iau1812 | https://www.iau.org/Iau/News/PR2018/hubble-lemaitre-law-renamed.aspx | "78% of the votes in favour and 20% against (and 2% abstaining)" |
 | d32 | home.cern/news/series/cern70/cern70-announcing-higgs-boson-discovery | web.archive.org 2026-05-01 kopyası | beş sigma; 125 GeV; 1973; "four-lepton final state" |
 | d8, d58 | dunlap.utoronto.ca/coolcosmos/bigbang.php | web.archive.org 2024-12-05 kopyası | "Some of the static picked up by the old TV includes a bit of the white-hot light of the early universe" |
-| d41 | newatlas.com/space/reservoir-salty-water-found-ceres-dwarf-planet | web.archive.org 2025-12-13 kopyası | "roughly 20 million years ago"; "25 miles (40 km) deep"; "large fractures" (kraterin 92 km'si bu sayfada yok; kaynağı Wikipedia: Occator) |
+| d41 | newatlas.com/space/reservoir-salty-water-found-ceres-dwarf-planet | https://www.nasa.gov/missions/dawn/mystery-solved-bright-areas-on-ceres-come-from-salty-water-below/ | "about 20 million years ago"; "25 miles (40 kilometers) deep"; "57-mile-wide (92-kilometer-wide) Occator Crater"; "large fractures" |
 | d12 | slittlefair.staff.shef.ac.uk/teaching/phy241/lectures/l03 | web.archive.org 2024-09-08 kopyası | düz ikincil ayna, Cassegrain, alan dönmesi alıntıları |
 | d26 | www.lickobservatory.org/explore/historical-resources/… | web.archive.org 2023-12-02 kopyası | 1914 Brovary; bulut; savaş |
 | d7 | digfir-published.macmillanusa.com/…/universe10e_ch24_2.html | https://imagine.gsfc.nasa.gov/science/objects/active_galaxies2.html | "Such variability pointed to emission coming from a fairly small area" |

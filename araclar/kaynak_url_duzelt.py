@@ -44,7 +44,7 @@ TASINAN = {
     'https://iau.org/news/pressreleases/detail/iau1812': ('https://www.iau.org/Iau/News/PR2018/hubble-lemaitre-law-renamed.aspx', None),
     'https://home.cern/news/series/cern70/cern70-announcing-higgs-boson-discovery': (WA + '20260501091556/https://home.cern/news/series/cern70/cern70-announcing-higgs-boson-discovery', None),
     'https://dunlap.utoronto.ca/coolcosmos/bigbang.php': (WA + '20241205153804/https://www.dunlap.utoronto.ca/coolcosmos/bigbang.php', None),
-    'https://newatlas.com/space/reservoir-salty-water-found-ceres-dwarf-planet': (WA + '20251213111703/https://newatlas.com/space/reservoir-salty-water-found-ceres-dwarf-planet/', None),
+    'https://newatlas.com/space/reservoir-salty-water-found-ceres-dwarf-planet': ('https://www.nasa.gov/missions/dawn/mystery-solved-bright-areas-on-ceres-come-from-salty-water-below/', None),
     'https://slittlefair.staff.shef.ac.uk/teaching/phy241/lectures/l03': (WA + '20240908043045/https://slittlefair.staff.shef.ac.uk/teaching/phy241/lectures/l03/', None),
     'https://www.lickobservatory.org/explore/historical-resources/the-lick-observatory-eclipse-expeditions-general-relativity-and-the-bending-of-starlight/': (WA + '20231202044817/https://www.lickobservatory.org/explore/historical-resources/the-lick-observatory-eclipse-expeditions-general-relativity-and-the-bending-of-starlight/', None),
     'https://digfir-published.macmillanusa.com/universe10e/universe10e_ch24_2.html': ('https://imagine.gsfc.nasa.gov/science/objects/active_galaxies2.html', ('Freedman ve Kaufmann, Universe 10. baskı, 24-1 Quasars', 'NASA Imagine the Universe – Active Galaxies as X-ray and Gamma-ray Sources')),

@@ -136,6 +136,7 @@ yarıçap → fark 0.00, oran 10^(−0.4·fark) = 1.00. Denk. (73): 12.70. Çıp
 | OpenNGC CC BY-SA 4.0 | https://github.com/mattiaverga/OpenNGC README [B] | "OpenNGC is released under CC-BY-SA-4.0 license" |
 | Alanlar | database_files/NGC.csv ve addendum.csv (2026-11-09 indirildi) | MajAx, MinAx (yay dk), B-Mag, V-Mag, SurfBr (B bandı, 25 kadir eş-ışık eğrisi içi ortalama) |
 | 26 hedefin 21'i OpenNGC'de (19 Messier + NGC 869/884 NGC.csv; Mel 111, Cr 399 addendum) | [B] | M45 OpenNGC NGC.csv'de yok (Mel022 addendum'da var, kullanılmadı: boyut/kadir hedefler.json'dan); M35 ve M22 V-Mag boş → hedefler.json kadiri; Mel 111 kadir boş → hedefler.json 1.8 |
+| Büyük eksenin yönü (v58, yalnız M31: 35°) | OpenNGC NGC.csv PosAng, 2026-12-22 indirildi [B] | dosyaya yalnız bu alan alındı; OpenNGC'nin o günkü sürümünde bir hedefin V/B kadir alanları da değişmişti, görünürlük hesabı değişmesin diye 2026-11-09 değerleri korundu (betik yeniden koşulursa o değerler de değişir) |
 | Albireo, Mizar, Alcor | — | yıldız; nokta kaynak |
 | Türetilmiş dosya | veri/hedef_boyut.json | kendi lisans notu (CC BY-SA 4.0 + hedefler.json kaynakları) ve alan başına kaynak |
 

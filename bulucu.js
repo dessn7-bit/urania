@@ -22,7 +22,7 @@
      haritadaki daire gerçek alandan büyük çizilmez (alanı daha geniş bir dürbünde hedef rahatça girer). */
   const DURBUN_ALANI = G.DURBUN_ALANI;   // 6,4 — tek kaynak gok.js (kavuşum eşiği de aynı değer)
   /* "Dürbünden bak" görünümünün çapı: Celestron Cometron 7×50'nin gerçek görüş alanı, 6,6° (üreticinin ürün sayfası, yukarıda;
-     22.12.2026'da yeniden bakıldı). Adım hesabı, bulma haritasındaki daire ve kavuşum eşiği DURBUN_ALANI'nda kalır. */
+     22.12.2026'da sayfa doğrudan açılmadı (429), değer arama motorunun aynı sayfadan verdiği özetle denetlendi). Adım hesabı, bulma haritasındaki daire ve kavuşum eşiği DURBUN_ALANI'nda kalır. */
   const GORUNUM_ALANI = 6.6;
   const YILDIZ_SINIR = 6;      // veri/yildizlar.json'dan çizilen en sönük yıldız (kadir); 6–8 kadir veri/sonuk_yildizlar.bin'den
   const SONUK_SINIR = 8;       // veri/sonuk_yildizlar.bin'in sınırı (araclar/sonuk_yildiz.py)
@@ -366,11 +366,13 @@
   }
 
   /* Dürbün görünümünün metinleri. sinir: { kadir } ya da { neden } (hesaplanamadı); durum: 'gece' | 'karanlik' */
-  function durbunSinirMetni(durum, sinir) {
-    if (durum === 'karanlik') return 'Karanlık gökte: ' + sayi(SONUK_SINIR, 0) + ' kadire kadar bütün yıldızlar.';
-    if (!Number.isFinite(sinir.kadir)) return 'Bu gecenin sınırı hesaplanamıyor (' + sinir.neden + '); ' + sayi(SONUK_SINIR, 0) + ' kadire kadar bütün yıldızlar gösteriliyor.';
+  function durbunSinirMetni(durum, sinir, d) {
+    /* Kümelerin parlak üyeleri (veri/kume_uyeleri.json) 8 kadirden sönük olabilir: M11, M37 … */
+    const uye = d && d.yildizlar.some(y => y.uye && y.kadir > SONUK_SINIR) ? ' ve kümenin daha sönük birkaç üyesi' : '';
+    if (durum === 'karanlik') return 'Karanlık gökte: ' + sayi(SONUK_SINIR, 0) + ' kadire kadar bütün yıldızlar' + uye + '.';
+    if (!Number.isFinite(sinir.kadir)) return 'Bu gecenin sınırı hesaplanamıyor (' + sinir.neden + '); ' + sayi(SONUK_SINIR, 0) + ' kadire kadar bütün yıldızlar' + uye + ' gösteriliyor.';
     return 'Bu gece dürbünle burada görülebilecek en sönük yıldız yaklaşık ' + kadirB(sinir.kadir) + ' kadir' +
-      (sinir.kadir > SONUK_SINIR ? '; çizim ' + sayi(SONUK_SINIR, 0) + ' kadirde bitiyor, daha sönükleri de görebilirsin.' : '.');
+      (sinir.kadir > SONUK_SINIR ? '; çizim ' + (uye ? 'küme üyeleri dışında ' : '') + sayi(SONUK_SINIR, 0) + ' kadirde bitiyor, daha sönükleri de görebilirsin.' : '.');
   }
   function durbunSayimMetni(d, veri) {
     if (!d.enParlak) return 'Alanda bu sınırdan parlak yıldız yok.';
@@ -378,7 +380,7 @@
     return 'Alanda ' + d.yildizlar.length + ' yıldız var; en parlağı ' + (ad ? ad + ' (' + kadirB(e.kadir) + ' kadir)' : kadirB(e.kadir) + ' kadirlik bir yıldız') + '.';
   }
   function durbunOzet(d, hedef, veri, durum, sinir) {
-    return 'Dürbünden görünüm: ' + hedef.kisa + ' ortada, görüş alanı ' + sayi(d.gorus, 1) + '°. ' + durbunSinirMetni(durum, sinir) + ' ' + durbunSayimMetni(d, veri) +
+    return 'Dürbünden görünüm: ' + hedef.kisa + ' ortada, görüş alanı ' + sayi(d.gorus, 1) + '°. ' + durbunSinirMetni(durum, sinir, d) + ' ' + durbunSayimMetni(d, veri) +
       ' Üst başucu yönü, kuzey ' + YON[ekranYon(d.kuzey.dx, d.kuzey.dy)] + '.';
   }
 
@@ -660,7 +662,7 @@
     const c = ciz(), h = durbun ? null : c;
     const alan = panel.querySelector('#bulucuAlan');
     alan.hidden = !durbun;
-    alan.textContent = durbun ? durbunSinirMetni(son.gok, c.sinir) + ' ' + durbunSayimMetni(c.d, son.veri) : '';
+    alan.textContent = durbun ? durbunSinirMetni(son.gok, c.sinir, c.d) + ' ' + durbunSayimMetni(c.d, son.veri) : '';
     notYaz(c);
     const durum = panel.querySelector('#bulucuDurum');
     const tarifP = panel.querySelector('#bulucuTarif');

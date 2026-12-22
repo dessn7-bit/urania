@@ -8,6 +8,7 @@ Kullanım: python3 araclar/sonuk_yildiz.py <indirme-klasörü>   (depo DIŞINDA 
 import json, math, os, sys, urllib.parse, urllib.request
 from array import array
 from collections import defaultdict
+if hasattr(sys.stdout, 'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')   # Windows konsolu cp1254: "≤" yazılamıyor
 K = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 AYNA = 'https://vizier.cfa.harvard.edu/viz-bin/asu-tsv'
 SINIR = 8.0
