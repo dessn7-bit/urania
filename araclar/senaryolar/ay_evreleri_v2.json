@@ -1,0 +1,52 @@
+{
+  "sahne": "ay",
+  "betikler": ["lib/astronomy.browser.min.js", "gok.js", "ay.js"],
+  "sure": 34.6,
+  "crf": 13,
+  "baslangic": "2028-10-18T02:57:16Z",
+  "gorusAlani": 46,
+  "dunyaIsigi": 0.03,
+  "dokular": {
+    "ayRenk": { "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720/lroc_color_16bit_srgb_8k.tif", "sha256": "db7808e878b6a55eb409bb231eab8deb477f84b5c9d7396d76ff73e5d54992d9", "en": 8192, "boy": 4096, "bicim": "rgba" },
+    "ayYukseklik": { "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720/ldem_16_uint.tif", "sha256": "45a2b32d56e81ed30db07fead8abc842b249b6511219d9ca2c53f81bc2dc5d62", "en": 5760, "boy": 2880, "bicim": "gray16le" },
+    "dunya": { "url": "https://naturalearth.s3.amazonaws.com/50m_raster/NE2_50M_SR_W.zip", "sha256": "7e0e07089b699a3cccad98dd1b2446390d8e3f8c5006359d477a329cebcafaa9", "zipIci": "NE2_50M_SR_W/NE2_50M_SR_W.tif", "en": 2048, "boy": 1024, "bicim": "rgba" }
+  },
+  "degerler": {
+    "zaman": [[0, 2.9], [5.8, 4.4], [7.4, 5.1], [15, 14.6], [17, 15.1], [21.4, 15.7], [34.6, 15.9]],
+    "zaman2": [[0, 74.49], [22.2, 74.49], [22.9, 74.5066], [23.6, 74.517], [26.9, 74.556], [34.6, 74.577]],
+    "gecis": [[0, 0], [21.9, 0], [22.8, 1], [34.6, 1]],
+    "x": [[0, 350], [5.6, 385], [7.2, 540], [34.6, 540]],
+    "y": [[0, 1240], [5.6, 1225], [7.2, 745], [25.2, 745], [27.4, 960], [34.6, 990]],
+    "r": [[0, 740], [5.6, 700], [7.2, 265], [25.2, 265], [27.4, 450], [34.6, 510]],
+    "poz": [[0, 2.2], [6, 2], [11, 1.4], [15, 0.92], [22.9, 0.92], [27.2, 1.9]],
+    "kizil": [[0, 0], [22.8, 0.03], [25, 0.12], [28, 0.5], [34.6, 0.56]],
+    "yildiz": [[0, 0.8], [7.4, 0.7], [14, 0.12], [15.6, 0], [25.2, 0], [28.4, 0.85], [34.6, 0.9]],
+    "sema": [[0, 0], [6.8, 0], [7.6, 1], [24.7, 1], [25.6, 0], [34.6, 0]],
+    "semaX": [[0, 590], [15.5, 590], [16.9, 560]], "semaY": [[0, 1254]], "semaR": [[0, 188], [16.2, 188], [17.2, 350]],
+    "egim": [[0, 0], [15.5, 0], [17, 88]],
+    "dunyaDonus": [[0, 200], [16, 760], [34.6, 1300]]
+  },
+  "yazilar": [
+    { "bas": 0, "son": 5.8, "satirlar": ["Ay'ın karanlık kısmı", "Dünya'nın gölgesi mi?"], "bekle": { "#syEvre": "Hilal" }, "kaynak": "soru; yanıtı: NASA Top Moon Questions, https://science.nasa.gov/moon/top-moon-questions/" },
+    { "bas": 5.8, "son": 6.9, "satirlar": ["Hayır."], "bekle": { "#syTutulma": "Gölge yok" }, "kaynak": "NASA Top Moon Questions, https://science.nasa.gov/moon/top-moon-questions/ : \"Are Moon phases caused by shadows from Earth? No.\"" },
+    { "bas": 6.9, "son": 10.8, "satirlar": ["Ay'ın yarısı hep aydınlık."], "bekle": { "#syTutulma": "Gölge yok" }, "kaynak": "NASA Moon Phases, https://science.nasa.gov/moon/moon-phases/ : \"The Sun always illuminates half of the Moon while the other half remains dark\"" },
+    { "bas": 10.8, "son": 15.3, "satirlar": ["Evre, bizim gördüğümüz kısmı."], "bekle": { "#syTutulma": "Gölge yok" }, "kaynak": "NASA Moon Phases, https://science.nasa.gov/moon/moon-phases/ : \"how much we are able to see of that illuminated half changes as the Moon travels through its orbit\"" },
+    { "bas": 15.3, "son": 18.9, "satirlar": ["Yörünge yaklaşık 5° eğik."], "bekle": { "#syTutulma": "Gölge yok" }, "kaynak": "5,145°: NASA Moon Fact Sheet, https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" },
+    { "bas": 18.9, "son": 22.9, "satirlar": ["Ay çoğu kez gölgeyi ıskalar."], "bekle": { "#syTutulma": "Gölge yok" }, "kaynak": "NASA Space Place, https://spaceplace.nasa.gov/eclipses/en/ : \"the Moon's orbit around Earth is at a tilt. This is why we don't get a lunar eclipse every month.\"" },
+    { "bas": 22.9, "son": 27, "satirlar": ["Gölge ancak tutulmada düşer."], "bekle": { "#syTutulma": "Gölgede" }, "bekleBas": 23.1, "kaynak": "NASA Top Moon Questions, https://science.nasa.gov/moon/top-moon-questions/ : \"The only time Earth's shadow affects our view of the Moon is during a lunar eclipse.\"" }
+  ],
+  "etiketler": [
+    { "bas": 6.9, "son": 25.3, "yazi": "Ölçekli değil", "x": 560, "y": 1508, "kaynak": "şemanın kendisi: boylar, uzaklıklar ve eğiklik ekranda seçilecek biçimde büyütüldü" }
+  ],
+  "kapanis": { "bas": 27, "ad": "Urania · Kaynak:", "kaynak": "NASA's Scientific Visualization Studio" },
+  "seslendirme": [
+    { "bas": 0, "son": 5.7, "metin": "Hilale bakınca Ay'ın geri kalanı karanlık. Bu karanlık, Dünya'nın gölgesi mi?" },
+    { "bas": 5.8, "son": 6.8, "metin": "Hayır." },
+    { "bas": 6.9, "son": 10.7, "metin": "Ay'ın Güneş'e bakan yarısı her zaman aydınlık." },
+    { "bas": 10.8, "son": 15.2, "metin": "Evre, o aydınlık yarının bizim gördüğümüz kısmı." },
+    { "bas": 15.3, "son": 18.8, "metin": "Ay'ın yörüngesi yaklaşık beş derece eğik." },
+    { "bas": 18.9, "son": 22.8, "metin": "Bu yüzden Ay, Dünya'nın gölgesini çoğu ay ıskalar." },
+    { "bas": 22.9, "son": 26.9, "metin": "Gölge Ay'a yalnızca Ay tutulmasında düşer." },
+    { "bas": 27.5, "son": 31.5, "metin": "O zaman Ay kaybolmaz; bakır kızılına döner." }
+  ]
+}

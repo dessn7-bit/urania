@@ -4,6 +4,7 @@
    Kullanım:
      node araclar/deney_video.js evreler [--cikti <klasör>] [--ad <dosya adı>]
      node araclar/deney_video.js evreler --onizle 0.5,12,30     yalnız bu saniyelerin kareleri (PNG), video yok
+     node araclar/deney_video.js ay_evreleri_v2                 deney yerine video için çizilen sahne (araclar/sahneler/)
    Çıktı depo DIŞINA yazılır (varsayılan: deponun yanındaki urania-videolar): <ad>.mp4, <ad>_seslendirme.txt,
    <ad>_kareler.sha256 (kare kare özet: iki koşuyu karşılaştırmak için). ffmpeg PATH'te ya da FFMPEG ortam değişkeninde olmalı.
 
@@ -20,9 +21,15 @@
      etiketler: [{ bas, son, yazi, x, y, hiza, kaynak }]     çizimin yanındaki tek satır
      kapanis:   { bas, ad, kaynak }
      seslendirme: [{ bas, son, metin }]
+     crf       isteğe bağlı; koyu renk geçişleri için daha yüksek nitelik (küçük sayı, x264 aq-mode=3)
+   Deney yerine sahne (video için baştan çizilen görüntü): `deney`, `kanvas`, `olcek`, `ayarlar`, `paneller` yerine
+     sahne:    araclar/sahneler/<sahne>.js; window.sahneKur({ s, EN, BOY, dokular }) → ciz(değerler, 2B bağlam)
+     betikler: [depo içi yol, …]                              sahneden önce yüklenen uygulama dosyaları (yalnız okunur)
+     degerler: { ad: [[t, değer], …] }                        noktalar arasında durmadan akan eğri (monoton kübik)
+     dokular:  { ad: { url, sha256, en, boy, bicim, zipIci } }         bir kez indirilir (<çıktı>/doku), özeti her koşuda denetlenir, ffmpeg ile açılır
    Araç şu kuralları denetler, uymayan senaryoda durur: aynı anda en çok iki satır yazı; en az 48 px; üst 220 ve alt 400 px boş;
    her yazı iki kez okunacak süre ekranda; `bekle` koşulları; panel büyütülmüyor. */
-const fs = require('fs'), path = require('path'), http = require('http'), crypto = require('crypto');
+const fs = require('fs'), path = require('path'), http = require('http'), crypto = require('crypto'), zlib = require('zlib');
 const { spawn } = require('child_process');
 const { chromium } = require('@playwright/test');
 
@@ -36,6 +43,7 @@ const okumaSuresi = metin => 2 * metin.length / OKUMA + SOLMA;
 
 function hata(m) { throw new Error('Senaryo: ' + m); }
 function denetle(s) {
+  if (s.sahne && !/^[\w-]+$/.test(s.sahne)) hata('sahne adı');
   const satir = [];                                  // [bas, son, satır sayısı, ad]
   s.yazilar.forEach(y => {
     if (!y.satirlar.length || y.satirlar.length > 2) hata('yazı en çok iki satır: ' + y.satirlar.join(' / '));
@@ -113,7 +121,7 @@ function kareKur({ s, EN, BOY, UST, ALT, KENAR, YAZI, ETIKET, SOLMA }) {
   const R = { gece: renk('--gece'), parsomen: renk('--parsomen'), pirinc: renk('--pirinc'), soluk: renk('--soluk') };
   const cv = document.createElement('canvas'); cv.width = EN; cv.height = BOY;
   const c = cv.getContext('2d', { willReadFrequently: true });
-  const kaynakCv = document.querySelector(s.kanvas);
+  const kaynakCv = s.kanvas && document.querySelector(s.kanvas);
   const yumusak = x => x * x * (3 - 2 * x);
   function ara(noktalar, t) {                        // [[t, a, b…]] → [a, b…]
     let i = noktalar.length - 1; while (i > 0 && noktalar[i][0] > t) i--;
@@ -121,6 +129,27 @@ function kareKur({ s, EN, BOY, UST, ALT, KENAR, YAZI, ETIKET, SOLMA }) {
     if (!q || t <= p[0]) return p.slice(1);
     const k = yumusak((t - p[0]) / (q[0] - p[0]));
     return p.slice(1).map((v, j) => v + (q[j + 1] - v) * k);
+  }
+  /* Monoton kübik (Fritsch–Carlson): noktalardan geçer, aralarda durmaz, taşmaz */
+  function egri(n, t) {
+    let i = n.length - 1; while (i > 0 && n[i][0] > t) i--;
+    if (i === n.length - 1 || t <= n[0][0]) return n[i][1];
+    const eg = j => (n[j + 1][1] - n[j][1]) / (n[j + 1][0] - n[j][0]);
+    const m = j => { if (j === 0 || j === n.length - 1) return 0; const a = eg(j - 1), b = eg(j); return a * b <= 0 ? 0 : 2 * a * b / (a + b); };
+    const h = n[i + 1][0] - n[i][0], u = (t - n[i][0]) / h, u2 = u * u, u3 = u2 * u;
+    return (2 * u3 - 3 * u2 + 1) * n[i][1] + (u3 - 2 * u2 + u) * h * m(i) + (3 * u2 - 2 * u3) * n[i + 1][1] + (u3 - u2) * h * m(i + 1);
+  }
+  function sahneCiz(t) { const d = {}; Object.entries(s.degerler).forEach(([ad, n]) => { d[ad] = egri(n, t); }); window.__sahne(d, c); }
+  function panelCiz(t) {
+    const el = kaynakCv.getBoundingClientRect(), G = Math.round(kaynakCv.width * s.olcek), Y = Math.round(kaynakCv.height * s.olcek);
+    if (Math.abs(el.width - s.kanvasGenislik) > 0.5) throw new Error('kanvas genişliği ' + el.width);
+    s.paneller.forEach(p => {
+      const [px, py, pw, alfa] = ara(p.noktalar, t); if (alfa <= 0.002) return;
+      const [kx, ky, kw, kh] = p.kaynak, sw = kw * G, sh = kh * Y, ph = pw * sh / sw;
+      if (pw > sw + 0.5) throw new Error(`panel ${p.ad} büyütülüyor (${Math.round(pw)} > ${Math.round(sw)}): olcek artmalı`);
+      if (py < UST || py + ph > BOY - ALT + 0.5 || px < 0 || px + pw > EN) throw new Error(`panel ${p.ad} güvenli alanın dışında, t=${t.toFixed(2)}: ${[px, py, pw, ph].map(Math.round)}`);
+      c.globalAlpha = alfa; c.drawImage(kaynakCv, kx * G, ky * Y, sw, sh, px, py, pw, ph);
+    });
   }
   const saydam = (t, bas, son) => Math.max(0, Math.min(1, bas === 0 ? 1 : (t - bas) / SOLMA + 0.001, son >= s.sure ? 1 : (son - t) / SOLMA));
   function yaz(metin, x, y, yaziTipi, dolgu, hiza, alfa) {
@@ -143,15 +172,7 @@ function kareKur({ s, EN, BOY, UST, ALT, KENAR, YAZI, ETIKET, SOLMA }) {
   function ciz(t) {
     c.globalAlpha = 1; c.fillStyle = R.gece; c.fillRect(0, 0, EN, BOY);
     c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
-    const el = kaynakCv.getBoundingClientRect(), G = Math.round(kaynakCv.width * s.olcek), Y = Math.round(kaynakCv.height * s.olcek);
-    if (Math.abs(el.width - s.kanvasGenislik) > 0.5) throw new Error('kanvas genişliği ' + el.width);
-    s.paneller.forEach(p => {
-      const [px, py, pw, alfa] = ara(p.noktalar, t); if (alfa <= 0.002) return;
-      const [kx, ky, kw, kh] = p.kaynak, sw = kw * G, sh = kh * Y, ph = pw * sh / sw;
-      if (pw > sw + 0.5) throw new Error(`panel ${p.ad} büyütülüyor (${Math.round(pw)} > ${Math.round(sw)}): olcek artmalı`);
-      if (py < UST || py + ph > BOY - ALT + 0.5 || px < 0 || px + pw > EN) throw new Error(`panel ${p.ad} güvenli alanın dışında, t=${t.toFixed(2)}: ${[px, py, pw, ph].map(Math.round)}`);
-      c.globalAlpha = alfa; c.drawImage(kaynakCv, kx * G, ky * Y, sw, sh, px, py, pw, ph);
-    });
+    (s.sahne ? sahneCiz : panelCiz)(t);
     s.yazilar.forEach(y => {
       if (t < y.bas || t >= y.son) return;
       if (t >= (y.bekleBas || 0)) Object.entries(y.bekle || {}).forEach(([sec, m]) => {
@@ -175,14 +196,57 @@ function sunucuAc() {
   const yokla = () => new Promise(r => http.get(`http://127.0.0.1:${PORT}/index.html`, x => { x.resume(); r(x.statusCode === 200); }).on('error', () => r(false)));
   return (async () => { for (let i = 0; i < 100; i++) { if (await yokla()) return p; await bekle(100); } p.kill(); throw new Error('yerel sunucu açılmadı'); })();
 }
-function ffmpegAc(dosya) {
+function ffmpegAc(dosya, crf) {
   const p = spawn(process.env.FFMPEG || 'ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-c:v', 'png', '-framerate', String(FPS), '-i', '-', '-an',
-    '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '16',
+    '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', String(crf || 16), ...(crf ? ['-x264-params', 'aq-mode=3'] : []),
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-fflags', '+bitexact', '-flags:v', '+bitexact', '-movflags', '+faststart', dosya], { stdio: ['pipe', 'inherit', 'inherit'] });
   const bitti = new Promise((r, h) => { p.on('error', h); p.on('close', k => (k ? h(new Error('ffmpeg çıkış kodu ' + k)) : r())); });
   bitti.catch(() => {});
   p.stdin.on('error', () => {});                     // asıl hata `bitti`den gelir
   return { yaz: b => (p.stdin.write(b) ? null : Promise.race([new Promise(r => p.stdin.once('drain', r)), bitti])), son: () => { p.stdin.end(); return bitti; }, oldur: () => p.kill() };
+}
+/* Haritalar depoya girmez: eksikse indirilir, özeti denetlenir, ham piksele açılır (bellekte) */
+function zipten(b, ad) {                              // tek dosya; merkez dizininden bulunur (saklı ya da deflate)
+  let i = b.lastIndexOf(Buffer.from([0x50, 0x4b, 5, 6])), n = b.readUInt16LE(i + 10), p = b.readUInt32LE(i + 16);
+  for (; n--; p += 46 + b.readUInt16LE(p + 28) + b.readUInt16LE(p + 30) + b.readUInt16LE(p + 32)) {
+    if (b.toString('utf8', p + 46, p + 46 + b.readUInt16LE(p + 28)) !== ad) continue;
+    const y = b.readUInt32LE(p + 42), bas = y + 30 + b.readUInt16LE(y + 26) + b.readUInt16LE(y + 28), v = b.subarray(bas, bas + b.readUInt32LE(p + 20));
+    return b.readUInt16LE(p + 10) === 8 ? zlib.inflateRawSync(v) : v;
+  }
+  throw new Error('zip içinde yok: ' + ad);
+}
+async function dokuHazirla(klasor, k) {
+  const dosya = path.join(klasor, path.basename(new URL(k.url).pathname));
+  if (!fs.existsSync(dosya)) {
+    console.log('indiriliyor:', k.url);
+    const y = await fetch(k.url); if (!y.ok) throw new Error(`harita indirilemedi (${y.status}): ${k.url}`);
+    fs.mkdirSync(klasor, { recursive: true }); fs.writeFileSync(dosya + '.yarim', Buffer.from(await y.arrayBuffer())); fs.renameSync(dosya + '.yarim', dosya);
+  }
+  const veri = fs.readFileSync(dosya), ozet = crypto.createHash('sha256').update(veri).digest('hex');
+  if (ozet !== k.sha256) throw new Error(`harita özeti tutmuyor: ${dosya}\n  beklenen ${k.sha256}\n  bulunan  ${ozet}`);
+  const girdi = k.zipIci ? path.join(klasor, path.basename(k.zipIci)) : dosya; if (k.zipIci) fs.writeFileSync(girdi, zipten(veri, k.zipIci));
+  const p = spawn(process.env.FFMPEG || 'ffmpeg', ['-v', 'error', '-i', girdi, '-s', `${k.en}x${k.boy}`, '-f', 'rawvideo', '-pix_fmt', k.bicim, '-sws_flags', 'area+bitexact+accurate_rnd', '-'], { stdio: ['ignore', 'pipe', 'inherit'] });
+  const parca = []; p.stdout.on('data', b => parca.push(b));
+  await new Promise((r, h) => { p.on('error', h); p.on('close', c => (c ? h(new Error('harita açılamadı: ' + dosya)) : r())); });
+  const ham = Buffer.concat(parca), beklenen = k.en * k.boy * (k.bicim === 'rgba' ? 4 : 2);
+  if (ham.length !== beklenen) throw new Error(`harita boyu ${ham.length}, beklenen ${beklenen}: ${dosya}`);
+  return ham;
+}
+async function sahneAc(p, s, klasor) {
+  const ham = {}; for (const [ad, k] of Object.entries(s.dokular || {})) ham[ad] = await dokuHazirla(klasor, k);
+  /* Sayfa, haritalar ve uygulamanın dosyaları tek kaynaktan (aynı köken) verilir; depo dosyaları yalnız okunur */
+  const tur = { '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+  ham['sahne.html'] = `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="stil.css"><body>${(s.betikler || []).map(b => `<script src="${b}"></script>`).join('')}`;
+  const sunucu = http.createServer((q, y) => {
+    const ad = decodeURIComponent(q.url.slice(1).split('?')[0]), dosya = path.join(KOK, ad);
+    const b = ham[ad] || (!path.relative(KOK, dosya).startsWith('..') && fs.existsSync(dosya) && fs.statSync(dosya).isFile() ? fs.readFileSync(dosya) : null);
+    y.writeHead(b ? 200 : 404, { 'Content-Type': ad === 'sahne.html' ? 'text/html' : tur[path.extname(ad)] || 'application/octet-stream' }); y.end(b || '');
+  });
+  await new Promise(r => sunucu.listen(0, '127.0.0.1', r));
+  await p.goto(`http://127.0.0.1:${sunucu.address().port}/sahne.html`); await p.addScriptTag({ path: path.join(__dirname, 'sahneler', s.sahne + '.js') });
+  const dokular = Object.fromEntries(Object.entries(s.dokular || {}).map(([ad, k]) => [ad, { url: '/' + ad, en: k.en, boy: k.boy }]));
+  await p.evaluate(async o => { window.__sahne = await window.sahneKur(o); }, { s, EN, BOY, dokular });
+  return sunucu;
 }
 const saat = t => { const [a, b] = t.toFixed(1).split('.'); return String(Math.floor(a / 60)).padStart(2, '0') + ':' + String(a % 60).padStart(2, '0') + ',' + b; };
 
@@ -190,27 +254,30 @@ async function main() {
   const arg = process.argv.slice(2), sec = ad => { const i = arg.indexOf(ad); return i < 0 ? null : arg[i + 1]; };
   if (!arg[0] || arg[0].startsWith('--')) { console.error('Kullanım: node araclar/deney_video.js <senaryo> [--cikti klasör] [--ad ad] [--onizle sn,sn]'); process.exit(2); }
   const s = JSON.parse(fs.readFileSync(path.join(__dirname, 'senaryolar', arg[0] + '.json'), 'utf8'));
-  s.etiketler = s.etiketler || []; s.tiklar = s.tiklar || [];
+  s.etiketler = s.etiketler || []; s.tiklar = s.tiklar || []; s.ayarlar = s.ayarlar || [];
   denetle(s);
   const cikti = path.resolve(sec('--cikti') || path.join(KOK, '..', 'urania-videolar')), ad = path.join(cikti, sec('--ad') || arg[0]);
   if (!path.relative(KOK, cikti).startsWith('..') && !path.isAbsolute(path.relative(KOK, cikti))) throw new Error('çıktı klasörü depo içinde olamaz: ' + cikti);
   fs.mkdirSync(cikti, { recursive: true });
   const kare = Math.round(s.sure * FPS), onizle = sec('--onizle') && new Set(sec('--onizle').split(',').map(x => Math.min(kare - 1, Math.round(x * FPS))));
 
-  const sunucu = await sunucuAc(); let tarayici, ff;
+  const sunucu = await sunucuAc(); let tarayici, ff, sahneSunucu;
   try {
-    tarayici = await chromium.launch({ args: ['--force-color-profile=srgb', '--disable-gpu'] });
+    tarayici = await chromium.launch({ args: ['--force-color-profile=srgb', ...(process.env.EKRAN_KARTI ? ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--disable-gpu', '--enable-unsafe-swiftshader'])] });
     const b = await tarayici.newContext({ viewport: { width: EN, height: BOY }, deviceScaleFactor: 1, serviceWorkers: 'block', locale: 'tr-TR', timezoneId: 'Europe/Istanbul', reducedMotion: 'no-preference', colorScheme: 'dark' });
     await b.route(u => u.hostname !== '127.0.0.1', r => r.abort());      // dış ağa istek yok (CelesTrak, hava durumu …)
     const p = await b.newPage(); const hatalar = [];
     p.on('pageerror', e => hatalar.push(String(e)));
     await p.addInitScript(sahteSaat, Date.UTC(2026, 0, 1, 9));
-    await p.addInitScript(kanvasKancasi, { sec: s.kanvas, olcek: s.olcek, yazi: s.kanvasYazisi !== false });
-    await p.goto(`http://127.0.0.1:${PORT}/index.html#deney/${s.deney}`);
-    /* Saat dururken yalnız gerçek yükleme beklenir: deneyin zamanı her koşuda aynı yerden başlar */
-    for (let i = 0; !(await p.evaluate(k => !!document.querySelector(k), s.kanvas)); i++) { if (i > 150) throw new Error('deney kanvası açılmadı: ' + s.kanvas); await bekle(100); }
-    await p.waitForLoadState('networkidle');
-    await p.addStyleTag({ content: `*{transition:none!important;animation:none!important} ${s.kanvas}{width:${s.kanvasGenislik}px!important;max-width:none!important}` });
+    if (s.sahne) sahneSunucu = await sahneAc(p, s, path.join(cikti, 'doku'));
+    else {
+      await p.addInitScript(kanvasKancasi, { sec: s.kanvas, olcek: s.olcek, yazi: s.kanvasYazisi !== false });
+      await p.goto(`http://127.0.0.1:${PORT}/index.html#deney/${s.deney}`);
+      /* Saat dururken yalnız gerçek yükleme beklenir: deneyin zamanı her koşuda aynı yerden başlar */
+      for (let i = 0; !(await p.evaluate(k => !!document.querySelector(k), s.kanvas)); i++) { if (i > 150) throw new Error('deney kanvası açılmadı: ' + s.kanvas); await bekle(100); }
+      await p.waitForLoadState('networkidle');
+      await p.addStyleTag({ content: `*{transition:none!important;animation:none!important} ${s.kanvas}{width:${s.kanvasGenislik}px!important;max-width:none!important}` });
+    }
     await p.evaluate(async () => {
       const abc = 'Ay\'ın ığüşöçİĞÜŞÖÇ 5°←→';
       await Promise.all(['600 60px Spectral', '500 48px Plex'].map(f => document.fonts.load(f, abc)));
@@ -220,7 +287,7 @@ async function main() {
     });
     await p.evaluate(kareKur, { s, EN, BOY, UST, ALT, KENAR, YAZI, ETIKET, SOLMA });
 
-    if (!onizle) ff = ffmpegAc(ad + '.mp4');
+    if (!onizle) ff = ffmpegAc(ad + '.mp4', s.crf);
     const ozet = []; let tik = 0;
     const tiklar = s.tiklar.slice().sort((x, y) => x.t - y.t);
     for (let i = 0; i < kare; i++) {
@@ -245,6 +312,7 @@ async function main() {
   } finally {
     if (ff) ff.oldur();
     if (tarayici) await tarayici.close();
+    if (sahneSunucu) sahneSunucu.close();
     sunucu.kill();
   }
 }

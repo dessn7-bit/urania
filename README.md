@@ -54,7 +54,7 @@ Testler ağa çıkmaz: `playwright.config.js` yerel sunucu dışındaki her iste
 
 ## Deney videosu
 
-`node araclar/deney_video.js evreler` bir deneyden sessiz, dikey (1080×1920, 30 kare/sn) kısa video üretir; `--onizle 0.5,12,30` yalnız o saniyelerin karelerini yazar. Yeni video için `araclar/senaryolar/` altına yeni bir senaryo dosyası yeter; alanlar ve denetlenen kurallar `araclar/deney_video.js` başındadır. ffmpeg PATH'te olmalıdır. Çıktı (video, seslendirme metni, kare özetleri) depo dışına, yandaki `urania-videolar` klasörüne yazılır.
+`node araclar/deney_video.js evreler` bir deneyden sessiz, dikey (1080×1920, 30 kare/sn) kısa video üretir; `--onizle 0.5,12,30` yalnız o saniyelerin karelerini yazar. Yeni video için `araclar/senaryolar/` altına yeni bir senaryo dosyası yeter; alanlar ve denetlenen kurallar `araclar/deney_video.js` başındadır. ffmpeg PATH'te olmalıdır. Çıktı (video, seslendirme metni, kare özetleri) depo dışına, yandaki `urania-videolar` klasörüne yazılır. `node araclar/deney_video.js ay_evreleri_v2` ise deney yerine video için çizilen sahneyi (`araclar/sahneler/ay.js`: NASA haritalarıyla gerçek Ay ve gerçek bir tutulma) kullanır; haritalar ilk koşuda `urania-videolar/doku` klasörüne iner. `EKRAN_KARTI=1` ile çizim ekran kartında yapılır (daha hızlı; kareler aynı bilgisayarda aynı çıkar). Kaynaklar: `arastirma/ay_videosu_kaynak.md`.
 
 ## Yayın ve denetim (v49)
 
