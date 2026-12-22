@@ -342,6 +342,7 @@ article.ders { font: 400 18px/1.7 var(--serif); }
 article.ders h1 { margin: 8px 0 6px; }
 article.ders h2 { font-size: 23px; margin-top: 34px; }
 article.ders p { max-width: 68ch; }
+article.ders h3.alt-bas { margin-top: 22px; }
 .geri { display: inline-block; margin-top: 4px; font-family: var(--sans); font-size: 15px; text-decoration: none; }
 /* Derslerde "Tüm dersler" 81×23 px dokunma alanıydı: dolguyla ~43 px, görünür yeri aynı (eksi kenar boşluğu) */
 #b-ders .geri { padding: 10px 12px 10px 0; margin: -6px 0 -4px; }

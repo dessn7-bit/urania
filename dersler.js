@@ -111,6 +111,11 @@
       <button type="button" class="dugme mini-ac" aria-expanded="false">Burada aç</button></div><div class="mini-kap" hidden></div>
       <a class="kucuk mini-tam" href="#deney/${id}">Adım adım rehberle tam sayfada aç</a></div>`;
   }
+  /* İsteğe bağlı alt başlıklar: bolum.alt_basliklar = [{ p: paragraf dizini, ad }] → o paragrafın önünde h3 */
+  function altBaslik(bl, pi) {
+    const a = (bl.alt_basliklar || []).find(x => x.p === pi);
+    return a ? `<h3 class="okunur alt-bas">${U.kacis(a.ad)}</h3>` : '';
+  }
   let gomulu = [];
   function gomuluDurdur() { gomulu.forEach(g => { try { g.durdur(); } catch (e) { /* yok */ } }); gomulu = []; }
   function miniBagla() {
@@ -155,7 +160,7 @@
       ${x.ozet ? `<p class="ders-ozet okunur">${U.kacis(x.ozet)}</p>` : ''}
       <div class="dinle" id="dsSes" role="group" aria-label="Dersi dinle"></div>
       ${sonraki ? `<label class="secim-satir kucuk ds-surekli"><input type="checkbox" id="dsSurekli"${U.oku('sesSurekli', false) ? ' checked' : ''}> <span>Bitince sonraki derse geç ve okumayı sürdür</span></label>` : ''}
-      ${x.bolumler.map((bl, bi) => `<h2 class="okunur">${U.kacis(bl.baslik)}</h2>${bl.paragraflar.map(p => `<p class="okunur">${U.kacis(p)}</p>`).join('')}
+      ${x.bolumler.map((bl, bi) => `<h2 class="okunur">${U.kacis(bl.baslik)}</h2>${bl.paragraflar.map((p, pi) => altBaslik(bl, pi) + `<p class="okunur">${U.kacis(p)}</p>`).join('')}
         ${cizimler(x.id, bi)}${miniDeney(x.id, bi)}
         ${bl.ornek ? `<div class="ornek okunur" data-ses="${U.kacis(bl.ornek.baslik + '. ' + bl.ornek.metin)}"><div class="ornek-bas">${U.kacis(bl.ornek.baslik)}</div><p>${U.kacis(bl.ornek.metin)}</p></div>` : ''}
         ${bl.akilda ? `<p class="akilda okunur" data-ses="${U.kacis('Aklında kalsın: ' + bl.akilda)}"><span>Aklında kalsın</span>${U.kacis(bl.akilda)}</p>` : ''}`).join('')}

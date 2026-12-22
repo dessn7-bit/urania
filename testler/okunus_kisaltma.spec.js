@@ -54,7 +54,9 @@ const OZEL_AD = [
   /* 2026-11-21 haberleri: gök cismi adları (AR Scorpii, GPM J0715) ve BepiColombo'nun X-ışını aleti */
   'AR GPM MIXS',
   /* 2026-11-28 haberleri: ABD Federal İletişim Komisyonu ve Hera'nın ısıl kızılötesi kamerası */
-  'FCC TIRI'
+  'FCC TIRI',
+  /* v57 d13: Avrupa'nın ötegezegen teleskobu CHEOPS ve TrES taramasının gezegeni TrES-2 b */
+  'CHEOPS TrES'
 ];
 /* 2. Türkçe kurum, kurum içi birim, yasa ve araç kısaltmaları (TÜBİTAK, TUA, RG = Resmî Gazete, BKK = Bakanlar Kurulu
       Kararı, TSİ = Türkiye saati …): Türkçe ses motoru Türkçe kısaltmayı harf adlarıyla doğru okur. */

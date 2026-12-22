@@ -149,6 +149,32 @@
     }
   });
 
+  /* d13 · bölüm 9: ortalama yoğunluk çubukları (ölçekli, 0'dan başlar). TOI-3757 b 0,27 (Kanodia ve ark. 2022); Satürn 0,687, Jüpiter 1,326,
+     Dünya 5,513 g/cm³ (NASA NSSDC); su 1 g/cm³. */
+  C.ekle('d13-yogunluk', {
+    ders: 'd13', bolum: 9, oran: 0.62,
+    baslik: 'Marshmallow gezegenin yoğunluğu',
+    aciklama: 'Santimetreküp başına gram olarak ortalama yoğunluklar: TOI-3757 b 0,27; Satürn 0,687; su 1; Jüpiter 1,326; Dünya 5,513. Çubuklar ölçeklidir. TOI-3757 b suyun yaklaşık dörtte biri kadar yoğundur.',
+    kaynak: [
+      { ad: 'Kanodia ve ark. 2022', url: 'https://arxiv.org/abs/2203.07178' },
+      { ad: 'NASA NSSDC – Saturn Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html' },
+      { ad: 'NASA NSSDC – Jupiter Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html' },
+      { ad: 'NASA NSSDC – Earth Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html' }
+    ],
+    ciz(S) {
+      const R = S.R, x0 = 100, k = 43;   // 1 g/cm³ = 43 birim
+      let s = S.yazi(10, 22, 'Ortalama yoğunluk (g/cm³)', { boy: 13, renk: R.soluk });
+      [['TOI-3757 b', 0.27, '0,27', R.vurgu], ['Satürn', 0.687, '0,687', R.gezegen], ['Su', 1, '1', R.mavi], ['Jüpiter', 1.326, '1,326', R.gezegen], ['Dünya', 5.513, '5,513', R.gezegen]].forEach(([ad, v, yaz, renk], i) => {
+        const y = 40 + i * 40;
+        s += S.yazi(x0 - 10, y + 16, ad, { boy: 14, hiza: 'end', renk: R.metin, kalin: i === 0 });
+        s += S.kutu(x0, y, v * k, 22, { dolgu: renk, renk }, 2);
+        s += S.yazi(x0 + v * k + 8, y + 16, yaz, { boy: 14, renk: R.metin });
+      });
+      s += S.cizgi(x0, 34, x0, 228, { renk: R.soluk, kalin: 1 });
+      return s;
+    }
+  });
+
   /* ===================== d18 · Yaşam arayışı ===================== */
 
   /* d18 · bölüm 1: Dünya'da yaşamın zaman çizelgesi, doğrusal (ölçekli). Saatler: (4,54 − t) / 4,54 × 24 (ders örneği). */

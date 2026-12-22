@@ -33,6 +33,9 @@ test('Ders cümleleri doğru okunuşa çevrilir', () => {
 /* Hata avı (Ekim 2026) regresyonları: kaynak → okunuş. A2 eğik çizgili birim, A3 binlik ayraç,
    A9 Güneş/Dünya birimi, Yunan harfi ve ek, B2 ekli kısaltma, B3 kesir ve rakamlar arası tire. */
 const TABLO = [
+  /* v57: d13 tuhaf ötegezegenler */
+  ['ortalama yoğunluk 0,27 g/cm³', 'ortalama yoğunluk 0,27 gram bölü santimetre küp'],
+  ['PSR J2322-2650 b', 'PSR J2322 2650 b'],
   /* A2: birimli eğik çizgi "ya da" değil "bölü"; ek açılmış birime uyar */
   ["kurtulma hızı 11,186 km/s'dir", 'kurtulma hızı 11,186 kilometre bölü saniyedir'],
   ["30,29 km/s'den 29,29 km/s'ye iner", '30,29 kilometre bölü saniyeden 29,29 kilometre bölü saniyeye iner'],
@@ -90,7 +93,7 @@ test('Hata avı regresyonları (tablo)', () => {
 });
 
 test('Tüm sesli metinlerde birimli eğik çizgi "ya da" okunmaz, ekli kısaltma açılmadan kalmaz', () => {
-  const metinler = D.flatMap(x => [x.baslik, x.ozet || '', ...x.bolumler.flatMap(b => [b.baslik, ...b.paragraflar, b.ornek ? b.ornek.baslik + '. ' + b.ornek.metin : '', b.akilda || '']), ...x.defter_notu]);
+  const metinler = D.flatMap(x => [x.baslik, x.ozet || '', ...x.bolumler.flatMap(b => [b.baslik, ...(b.alt_basliklar || []).map(a => a.ad), ...b.paragraflar, b.ornek ? b.ornek.baslik + '. ' + b.ornek.metin : '', b.akilda || '']), ...x.defter_notu]);
   const kalanEk = [], yaDa = [];
   metinler.forEach(m => {
     const o = okunus(m);
@@ -105,7 +108,7 @@ test('Tüm sesli metinlerde birimli eğik çizgi "ya da" okunmaz, ekli kısaltma
 /* A7-13: sesli okunan bütün ders alanları — başlık, özet, bölüm (paragraf, örnek, aklında kalsın), deftere notu,
    kart sesli tekrarının okuduğu sorular, sözlük, anahtar sayılar ve formüller (ad, ifade, açıklama) */
 const sesliAlanlar = x => [x.baslik, x.ozet || '',
-  ...x.bolumler.flatMap(b => [b.baslik, ...b.paragraflar, b.ornek ? b.ornek.baslik + '. ' + b.ornek.metin : '', b.akilda || '']),
+  ...x.bolumler.flatMap(b => [b.baslik, ...(b.alt_basliklar || []).map(a => a.ad), ...b.paragraflar, b.ornek ? b.ornek.baslik + '. ' + b.ornek.metin : '', b.akilda || '']),
   ...x.defter_notu,
   ...(x.sorular || []).flatMap(q => [q.soru, q.cevap]),
   ...(x.sozluk || []).flatMap(s => [s.terim, s.tanim]),

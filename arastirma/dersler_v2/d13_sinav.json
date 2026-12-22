@@ -1,0 +1,44 @@
+[
+  {
+    "id": "d13-1",
+    "soru": "TOI-3757 b'nin ortalama yoğunluğu 0,27 g/cm³. Bunun için derste sunulan iki olası açıklama hangi seçenekte verilmiştir?",
+    "secenekler": [
+      "Çekirdeğin geç büyümesi ve hafifçe basık yörüngenin gezegeni ısıtıp şişirmesi",
+      "Gezegenin su buzundan oluşması ve yıldızından çok uzakta dolanması",
+      "Yıldızının atarca olması ve gezegeni limon biçimine çekmesi",
+      "Gezegenin yalnız karbondan oluşması ve çok hızlı dönmesi"
+    ],
+    "dogru": 0,
+    "aciklama": "Derse göre yıldızın ağır elementlerce fakir oluşu çekirdeğin büyümesini geciktirmiş olabilir; basık bir yörünge de gezegeni esnetip ısıtarak şişirmiş olabilir. İkisi de henüz kanıtlanmış değil.",
+    "ders": "d13",
+    "bolum": 9
+  },
+  {
+    "id": "d13-2",
+    "soru": "HD 189733 b için aşağıdakilerden hangisi doğrudan ölçüme dayanır?",
+    "secenekler": [
+      "Camın yana doğru yağdığı",
+      "Gezegenin mavi ışığı yeşilden daha çok yansıttığı",
+      "Yüzeyinde mavi bir okyanus bulunduğu",
+      "Bulutlarının elmastan oluştuğu"
+    ],
+    "dogru": 1,
+    "aciklama": "Derse göre Hubble, gezegen yıldızının arkasına geçince mavi ışığın azaldığını, yeşilde ise belirgin bir azalma olmadığını ölçtü. Yatay cam yağmuru bu renkten, sıcaklıktan ve rüzgârdan yapılan bir çıkarımdır.",
+    "ders": "d13",
+    "bolum": 9
+  },
+  {
+    "id": "d13-3",
+    "soru": "Webb, PSR J2322-2650 b'nin atmosferinde beklenen su ve metan yerine ne buldu?",
+    "secenekler": [
+      "Bol oksijen ve azot",
+      "Sodyum ve potasyum bulutları",
+      "Yalnız karbon atomlarından oluşan C₂ ve C₃ molekülleri",
+      "Kuvars tanecikleri"
+    ],
+    "dogru": 2,
+    "aciklama": "Derse göre atmosfer helyum ve karbon ağırlıklı görünüyor; karbon atomlarının yalnız birbirine bağlandığı C₂ ve C₃ molekülleri bulundu. Bu bileşim bilinen oluşum yollarına uymuyor.",
+    "ders": "d13",
+    "bolum": 9
+  }
+]
