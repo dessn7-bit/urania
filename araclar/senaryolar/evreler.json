@@ -1,0 +1,307 @@
+{
+ "deney": "evreler",
+ "kanvas": "#evKanvas",
+ "kanvasGenislik": 240,
+ "olcek": 12,
+ "kanvasYazisi": false,
+ "sure": 40,
+ "ayarlar": [
+  {
+   "sec": "#evGun",
+   "noktalar": [
+    [0, 3.7],
+    [5.6, 3.7],
+    [10.2, 11.5],
+    [14.85, 29.53],
+    [16.1, 29.53],
+    [16.1, 0],
+    [16.35, 7.38],
+    [17.9, 7.38],
+    [18.15, 14.76],
+    [19.3, 14.76],
+    [19.55, 22.15],
+    [21.1, 22.15],
+    [21.5, 29.53],
+    [21.7, 29.53],
+    [21.7, 0],
+    [27.6, 14.76],
+    [37.25, 14.76],
+    [37.25, 3.7]
+   ]
+  },
+  {
+   "sec": "#evMevsim",
+   "noktalar": [
+    [0, 200],
+    [21.7, 200],
+    [21.7, 40],
+    [28.8, 40],
+    [30.3, 90],
+    [32.7, 90],
+    [34.1, 0]
+   ]
+  }
+ ],
+ "paneller": [
+  {
+   "ad": "ay",
+   "kaynak": [0.55, 0.13, 0.34, 0.5],
+   "noktalar": [
+    [0, 130, 540, 820, 1],
+    [5.1, 130, 540, 820, 1],
+    [5.6, 130, 540, 820, 0],
+    [10.35, 325, 450, 430, 0],
+    [10.85, 325, 450, 430, 1],
+    [21.4, 325, 450, 430, 1],
+    [22.1, 330, 520, 420, 1],
+    [31.9, 330, 520, 420, 1],
+    [32.35, 330, 520, 420, 0],
+    [37.25, 130, 540, 820, 0],
+    [37.6, 130, 540, 820, 1]
+   ]
+  },
+  {
+   "ad": "yorunge",
+   "kaynak": [0.02, 0.04, 0.49, 0.686],
+   "noktalar": [
+    [0, 100, 540, 880, 0],
+    [5.4, 100, 540, 880, 0],
+    [6, 100, 540, 880, 1],
+    [9.7, 100, 540, 880, 1],
+    [10.4, 270, 955, 540, 1],
+    [21.4, 270, 955, 540, 1],
+    [21.7, 270, 955, 540, 0]
+   ]
+  },
+  {
+   "ad": "serit",
+   "kaynak": [0.03, 0.7, 0.6, 0.28],
+   "noktalar": [
+    [0, 60, 1060, 960, 0],
+    [21.75, 60, 1060, 960, 0],
+    [22.3, 60, 1060, 960, 1],
+    [31.9, 60, 1060, 960, 1],
+    [32.35, 60, 1060, 960, 0]
+   ]
+  },
+  {
+   "ad": "yakin",
+   "kaynak": [0.35, 0.7, 0.3, 0.28],
+   "noktalar": [
+    [0, 110, 600, 860, 0],
+    [32.3, 110, 600, 860, 0],
+    [32.7, 110, 600, 860, 1],
+    [36.7, 110, 600, 860, 1],
+    [37.2, 110, 600, 860, 0]
+   ]
+  }
+ ],
+ "yazilar": [
+  {
+   "bas": 0,
+   "son": 4.6,
+   "satirlar": [
+    "Ay evreleri",
+    "Dünya'nın gölgesi mi?"
+   ],
+   "bekle": {
+    "#evAd": "Hilal"
+   },
+   "kaynak": "NASA, Top Moon Questions: \"Are Moon phases caused by shadows from Earth? No.\" https://science.nasa.gov/moon/top-moon-questions/"
+  },
+  {
+   "bas": 4.6,
+   "son": 5.6,
+   "satirlar": [
+    "Hayır."
+   ],
+   "kaynak": "NASA, Top Moon Questions: \"No. The only time Earth's shadow affects our view of the Moon is during a lunar eclipse.\" https://science.nasa.gov/moon/top-moon-questions/"
+  },
+  {
+   "bas": 5.6,
+   "son": 10.2,
+   "satirlar": [
+    "Ay'ın yarısı hep aydınlık."
+   ],
+   "kaynak": "NASA, Moon Phases: \"The Sun always illuminates half of the Moon while the other half remains dark\" https://science.nasa.gov/moon/moon-phases/ ; veri/deney_rehber.json evreler.ne ; d10"
+  },
+  {
+   "bas": 10.2,
+   "son": 14.95,
+   "satirlar": [
+    "Evre, o yarının",
+    "gördüğümüz kadarı."
+   ],
+   "kaynak": "NASA, Moon Phases: \"how much we are able to see of that illuminated half changes as the Moon travels through its orbit\" https://science.nasa.gov/moon/moon-phases/ ; veri/deney_rehber.json evreler.ne"
+  },
+  {
+   "bas": 14.95,
+   "son": 16.1,
+   "satirlar": [
+    "Yeni ay"
+   ],
+   "bekle": {
+    "#evAd": "Yeni ay"
+   },
+   "kaynak": "veri/deney_rehber.json evreler (0. gün); d10; NASA Moon Phases"
+  },
+  {
+   "bas": 16.35,
+   "son": 17.9,
+   "satirlar": [
+    "İlk dördün"
+   ],
+   "bekle": {
+    "#evAd": "İlk dördün"
+   },
+   "kaynak": "veri/deney_rehber.json evreler (yaklaşık 7,4. gün); d10; NASA Moon Phases"
+  },
+  {
+   "bas": 18.15,
+   "son": 19.3,
+   "satirlar": [
+    "Dolunay"
+   ],
+   "bekle": {
+    "#evAd": "Dolunay"
+   },
+   "kaynak": "veri/deney_rehber.json evreler (14,75. gün); d10; NASA Moon Phases"
+  },
+  {
+   "bas": 19.55,
+   "son": 21.1,
+   "satirlar": [
+    "Son dördün"
+   ],
+   "bekle": {
+    "#evAd": "Son dördün"
+   },
+   "kaynak": "veri/deney_rehber.json evreler (yaklaşık 22,1. gün); d10; NASA Moon Phases"
+  },
+  {
+   "bas": 21.4,
+   "son": 28.55,
+   "satirlar": [
+    "Ay'ın yörüngesi yaklaşık 5° eğik."
+   ],
+   "kaynak": "NASA Moon Fact Sheet: 5,145° (veri/deney_veri.json evreler.egim_derece) https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+  },
+  {
+   "bas": 28.55,
+   "son": 32.64,
+   "satirlar": [
+    "Her ay tutulma olmaz."
+   ],
+   "bekle": {
+    "#evAd": "Dolunay",
+    "#evTut": "Yok"
+   },
+   "kaynak": "NASA Space Place, Lunar Eclipses and Solar Eclipses: \"the Moon's orbit around Earth is at a tilt. This is why we don't get a lunar eclipse every month.\" https://spaceplace.nasa.gov/eclipses/en/ ; d10"
+  },
+  {
+   "bas": 32.64,
+   "son": 37.25,
+   "satirlar": [
+    "Gölge Ay'a ancak",
+    "tutulmada düşer."
+   ],
+   "bekle": {
+    "#evAd": "Dolunay",
+    "#evTut": "Ay tutulması olabilir"
+   },
+   "kaynak": "NASA, Top Moon Questions: \"The only time Earth's shadow affects our view of the Moon is during a lunar eclipse.\" https://science.nasa.gov/moon/top-moon-questions/",
+   "bekleBas": 33.9
+  }
+ ],
+ "etiketler": [
+  {
+   "bas": 6.1,
+   "son": 9.7,
+   "yazi": "Güneş →",
+   "x": 1000,
+   "y": 520,
+   "hiza": "right",
+   "kaynak": "deneyler2.js evreler: Güneş ışığı sağdan"
+  },
+  {
+   "bas": 22,
+   "son": 28.55,
+   "yazi": "Dünya'nın yörüngesi",
+   "x": 70,
+   "y": 1300,
+   "hiza": "left",
+   "kaynak": "deneyler2.js evreler: yandan tutulum düzlemi (Dünya'nın yörünge düzlemi: https://svs.gsfc.nasa.gov/5187)"
+  },
+  {
+   "bas": 28.55,
+   "son": 32.4,
+   "yazi": "Ölçeksiz",
+   "x": 70,
+   "y": 1300,
+   "hiza": "left",
+   "kaynak": "deneyler2.js evreler: \"Çizim ölçekli değildir\", eğim abartılı"
+  }
+ ],
+ "kapanis": {
+  "bas": 37.25,
+  "ad": "Urania",
+  "kaynak": "Kaynak: NASA"
+ },
+ "seslendirme": [
+  {
+   "bas": 0.3,
+   "son": 4.3,
+   "metin": "Ay'ın evrelerini Dünya'nın gölgesi mi yapar?"
+  },
+  {
+   "bas": 4.7,
+   "son": 5.5,
+   "metin": "Hayır."
+  },
+  {
+   "bas": 5.8,
+   "son": 10,
+   "metin": "Güneş, Ay'ın kendisine bakan yarısını hep aydınlatır."
+  },
+  {
+   "bas": 10.4,
+   "son": 14.7,
+   "metin": "Evre, o aydınlık yarının gördüğümüz kadarıdır."
+  },
+  {
+   "bas": 15,
+   "son": 16.1,
+   "metin": "Yeni ay."
+  },
+  {
+   "bas": 16.4,
+   "son": 17.9,
+   "metin": "İlk dördün."
+  },
+  {
+   "bas": 18.2,
+   "son": 19.3,
+   "metin": "Dolunay."
+  },
+  {
+   "bas": 19.6,
+   "son": 21.1,
+   "metin": "Son dördün."
+  },
+  {
+   "bas": 22,
+   "son": 27.6,
+   "metin": "Ay'ın yörüngesi, Dünya'nınkine göre yaklaşık beş derece eğiktir."
+  },
+  {
+   "bas": 28.6,
+   "son": 32.4,
+   "metin": "Bu yüzden dolunay çoğu ay gölgeye girmez."
+  },
+  {
+   "bas": 32.8,
+   "son": 37,
+   "metin": "Dünya'nın gölgesi Ay'a ancak tutulmada düşer."
+  }
+ ]
+}
