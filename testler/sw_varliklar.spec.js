@@ -1,6 +1,6 @@
 'use strict';
 /* Çevrimdışı önbellek (sw.js ASSETS) eksiksiz mi? Uygulama gezilirken yüklenen her aynı kökenli dosya
-   ASSETS'te olmalı (yoksa çevrimdışıyken o sayfa kırılır); ASSETS'teki her dosya diskte bulunmalı
+   ASSETS'te olmalı (yoksa çevrimdışıyken o sayfa kırılır; video dosyaları ayrı önbellektedir: video_onbellek.spec.js); ASSETS'teki her dosya diskte bulunmalı
    (yoksa install'daki cache.addAll tümden başarısız olur ve hiçbir şey önbelleğe girmez).
    Ağ isteği atılmaz: dış istekler sahte yanıtla ya da kesilerek karşılanır. */
 const { test, expect } = require('@playwright/test');
@@ -36,6 +36,10 @@ test('Durağan başvurular ASSETS\'te: index.html betik/bağlantıları, stil.cs
   for (const m of js.matchAll(/\b(?:U|Urania)\.veri\('([\w-]+)'\)/g)) gerekli.add('veri/' + m[1] + '.json');
   /* Bilinen ve yalnız gezinmede görülmeyebilecek olanlar ayrıca: örtme işçisi ve tüm fontlar */
   gerekli.add('ortme_isci.js');
+  /* Videoların kapağı ve altyazısı çevrimdışı da açılır; videonun kendisi kurulumda inmez */
+  const videolar = JSON.parse(fs.readFileSync(path.join(kok, 'veri/videolar.json'), 'utf8')).videolar;
+  videolar.forEach(v => { gerekli.add(v.kapak); gerekli.add(v.altyazi); });
+  expect(ASSETS.filter(u => /\.mp4$/.test(u)), 'video ASSETS\'te olmamalı').toEqual([]);
   fs.readdirSync(path.join(kok, 'font')).filter(f => f.endsWith('.woff2')).forEach(f => gerekli.add('font/' + f));
   expect(gerekli.size).toBeGreaterThan(30);
   expect([...gerekli].filter(u => !VARLIK.has(u)).sort()).toEqual([]);

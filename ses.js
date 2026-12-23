@@ -182,6 +182,8 @@
   }
 
   /* ---------- konuşma ---------- */
+  /* Konuşma başlıyor: oynayan ders videosu dursun (video.js dinler; tersini video.js Ses.duraklat ile yapar) */
+  const sesDuyur = () => document.dispatchEvent(new CustomEvent('urania:ses'));
   function konus() {
     const s = motor();
     if (!ot || !s) return;
@@ -189,6 +191,7 @@
     if (!b) { bitir('bitti'); return; }
     const parca = b.parcalar[ot.j];
     if (parca === undefined) { bitir('bitti'); return; }
+    sesDuyur();
     const jeton = aktifJeton = ++jetonSayac;
     tekJeton++; tekUtt = null;   // süren kısa konuşma zinciri (kart, yön) bu iptalle ilerlemesin
     try { s.cancel(); } catch (e) { /* yok */ }
@@ -437,6 +440,7 @@
     if (!s || sesDurumu() !== 'var') return false;
     if (document.visibilityState === 'hidden') return false;
     if (ot) durdur('kısa konuşma');
+    sesDuyur();
     const parcalar = parcala(noktala(okunus(metin)));
     const jeton = ++tekJeton;
     let k = 0, bitti = false;

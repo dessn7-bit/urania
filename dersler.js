@@ -160,7 +160,7 @@
       ${x.ozet ? `<p class="ders-ozet okunur">${U.kacis(x.ozet)}</p>` : ''}
       <div class="dinle" id="dsSes" role="group" aria-label="Dersi dinle"></div>
       ${sonraki ? `<label class="secim-satir kucuk ds-surekli"><input type="checkbox" id="dsSurekli"${U.oku('sesSurekli', false) ? ' checked' : ''}> <span>Bitince sonraki derse geç ve okumayı sürdür</span></label>` : ''}
-      ${x.bolumler.map((bl, bi) => `<h2 class="okunur">${U.kacis(bl.baslik)}</h2>${bl.paragraflar.map((p, pi) => altBaslik(bl, pi) + `<p class="okunur">${U.kacis(p)}</p>`).join('')}
+      ${x.bolumler.map((bl, bi) => `<h2 class="okunur">${U.kacis(bl.baslik)}</h2>${bl.paragraflar.map((p, pi) => altBaslik(bl, pi) + `<p class="okunur">${U.kacis(p)}</p>` + UraniaVideo.dersHtml(x.id, bl.baslik, pi + 1, bl.paragraflar.length)).join('')}
         ${cizimler(x.id, bi)}${miniDeney(x.id, bi)}
         ${bl.ornek ? `<div class="ornek okunur" data-ses="${U.kacis(bl.ornek.baslik + '. ' + bl.ornek.metin)}"><div class="ornek-bas">${U.kacis(bl.ornek.baslik)}</div><p>${U.kacis(bl.ornek.metin)}</p></div>` : ''}
         ${bl.akilda ? `<p class="akilda okunur" data-ses="${U.kacis('Aklında kalsın: ' + bl.akilda)}"><span>Aklında kalsın</span>${U.kacis(bl.akilda)}</p>` : ''}`).join('')}
@@ -206,6 +206,7 @@
       }
     });
     miniBagla();
+    UraniaVideo.bagla();
     const sk = el.querySelector('#dsSurekli');
     if (sk) sk.addEventListener('change', () => U.yaz('sesSurekli', sk.checked));
     let devamEt = null;
@@ -433,7 +434,7 @@
     const cizim = U.betikler(['./cizim.js', './cizim_gokyuzu.js', './cizim_gunes_sistemi.js', './cizim_yildizlar.js', './cizim_gezegen_yasam.js', './cizim_evren.js', './cizim_v3.js', './cizim_v4a.js', './cizim_v4b.js', './cizim_v4c.js', './cizim_v5a.js', './cizim_v5b.js', './cizim_v5c.js', './cizim_v5d.js', './cizim_v6.js', './cizim_v7.js']).catch(e => console.warn(e.message));
     try {
       const sozluk = window.Sozluk ? Sozluk.yukle().catch(e => console.warn('Sözlük yüklenemedi: ' + e.message)) : null;
-      [D] = await Promise.all([U.veri('dersler'), cizim, sozluk]);
+      [D] = await Promise.all([U.veri('dersler'), cizim, sozluk, UraniaVideo.yukle()]);
       try { D.sinavlar = await U.veri('sinavlar'); } catch (e) { D.sinavlar = null; }   // sınavlar yoksa dersler yine açılır
     } catch (e) {
       el.innerHTML = '<div class="hata-kutu" role="alert">Dersler yüklenemedi: ' + U.kacis(e.message) + '. Başka bir sekmeye geçip dönünce yeniden denenir.</div>'; return false;

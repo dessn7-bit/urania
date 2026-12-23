@@ -618,6 +618,23 @@ figure.cizim figcaption a { color: var(--pirinc); }
 html.kirmizi figure.cizim .kz-nokta > * { stroke-dasharray: 1 4; stroke-linecap: round; }
 /* Yatay telefonda (yükseklik ~412 px) 70vh sınırı uzun çizimleri ~250 px genişliğe indiriyordu: yazı 8,2 px.
    En az 360 px yükseklik (figure.cizim svg kuralı): en uzun çizimde (oran 1,14) yazı ≥ 10 px; sığmazsa kaydırılır. */
+/* Kısa videolar (video.js): dikey (9:16), telefonda ekranı kaplamaz; yer en-boy oranıyla önceden ayrılır */
+.video-kart { margin: 18px 0 20px; padding: 12px 12px 10px; background: var(--levha); border: 1px solid var(--cizgi); border-radius: var(--r); }
+.vd-cerceve { position: relative; width: min(100%, max(200px, min(270px, 62vh * 9 / 16))); width: min(100%, max(200px, min(270px, 62svh * 9 / 16))); aspect-ratio: 9 / 16; margin: 0 auto; overflow: hidden; background: #05090f; border-radius: var(--r); }
+.video-kart video { display: block; width: 100%; height: 100%; }
+.video-kart video[hidden], .vd-not[hidden] { display: none; }
+.video-kart video:focus-visible { outline-offset: -2px; }
+.vd-not { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 14px; text-align: center; background: var(--levha-2); color: var(--parsomen); font: 400 15px/1.5 var(--sans); overflow: auto; }
+.video-kart .vd-not p { margin: 0; }
+.video-kart figcaption { margin-top: 10px; font-family: var(--sans); font-size: 14px; line-height: 1.5; color: var(--soluk); }
+.video-kart figcaption b { color: var(--parsomen); font-weight: 600; font-size: 15px; }
+.video-kart figcaption > span { display: block; }
+.video-kart figcaption a { color: var(--pirinc); }
+/* Kırmızı modda video ve kapağı yalnız kırmızı, biraz da kısık: Ay'ın beyaz diski gece gözü almasın */
+html.kirmizi .vd-cerceve { background: #000; }
+html.kirmizi .video-kart video { filter: url(#kirmiziSuz) brightness(.75); }
+.dn-video { margin-top: 22px; }
+.dn-video .video-kart { margin: 8px 0 0; }
 /* Ders içinde deney */
 .mini-deney { margin: 16px 0 20px; padding: 12px; border: 1px dashed var(--pirinc-soluk); border-radius: var(--r); background: var(--levha); }
 .mini-bas { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--sans); }

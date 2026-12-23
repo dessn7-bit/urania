@@ -1,0 +1,69 @@
+{
+ "aciklama": "Derslerdeki ve deney sayfalarındaki kısa videolar. araclar/video_ekle.js yazar; elle değiştirme. Video, dersin \"bolum\" başlıklı bölümünde \"paragraf\" sıralı paragraftan sonra ve \"deney\" sayfasında, deneyin altında durur.",
+ "videolar": [
+  {
+   "kimlik": "ay-evreleri",
+   "senaryo": "ay_evreleri_v2",
+   "baslik": "Ay'ın karanlık kısmı Dünya'nın gölgesi mi?",
+   "aciklama": "Hayır: Ay'ın yarısı hep aydınlıktır, evre o yarının bizim gördüğümüz kısmıdır; Dünya'nın gölgesi ancak tutulmada düşer.",
+   "kaynaklar": [
+    {
+     "ad": "NASA's Scientific Visualization Studio",
+     "url": "https://science.nasa.gov/svs/cgi-moon-kit/"
+    },
+    {
+     "ad": "NASA Moon Phases",
+     "url": "https://science.nasa.gov/moon/moon-phases/"
+    },
+    {
+     "ad": "NASA Top Moon Questions",
+     "url": "https://science.nasa.gov/moon/top-moon-questions/"
+    }
+   ],
+   "ders": "d10",
+   "bolum": "Evreler: aydınlık yarının ne kadarını görüyoruz?",
+   "paragraf": 1,
+   "deney": "evreler",
+   "kapakAn": 9,
+   "sure": 34.6,
+   "en": 720,
+   "boy": 1280,
+   "bayt": 1958508,
+   "dosya": "video/ay-evreleri.31a1f801.mp4",
+   "kapak": "video/ay-evreleri.jpg",
+   "altyazi": "video/ay-evreleri.vtt"
+  },
+  {
+   "kimlik": "mars-geri",
+   "senaryo": "mars_geri",
+   "baslik": "Mars neden geri gidiyor?",
+   "aciklama": "Dünya iç şeritten Mars'ı sollarken Mars, yıldızların arasında 81 gün geri gidiyormuş gibi görünür (10 Ocak – 1 Nisan 2027).",
+   "kaynaklar": [
+    {
+     "ad": "USGS Mars haritası",
+     "url": "https://astrogeology.usgs.gov/search/map/mars_viking_global_color_mosaic_925m"
+    },
+    {
+     "ad": "NASA What's Up, Ekim 2022",
+     "url": "https://science.nasa.gov/resource/whats-up-october-2022/"
+    },
+    {
+     "ad": "NASA StarChild",
+     "url": "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question46.html"
+    }
+   ],
+   "ders": "d3",
+   "bolum": "Gökte geri giden gezegenler: Dünya Mars'ı sollar",
+   "paragraf": 2,
+   "deney": "gezegenyolu",
+   "kapakAn": 24,
+   "sure": 38.3,
+   "en": 720,
+   "boy": 1280,
+   "bayt": 2443752,
+   "dosya": "video/mars-geri.ec311801.mp4",
+   "kapak": "video/mars-geri.jpg",
+   "altyazi": "video/mars-geri.vtt"
+  }
+ ]
+}

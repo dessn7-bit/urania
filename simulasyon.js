@@ -692,6 +692,7 @@
     el.innerHTML = `<a class="geri" href="#deney">Tüm deneyler</a><h1>${U.kacis(d.ad)}</h1>
       ${neHtml(r)}
       <div id="deneyKap" data-deney="${id}"></div>
+      ${UraniaVideo.deneyHtml(id)}
       ${dersHtml(r)}`;
     const kap = el.querySelector('#deneyKap');
     kurulanKok = kap;
@@ -699,6 +700,7 @@
     ekleriYerlestir(kap, rehberHtml(id) + aciklamaHtml(r));
     erisilebilir(kap, d.ad);
     sozlukIsaretle(el.querySelector('.dn-ne'));
+    UraniaVideo.bagla();
     window.scrollTo(0, 0);
   }
   /* Ekran okuyucu: kaydırıcı değeri çıktı kutusundaki metinle okunsun, ölçümler duyurulsun, kanvasın adı olsun */
@@ -743,7 +745,7 @@
     window.addEventListener('resize', () => { clearTimeout(bekle); bekle = setTimeout(() => yapiskanAyarla(el.querySelector('#deneyKap')), 150); });
     el.innerHTML = '<p class="bos">Deneyler hazırlanıyor…</p>';
     try {
-      const [f, r] = await Promise.all([U.veri('fizik'), U.veri('deney_rehber').catch(() => ({}))]);
+      const [f, r] = await Promise.all([U.veri('fizik'), U.veri('deney_rehber').catch(() => ({})), UraniaVideo.yukle()]);
       F = f; R = Object.assign({}, r, R);            // ders içinde önceden yüklenen modül rehberleri korunur
       U.veri('dersler').then(D => { (D.dersler || []).forEach(x => { dersAdlari[x.id] = x.baslik; }); el.querySelectorAll('.deney-ders a[data-ders]').forEach(a => { a.textContent = dersAdi(a.dataset.ders); }); }).catch(() => {});
     } catch (e) {

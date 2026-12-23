@@ -9,7 +9,7 @@ const { disAgiKes, celestrak, havaSessiz } = require('./yardim');
 /* Gerekçeli istisnalar (arastirma/kalite_v49.md "axe"): kural kimliği → gerekçe. Boş tutulması hedeflenir. */
 const ISTISNA = {};
 
-const SEKMELER = [['gok', '#b-gok h1'], ['deney', '#b-deney h1'], ['ders', '#b-ders h1'], ['ders/d10', '#b-ders h1'], ['defter', '#b-defter h1'], ['hesap', '#b-hesap h1'], ['haber', '#b-haber h1']];
+const SEKMELER = [['gok', '#b-gok h1'], ['deney', '#b-deney h1'], ['ders', '#b-ders h1'], ['ders/d10', '#b-ders h1'], ['ders/d3', '#b-ders h1'], ['deney/evreler', '#b-deney h1'], ['deney/gezegenyolu', '#b-deney h1'], ['defter', '#b-defter h1'], ['hesap', '#b-hesap h1'], ['haber', '#b-haber h1']];
 
 async function kur(page, kirmizi) {
   page.hatalar = [];
