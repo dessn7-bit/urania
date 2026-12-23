@@ -37,7 +37,7 @@
   }
 
   /* ---- Bağlantı yoksa: bozuk oynatıcı yerine not ---- */
-  const CEVRIMDISI = 'Bağlantı yok. Bu video bu cihazda daha önce izlenmediği için şimdi açılamıyor. Bağlantı varken bir kez izlersen sonra çevrimdışı da oynar.';
+  const CEVRIMDISI = 'Bağlantı yok. Bu video bu cihaza henüz inmediği için şimdi açılamıyor. Bağlantı varken bir kez izlersen sonra çevrimdışı da oynar.';
   function notGoster(v, metin) {
     const not = v.parentElement && v.parentElement.querySelector('.vd-not');
     if (!not) return;
@@ -75,6 +75,9 @@
     if (!bizimMi(e)) return;
     durdur(e.target);
     if (window.Ses) { Ses.duraklat(); Ses.sus(); }
+    /* İlk ziyarette service worker sayfayı devralmadan başlayan video önbelleğe girmez: devralınca bir kez istenir */
+    const sw = navigator.serviceWorker, adres = e.target.src;
+    if (sw && !sw.controller) sw.addEventListener('controllerchange', () => { fetch(adres).then(r => r.blob()).catch(() => { /* bağlantı koptu: sonraki izlemede iner */ }); }, { once: true });
   }, true);
   document.addEventListener('error', e => {
     if (bizimMi(e)) notGoster(e.target, navigator.onLine === false ? CEVRIMDISI : 'Video açılamadı. Bağlantını denetleyip yeniden dene.');

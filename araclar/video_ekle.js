@@ -7,8 +7,8 @@
 
    Ne yapar: (1) videoyu 720×1280 H.264 + AAC 96k'ya küçültür (video/<kimlik>.<içerik özeti>.mp4); (2) kapak karesini alır
    (video/<kimlik>.jpg, --kapak saniyesi); (3) altyazıyı senaryonun "seslendirme" bölümünden yazar (video/<kimlik>.vtt);
-   (4) kaydı veri/videolar.json'a yazar; (5) sw.js'te kapak ve altyazıyı ASSETS'e koyar (video girmez) ve SURUM son
-   commit'tekiyle aynıysa bir artırır. Aynı kimlikle yeniden çalıştırınca yazılmayan seçenekler kayıttan alınır, eski
+   (4) kaydı veri/videolar.json'a yazar; (5) sw.js'te kapak ve altyazıyı ASSETS'e koyar (video girmez) ve SURUM
+   yayındakiyle (origin/main) aynıysa ve bir şey değiştiyse bir artırır. Aynı kimlikle yeniden çalıştırınca yazılmayan seçenekler kayıttan alınır, eski
    video dosyası silinir. Önce her şey denetlenir; bir denetim düşerse depoda hiçbir dosya değişmez.
    --ders ile --deney'den en az biri gerekir. --bolum: bölüm başlığı ya da başlığın yalnız o bölümde geçen bir parçası.
    --paragraf: video bölümün kaçıncı paragrafından sonra dursun. ffmpeg ve ffprobe PATH'te olmalı. */
@@ -72,22 +72,25 @@ function bolumBul(ders, metin) {
   if (uyan.length !== 1) dur(`${ders} dersinde "${metin}" ${uyan.length ? 'birden çok bölümde geçiyor' : 'adlı bölüm yok'}. Bölümler:\n  ` + d.bolumler.map(b => b.baslik).join('\n  '));
   return uyan[0];
 }
-function deneyVarMi(id) { return new RegExp("\\{ id: '" + id + "', grup:").test(oku('simulasyon.js')); }
+const deneyVarMi = id => oku('simulasyon.js').includes("{ id: '" + id + "', grup:");
 
-/* Dosya yazarken var olan satır sonu korunur (Windows'ta CRLF, Actions'ta LF) */
-function swYaz(videolar) {
+/* sw.js'in yeni metni (yazmaz). Var olan satır sonu korunur (Windows'ta CRLF, Actions'ta LF). degisti: SURUM gerekirse artar */
+function swHazirla(videolar, degisti) {
   const f = path.join(KOK, 'sw.js'), ham = fs.readFileSync(f, 'utf8'), nl = ham.includes('\r\n') ? '\r\n' : '\n';
   let t = ham.replace(/\r\n/g, '\n').replace(/^ {2}'\.\/video\/.*\n/gm, '');
   const satir = "  './video/" + videolar.flatMap(v => [v.kapak, v.altyazi]).map(x => x.replace(/^video\//, '')).join("', './video/") + "',\n";
   t = t.replace("const ASSETS = [\n", m => m + satir);
   if (!t.includes(satir)) dur('sw.js: ASSETS listesi bulunamadı');
   const surum = t.match(/const SURUM = 'urania-v(\d+)'/) || dur('sw.js: SURUM bulunamadı');
+  /* Yayındaki sürüm: gönderilmemiş yerel commit'ler sayılmaz (aynı sürüme birkaç video eklenebilir) */
   let yayindaki = null;
-  try { yayindaki = execFileSync('git', ['show', 'HEAD:sw.js'], { cwd: KOK, encoding: 'utf8' }).match(/const SURUM = 'urania-v(\d+)'/)[1]; } catch (e) { console.log('git okunamadı: SURUM elle artırılmalı'); }
-  const yeni = yayindaki === surum[1] ? Number(surum[1]) + 1 : Number(surum[1]);
+  for (const dal of ['origin/main', 'HEAD']) {
+    try { yayindaki = execFileSync('git', ['show', dal + ':sw.js'], { cwd: KOK, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).match(/const SURUM = 'urania-v(\d+)'/)[1]; break; } catch (e) { /* bu dal yok: sıradaki */ }
+  }
+  if (!yayindaki) console.log('git okunamadı: SURUM elle artırılmalı');
+  const yeni = degisti && yayindaki === surum[1] ? Number(surum[1]) + 1 : Number(surum[1]);
   t = t.replace(surum[0], "const SURUM = 'urania-v" + yeni + "'");
-  fs.writeFileSync(f, t.replace(/\n/g, nl));
-  return 'urania-v' + yeni;
+  return { metin: t.replace(/\n/g, nl), surum: 'urania-v' + yeni };
 }
 
 function calistir() {
@@ -127,36 +130,43 @@ function calistir() {
   v.kapakAn = Number(al('kapak') !== undefined && s.kapak !== undefined ? s.kapak : eski.kapakAn);
   if (!(v.kapakAn >= 0 && v.kapakAn < k.sure)) dur('--kapak gerekli: kapak karesinin saniyesi (videonun içinde)');
 
+  v.crf = Number(al('crf') || 28);
+  if (!(Number.isInteger(v.crf) && v.crf >= 18 && v.crf <= 40)) dur('--crf 18 ile 40 arasında tam sayı olmalı');
+
   /* ---- Küçültme (geçici klasörde) ---- */
   const gecici = fs.mkdtempSync(path.join(os.tmpdir(), 'urania-video-'));
   try {
     const gv = path.join(gecici, 'v.mp4'), gk = path.join(gecici, 'k.jpg');
     const ff = a => execFileSync('ffmpeg', ['-v', 'error', '-y', ...a], { stdio: ['ignore', 'inherit', 'inherit'] });
     ff(['-i', mp4, '-map', '0:v:0', '-map', '0:a:0', '-map_metadata', '-1', '-vf', `scale=${EN}:${BOY}:flags=lanczos`,
-      '-c:v', 'libx264', '-preset', 'slow', '-crf', String(s.crf || 28), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k',
+      '-c:v', 'libx264', '-preset', 'slow', '-crf', String(v.crf), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k',
       '-metadata:s:a:0', 'language=tur', '-movflags', '+faststart', '-fflags', '+bitexact', '-flags:v', '+bitexact', '-flags:a', '+bitexact', gv]);
     ff(['-ss', String(v.kapakAn), '-i', mp4, '-frames:v', '1', '-vf', `scale=${EN}:${BOY}:flags=lanczos`, '-q:v', '4', '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:v', '+bitexact', gk]);
     const veri = fs.readFileSync(gv), kapak = fs.readFileSync(gk), y = olc(gv);
     if (y.v.codec_name !== 'h264' || y.v.pix_fmt !== 'yuv420p' || y.v.width !== EN || y.v.height !== BOY || !y.a || y.a.codec_name !== 'aac') dur('küçültülen video beklenen biçimde değil');
     if (Math.abs(y.sure - k.sure) > 0.2) dur(`küçültülen videonun süresi değişti: ${y.sure}`);
-    if (veri.length > SINIR_VIDEO) dur(`video ${(veri.length / 1048576).toFixed(2)} MB, sınır 4 MB: --crf ${Number(s.crf || 28) + 2} ile dene`);
+    if (veri.length > SINIR_VIDEO) dur(`video ${(veri.length / 1048576).toFixed(2)} MB, sınır 4 MB: --crf ${v.crf + 2} ile dene`);
     if (kapak.length > SINIR_KAPAK) dur(`kapak ${Math.round(kapak.length / 1024)} KB, sınır 150 KB: başka bir --kapak anı seç`);
 
-    /* ---- Yazma ---- */
+    /* ---- Yazma: bütün metinler önce hazırlanır ---- */
     const oz = crypto.createHash('sha256').update(veri).digest('hex').slice(0, 8);
     Object.assign(v, { sure: Math.round(y.sure * 10) / 10, en: EN, boy: BOY, bayt: veri.length, dosya: `video/${kimlik}.${oz}.mp4`, kapak: `video/${kimlik}.jpg`, altyazi: `video/${kimlik}.vtt` });
+    const i = liste.videolar.findIndex(x => x.kimlik === kimlik);
+    if (i < 0) liste.videolar.push(v); else liste.videolar[i] = v;
+    const altyazi = vtt(sen.seslendirme), listeMetni = JSON.stringify(liste, null, 1) + '\n';
+    const ayni = (f, m) => { try { return fs.readFileSync(path.join(KOK, f)).toString('latin1').replace(/\r\n/g, '\n') === Buffer.from(m).toString('latin1').replace(/\r\n/g, '\n'); } catch (e) { return false; } };
+    const degisti = !(ayni(v.dosya, veri) && ayni(v.kapak, kapak) && ayni(v.altyazi, altyazi) && ayni('veri/videolar.json', listeMetni));
+    const sw = swHazirla(liste.videolar, degisti);
     fs.mkdirSync(KLASOR, { recursive: true });
     fs.readdirSync(KLASOR).filter(f => new RegExp('^' + kimlik + '\\.[0-9a-f]{8}\\.mp4$').test(f)).forEach(f => fs.unlinkSync(path.join(KLASOR, f)));
     fs.writeFileSync(path.join(KOK, v.dosya), veri);
     fs.writeFileSync(path.join(KOK, v.kapak), kapak);
-    fs.writeFileSync(path.join(KOK, v.altyazi), vtt(sen.seslendirme));
-    const i = liste.videolar.findIndex(x => x.kimlik === kimlik);
-    if (i < 0) liste.videolar.push(v); else liste.videolar[i] = v;
-    fs.writeFileSync(LISTE, JSON.stringify(liste, null, 1) + '\n');
-    const surum = swYaz(liste.videolar);
+    fs.writeFileSync(path.join(KOK, v.altyazi), altyazi);
+    fs.writeFileSync(LISTE, listeMetni);
+    fs.writeFileSync(path.join(KOK, 'sw.js'), sw.metin);
     console.log(`${kimlik}: ${v.dosya} ${(veri.length / 1048576).toFixed(2)} MB (${y.sure.toFixed(1)} sn), kapak ${Math.round(kapak.length / 1024)} KB, ${sen.seslendirme.length} altyazı satırı`);
     console.log(`yer: ${[v.ders && `${v.ders} · ${v.bolum} · ${v.paragraf}. paragraftan sonra`, v.deney && `${v.deney} deneyi`].filter(Boolean).join(' | ')}`);
-    console.log(`sw.js: ${surum}. Sonraki adım: npx playwright test testler/video.spec.js --project=genel, sonra commit ve push.`);
+    console.log(`sw.js: ${sw.surum}. Sonraki adım: npx playwright test testler/video.spec.js --project=genel, sonra commit ve push.`);
   } finally { fs.rmSync(gecici, { recursive: true, force: true }); }
 }
 

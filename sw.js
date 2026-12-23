@@ -58,8 +58,9 @@ function videoMu(url) { try { return VIDEO_YOL.test(new URL(url).pathname); } ca
 function videoBuda(j) {
   if (!j || !Array.isArray(j.videolar)) return Promise.resolve();
   const kalsin = new Set(j.videolar.map(v => v && v.dosya));
-  return caches.open(VIDEO).then(c => c.keys().then(ks => Promise.all(ks.map(r => (
-    kalsin.has(new URL(r.url).pathname.replace(/^.*\/(video\/)/, '$1')) ? null : c.delete(r)))))).catch(() => { /* önbellek açılamadı: sorun değil */ });
+  /* Hiç video izlenmediyse boş önbellek açılmaz */
+  return caches.has(VIDEO).then(izlendi => (izlendi ? caches.open(VIDEO).then(c => c.keys().then(ks => Promise.all(ks.map(r => (
+    kalsin.has(new URL(r.url).pathname.replace(/^.*\/(video\/)/, '$1')) ? null : c.delete(r)))))) : null)).catch(() => { /* önbellek açılamadı: sorun değil */ });
 }
 /* Bütün yanıttan istenen parça: "bytes=a-b", "bytes=a-", "bytes=-n" → 206; dosyanın dışı → 416; aralık yoksa 200 */
 function videoDilim(r, aralik) {

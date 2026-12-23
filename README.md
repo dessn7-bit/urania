@@ -61,7 +61,7 @@ Testler ağa çıkmaz: `playwright.config.js` yerel sunucu dışındaki her iste
 Seslendirilmiş bir dikey video (9:16, sesli) tek komutla derse ve deney sayfasına eklenir:
 
 ```
-node araclar/video_ekle.js ../urania-videolar/mars_geri_sesli2.mp4 mars_geri --kimlik mars-geri --ders d3 --bolum "Gökte geri giden gezegenler" --paragraf 2 --deney gezegenyolu --kapak 24 --baslik "Mars neden geri gidiyor?" --aciklama "Bir cümle." --kaynak "NASA StarChild|https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question46.html"
+node araclar/video_ekle.js ../urania-videolar/<sesli>.mp4 <senaryo> --kimlik <yeni-kimlik> --ders d3 --bolum "<bölüm başlığı>" --paragraf 2 --deney <deney kimliği> --kapak 24 --baslik "<başlık>" --aciklama "<bir cümle>" --kaynak "<ad>|https://…"
 ```
 
 Önce `araclar/senaryolar/<senaryo>.json` içindeki `seslendirme` bölümü yayınlanan sesle aynı olmalıdır (altyazı oradan üretilir). Araç videoyu 720×1280'e küçültür (en çok 4 MB), `--kapak` saniyesindeki kareyi kapak yapar, `video/` altına yazar, kaydı `veri/videolar.json`'a ekler, `sw.js`'te kapak ve altyazıyı ASSETS'e koyar ve gerekirse SURUM'u artırır; ders metni değişmez. Bir denetim düşerse hiçbir dosya değişmez. Var olan bir videoyu yenilemek için ilk iki değer yeter (öteki alanlar kayıttan alınır). Bir videoyu kaldırmak için kaydını `veri/videolar.json`'dan, dosyalarını `video/` klasöründen ve `sw.js` ASSETS'ten sil, SURUM'u artır. Video kurulumda inmez; ilk oynatmada `urania-video` önbelleğine girer ve sonra çevrimdışı da oynar. Testler: `testler/video.spec.js`, `testler/video_onbellek.spec.js`.

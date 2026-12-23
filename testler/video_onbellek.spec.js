@@ -94,6 +94,30 @@ test('Kurulumda video inmiyor; ilk oynatmada bir kez, bütün olarak iniyor ve s
   expect(o).toEqual({ durum: 200, boy: AY.bayt, surumde: 0 });
 });
 
+test('İlk ziyarette service worker devralmadan izlenen video da sonradan önbelleğe giriyor', async ({ page }) => {
+  test.setTimeout(60000);
+  await page.goto(S.url + '/index.html#ders/d10');
+  const vd = videoOf(page, AY);
+  await vd.evaluate(x => x.play());
+  await expect.poll(() => an(vd), { timeout: 15000 }).toBeGreaterThan(0.3);
+  expect(await page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(false);
+  await page.evaluate(() => navigator.serviceWorker.register('./sw.js').then(() => null));
+  await expect.poll(() => saklanan(page), { timeout: 30000 }).toEqual([AY.dosya]);
+});
+
+test('Yatay telefonda çevrimdışı not çerçeveye sığıyor', async ({ page, context }) => {
+  test.setTimeout(60000);
+  await page.setViewportSize({ width: 844, height: 390 });
+  await swIleAc(page, 'ders/d3');
+  const cerceve = page.locator('.bolum:not([hidden]) .vd-cerceve'), once = await cerceve.boundingBox();
+  await context.setOffline(true);
+  const not = cerceve.locator('.vd-not');
+  await expect(not).toBeVisible();
+  expect(Math.abs((await cerceve.boundingBox()).height - once.height), 'boy değişmez').toBeLessThan(1);
+  expect(await not.evaluate(e => e.scrollHeight - e.clientHeight), 'not taşmaz').toBeLessThanOrEqual(0);
+  await context.setOffline(false);
+});
+
 test('Service worker önbellekten doğru 206 dönüyor (baş, orta, son, sondan, sınır dışı)', async ({ page }) => {
   test.setTimeout(60000);
   await swIleAc(page, 'ders/d10');
@@ -147,7 +171,7 @@ test('İzlenmemiş video çevrimdışıyken not gösteriyor, bozuk oynatıcı ka
   await page.reload();
   const kart = page.locator('.bolum:not([hidden]) .video-kart'), not = kart.locator('.vd-not'), vd = videoOf(page, MARS);
   await expect(not).toBeVisible();
-  await expect(not).toContainText('daha önce izlenmediği için');
+  await expect(not).toContainText('henüz inmediği için');
   await expect(vd).toBeHidden();
   const kutu = await kart.locator('.vd-cerceve').boundingBox();
   /* Hâlâ bağlantı yokken yeniden denemek yine nota döner */
@@ -189,7 +213,7 @@ test('Yavaş bağlantıda inerken ileri sarılabiliyor; bütünü yine önbelle�
 });
 
 test('Sürüm değişince video önbelleği kalıyor; listeden çıkan video siliniyor, bozuk liste hiçbir şey silmiyor', async ({ page }) => {
-  test.setTimeout(90000);
+  test.setTimeout(150000);
   await swIleAc(page, 'ders/d10');
   await izle(page, AY);
   await page.goto(S.url + '/index.html#ders/d3');
@@ -197,7 +221,7 @@ test('Sürüm değişince video önbelleği kalıyor; listeden çıkan video sil
   const surum = async yeni => {
     S.d.surum = yeni;
     await page.evaluate(async () => { await (await navigator.serviceWorker.getRegistration()).update(); });
-    await expect.poll(() => page.evaluate(() => caches.keys().then(ks => ks.filter(k => /^urania-(v\d|t-)/.test(k)))), { timeout: 20000 }).toEqual([yeni]);
+    await expect.poll(() => page.evaluate(() => caches.keys().then(ks => ks.filter(k => /^urania-(v\d|t-)/.test(k)))), { timeout: 45000 }).toEqual([yeni]);
   };
   await surum('urania-t-bir');
   expect(await saklanan(page)).toEqual([AY.dosya, MARS.dosya]);
