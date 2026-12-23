@@ -53,6 +53,7 @@
     if (not.hidden) return;
     not.hidden = true; not.innerHTML = '';
     v.hidden = false;
+    delete v.dataset.yeniden;
     v.load();   // hatalı oynatıcı baştan kurulur; preload="none" olduğu için bir şey inmez
   }
   function inmisMi(v) {
@@ -68,6 +69,7 @@
     }));
   }
 
+  const beklenen = new Set();   // service worker devralınca istenecek videolar (her biri bir kez)
   function durdur(haric) { hepsi().forEach(v => { if (v !== haric && !v.paused) v.pause(); }); }
   const bizimMi = e => !!(e.target && e.target.matches && e.target.matches('.video-kart video'));
   /* Ortam olayları kabarcıklanmaz: yakalama aşamasında tek dinleyici, sayfa yeniden çizilince de geçerli */
@@ -77,10 +79,22 @@
     if (window.Ses) { Ses.duraklat(); Ses.sus(); }
     /* İlk ziyarette service worker sayfayı devralmadan başlayan video önbelleğe girmez: devralınca bir kez istenir */
     const sw = navigator.serviceWorker, adres = e.target.src;
-    if (sw && !sw.controller) sw.addEventListener('controllerchange', () => { fetch(adres).then(r => r.blob()).catch(() => { /* bağlantı koptu: sonraki izlemede iner */ }); }, { once: true });
+    if (sw && !sw.controller && !beklenen.has(adres)) {
+      beklenen.add(adres);
+      sw.addEventListener('controllerchange', () => { fetch(adres).then(r => r.blob()).catch(() => { /* bağlantı koptu: sonraki izlemede iner */ }); }, { once: true });
+    }
   }, true);
   document.addEventListener('error', e => {
-    if (bizimMi(e)) notGoster(e.target, navigator.onLine === false ? CEVRIMDISI : 'Video açılamadı. Bağlantını denetleyip yeniden dene.');
+    if (!bizimMi(e)) return;
+    /* Ortada kopan oynatma (ör. service worker tam o sırada devraldı) bir kez kaldığı yerden kendiliğinden yeniden kurulur */
+    const v = e.target, t = v.currentTime;
+    if (t > 0 && navigator.onLine !== false && !v.dataset.yeniden) {
+      v.dataset.yeniden = '1';
+      v.load(); v.currentTime = t;
+      const p = v.play(); if (p) p.catch(() => { /* error olayı notu gösterir */ });
+      return;
+    }
+    notGoster(v, navigator.onLine === false ? CEVRIMDISI : 'Video açılamadı. Bağlantını denetleyip yeniden dene.');
   }, true);
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('.vd-yeniden'); if (!b) return;

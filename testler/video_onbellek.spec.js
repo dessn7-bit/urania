@@ -101,8 +101,27 @@ test('İlk ziyarette service worker devralmadan izlenen video da sonradan önbel
   await vd.evaluate(x => x.play());
   await expect.poll(() => an(vd), { timeout: 15000 }).toBeGreaterThan(0.3);
   expect(await page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(false);
+  /* Durdurup yeniden oynatmak ikinci bir bütün indirme istetmez */
+  await vd.evaluate(x => { x.pause(); return x.play(); });
+  S.d.video.length = 0;
   await page.evaluate(() => navigator.serviceWorker.register('./sw.js').then(() => null));
   await expect.poll(() => saklanan(page), { timeout: 30000 }).toEqual([AY.dosya]);
+  expect(S.d.video).toEqual(['bütün']);
+});
+
+test('İlk ziyarette video inerken service worker devralırsa ileri sarma yine çalışıyor', async ({ page }) => {
+  test.setTimeout(120000);
+  S.d.yavas = 1200;   // ~40 sn'de iner
+  await page.goto(S.url + '/index.html#ders/d3');
+  const vd = videoOf(page, MARS);
+  await vd.evaluate(x => { x.play().catch(() => { /* yeniden kurulurken kesilir */ }); });
+  await expect.poll(() => an(vd), { timeout: 30000 }).toBeGreaterThan(0.1);
+  await page.evaluate(() => navigator.serviceWorker.register('./sw.js').then(() => null));
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 30000 });
+  S.d.yavas = 60;
+  await vd.evaluate(x => { x.currentTime = 33; });
+  await expect.poll(() => an(vd), { timeout: 40000 }).toBeGreaterThan(33.3);
+  await expect(page.locator('.vd-not:visible')).toHaveCount(0);
 });
 
 test('Yatay telefonda çevrimdışı not çerçeveye sığıyor', async ({ page, context }) => {
