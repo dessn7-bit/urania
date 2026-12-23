@@ -204,10 +204,17 @@ test('İzlenmemiş video çevrimdışıyken not gösteriyor, bozuk oynatıcı ka
   await expect(not).toBeVisible({ timeout: 10000 });
   await expect(vd).toBeHidden();
   expect(await kart.locator('.vd-cerceve').boundingBox()).toMatchObject({ width: kutu.width, height: kutu.height });
-  await context.setOffline(false); S.d.kapali = false;
+  /* Bağlantı gelince video istenmeden inmez. Sunucu bilerek hâlâ kapalı: oynatıcı kendiliğinden istek yaparsa hata olur ve
+     not geri gelir (v60'tan önce böyleydi; test ancak sunucu olaydan hemen sonra açılırsa geçiyordu). networkState 1: boşta. */
+  await vd.evaluate(x => { window.__hata = 0; x.addEventListener('error', () => { window.__hata++; }); });
+  S.d.video.length = 0;
+  await context.setOffline(false);
+  await expect.poll(() => vd.evaluate(x => [x.networkState, x.error && x.error.code, window.__hata])).toEqual([1, null, 0]);
   await expect(vd).toBeVisible();
   await expect(not).toBeHidden();
+  S.d.kapali = false;
   await izle(page, MARS);
+  expect(S.d.video, 'yalnız oynatınca, bir kez iner').toEqual(['bütün']);
 });
 
 test('Bağlantı var görünürken sunucuya ulaşılamazsa da not çıkıyor ve "Yeniden dene" çalışıyor', async ({ page }) => {

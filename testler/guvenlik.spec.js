@@ -131,7 +131,8 @@ test('Elle konum adı 80 karakterle sınırlı; depo doluysa konumun kaydedileme
   await page.click('#gkKonumDegis');
   await page.fill('#gkKEnlem', '39,93'); await page.fill('#gkKBoylam', '32,86');
   await page.click('#gkKKaydet');
-  await expect(page.locator('.konum-hata')).toContainText('kaydedilemedi');
+  await expect(page.locator('#gkKHata')).toContainText('Kaydedilemedi');
+  await expect(page.locator('#gkKonumPanel')).toBeVisible();   // v60: kayıt olmadıysa pencere kapanmaz (testler/konum_panel.spec.js)
   expect(page.hatalar).toEqual([]);
 });
 

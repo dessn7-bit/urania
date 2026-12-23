@@ -54,7 +54,9 @@
     not.hidden = true; not.innerHTML = '';
     v.hidden = false;
     delete v.dataset.yeniden;
-    v.load();   // hatalı oynatıcı baştan kurulur; preload="none" olduğu için bir şey inmez
+    /* Hatalı oynatıcı baştan kurulur. load() değil: Chrome load()'da preload="none"a bakmadan indirmeye başlıyor; bağlantı
+       dönünce video istenmeden iniyor, sunucuya o an ulaşılamazsa not geri gelip kalıyordu (v60). */
+    v.setAttribute('src', v.getAttribute('src'));
   }
   function inmisMi(v) {
     if (!window.caches) return Promise.resolve(false);

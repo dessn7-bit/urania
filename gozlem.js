@@ -170,6 +170,7 @@
             <button type="button" class="dugme" id="gkKSifirla">Varsayılana dön (İstanbul)</button>
             <span class="cip-grup"><button type="button" class="dugme" id="gkKVazgec">Vazgeç</button><button value="kaydet" class="dugme dolu" id="gkKKaydet">Kaydet</button></span>
           </div>
+          <p class="alan-hata" id="gkKHata" role="alert" style="margin-top:10px" hidden></p>
         </form>
       </dialog>`;
   }
@@ -559,8 +560,8 @@
     const sqm = sayiOku(el.querySelector('#gkSQM').value), goz = sayiOku(el.querySelector('#gkGozBebegi').value);
     durum.sqmElle = Number.isFinite(sqm) && sqm >= 15 && sqm <= 22.5 ? sqm : null;
     durum.gozBebegi = Number.isFinite(goz) && goz >= 2 && goz <= 9 ? goz : null;
-    if (durum.sqmElle != null) U.yaz('sqmElle', durum.sqmElle); else U.sil('sqmElle');
-    if (durum.gozBebegi != null) U.yaz('gozBebegi', durum.gozBebegi); else U.sil('gozBebegi');
+    const yaz = (a, d) => (d != null ? U.yaz(a, d) : (U.sil(a), true));
+    return [yaz('sqmElle', durum.sqmElle), yaz('gozBebegi', durum.gozBebegi)].every(Boolean);   // false: depo dolu ya da kapalı
   }
 
   /* Jüpiter'in dört büyük uydusu: dürbünde görüneceği gibi (kuzey yukarı, doğu solda) */
@@ -1361,6 +1362,7 @@
     el.querySelector('#gkSQM').value = durum.sqmElle != null ? String(durum.sqmElle).replace('.', ',') : '';
     el.querySelector('#gkGozBebegi').value = durum.gozBebegi != null ? String(durum.gozBebegi).replace('.', ',') : '';
     durumYazK('');
+    el.querySelector('#gkKHata').hidden = true;
     el.querySelectorAll('#gkKEnlem, #gkKBoylam').forEach(i => { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); });
     const oto = el.querySelector('#gkKOto');
     oto.checked = U.otoAcik();
@@ -1425,44 +1427,64 @@
       if (!dilimElle) dilimDoldur(v.saatDilimi);
     });
     /* Geçersiz girişte panel kapanmaz, otomatik konum ayarı da değişmez */
+    /* Kayıt reddedilince pencere iletiye kayar: aynı noktaya hemen ikinci dokunuş "Varsayılana dön"e gelip yazılanları silmesin */
+    const dokunusBeklet = () => {
+      const f = el.querySelector('#gkKonumForm');
+      f.style.pointerEvents = 'none';
+      setTimeout(() => { f.style.pointerEvents = ''; }, 1000);
+    };
     el.querySelector('#gkKKaydet').addEventListener('click', e => {
+      el.querySelector('#gkKHata').hidden = true;   // önceki denemenin iletisi
       if (el.querySelector('#gkKOto').checked || konumGecerli()) return;
       e.preventDefault();
       durumYazK('Enlem −90 ile 90, boylam −180 ile 180 arasında bir sayı olmalı (ör. 41,02 ya da −33,87).', true);
       (el.querySelector('#gkKEnlem[aria-invalid="true"]') || el.querySelector('#gkKBoylam')).focus();
+      el.querySelector('#gkKDurum').scrollIntoView({ block: 'nearest' });   // uyarı alanın üstünde: telefonda ekran dışında kalıyordu
+      dokunusBeklet();
     });
-    p.addEventListener('close', () => {
-      if (p.returnValue !== 'kaydet') return;
-      ayarlariKaydet();   // v45: elle SQM ve göz bebeği (konumdan bağımsız, her kayıtta)
-      gorunurlukYenile();
-      if (el.querySelector('#gkKOto').checked) {
-        U.otoAyarla(true);
-        konumYazi();
-        U.konumuBul(true);
+    /* Önce kayıt, sonra kapanış (v60): 'close' olayı pencere kapandıktan sonra, ayrı bir görevde gelir; kayıt oradayken arada
+       pencere kapalı ama konum yazılmamış oluyordu. Yazılamazsa pencere açık kalır ve nedenini söyler. */
+    el.querySelector('#gkKonumForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const oto = el.querySelector('#gkKOto').checked, gec = oto ? null : konumGecerli();
+      if (!oto && !gec) return;   // Kaydet düğmesi zaten engeller
+      if (!panelKaydet(oto, gec)) {
+        const hata = el.querySelector('#gkKHata');
+        hata.hidden = false;
+        hata.textContent = 'Kaydedilemedi: tarayıcının depolama alanı dolu ya da kapalı. Hiçbir şey değişmedi.';
+        hata.scrollIntoView({ block: 'nearest' });
+        dokunusBeklet();
         return;
       }
-      const gec = konumGecerli();
-      if (!gec) return;   // Kaydet düğmesi zaten engeller; Enter ile gönderimde de konum değişmesin
-      U.otoAyarla(false);
-      const { enlem, boylam } = gec;
-      const vars = U.VARSAYILAN_KONUM;
+      if (p.close) p.close('kaydet'); else p.removeAttribute('open');
+      gorunurlukYenile();
+      if (oto) { konumYazi(); U.konumuBul(true); return; }
+      geceHesapla(); levhaCiz();
+    });
+  }
+  /* Paneldeki ayarları depoya yazar: hepsi yazılır (true) ya da hepsi eski hâline döner (false) */
+  function panelKaydet(oto, gec) {
+    const eski = ['konum', 'konumOto', 'sqmElle', 'gozBebegi'].map(a => [a, U.oku(a, null)]);
+    const eskiSqm = durum.sqmElle, eskiGoz = durum.gozBebegi;
+    let tamam = ayarlariKaydet();   // v45: elle SQM ve göz bebeği (konumdan bağımsız, her kayıtta)
+    if (tamam && !oto) {
+      const { enlem, boylam } = gec, vars = U.VARSAYILAN_KONUM;
       const varsayilan = Math.abs(enlem - vars.enlem) < 1e-6 && Math.abs(boylam - vars.boylam) < 1e-6;
       /* Dilim: listeden seçilen; seçilmediyse GPS'in, varsayılanın ya da konumdan tahminin dilimi */
       const secilen = el.querySelector('#gkKDilim').value;
       const saatDilimi = dilimElle && secilen ? secilen : (gpsDilim || (varsayilan ? vars.saatDilimi : (secilen || U.dilimTahmin(boylam, enlem))));
       /* Kullanıcı seçmediyse ve GPS ya da varsayılan değilse tahmindir: şeritte "yaklaşık" yazar */
       const dilimYaklasik = !dilimElle && !gpsDilim && !varsayilan && (dilimOnerildi || !!U.konum().dilimYaklasik);
-      gpsDilim = null;
-      if (!U.konumYaz({ ad: el.querySelector('#gkKAd').value.trim() || 'Özel konum', enlem, boylam, yukseklik: 0, saatDilimi, dilimYaklasik, oto: false })) {
-        /* Depo dolu: konum bu oturumda geçerli olmaz, kullanıcıya söylenir */
-        const o = el.querySelector('#gkOzet');
-        el.querySelectorAll('.konum-hata').forEach(x => x.remove());
-        o.insertAdjacentHTML('beforebegin', '<div class="hata-kutu konum-hata" role="alert">Konum kaydedilemedi: tarayıcının depolama alanı dolu ya da kapalı.</div>');
-        return;
-      }
-      el.querySelectorAll('.konum-hata').forEach(x => x.remove());
-      geceHesapla(); levhaCiz();
-    });
+      tamam = U.konumYaz({ ad: el.querySelector('#gkKAd').value.trim() || 'Özel konum', enlem, boylam, yukseklik: 0, saatDilimi, dilimYaklasik, oto: false });
+    }
+    if (tamam && U.otoAyarla(oto)) return true;
+    /* U.yaz yazamadığı değeri oturum boyunca bellekte tutar: geri alınmazsa Vazgeç'ten sonra da yeni değer geçerli kalırdı */
+    durum.sqmElle = eskiSqm; durum.gozBebegi = eskiGoz;
+    const yazEski = (a, d) => (a === 'konum' ? U.konumYaz(d) : U.yaz(a, d));   // konumYaz saat biçimleyicisini de eski dilime döndürür
+    eski.filter(([, d]) => d === null).forEach(([a]) => { if (a === 'konum') yazEski(a, U.VARSAYILAN_KONUM); U.sil(a); });
+    /* İki tur: depo tam sınırdayken ilk turda sığmayan değer, uzamış olanlar kısalınca ikincide sığar. Eskiler hiç silinmez. */
+    for (let tur = 0; tur < 2; tur++) eski.forEach(([a, d]) => { if (d !== null) yazEski(a, d); });
+    return false;
   }
 
   function bagla() {

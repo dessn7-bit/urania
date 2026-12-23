@@ -1,8 +1,8 @@
 /* sw.js — çevrimdışı çalışma. Ağ önce (güncel sürüm gelsin), ağ yoksa önbellek.
    Dosya eklenince ASSETS'e eklenmeli ve SURUM artırılmalı. */
-const SURUM = 'urania-v59';
+const SURUM = 'urania-v60';
 const ASSETS = [
-  './video/ay-evreleri.jpg', './video/ay-evreleri.vtt', './video/mars-geri.jpg', './video/mars-geri.vtt',
+  './video/ay-evreleri.jpg', './video/ay-evreleri.vtt', './video/mars-geri.jpg', './video/mars-geri.vtt', './video/en-yakin-kis.jpg', './video/en-yakin-kis.vtt',
   './', './index.html', './stil.css', './manifest.json',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png',
   './lib/astronomy.browser.min.js', './lib/geomag.min.js', './ar.js', './hava.js', './havakart.js', './defter.js', './gorevler.js', './haberler.js', './uydu.js', './lib/satellite.min.js', './tani.js', './ortme.js', './ortme_isci.js', './plan.js', './okunus.js', './ses.js', './kartlar.js', './gorunurluk.js', './degisen.js',

@@ -357,7 +357,7 @@
      Yer adı OpenStreetMap Nominatim ters kodlamasından; ~1 km'lik hücre başına bir kez sorulur. */
   const konumDurum = { kaynak: null, hata: null, hassasiyet: null, zaman: null };
   function otoAcik() { return oku('konumOto', true) !== false; }
-  function otoAyarla(acik) { yaz('konumOto', !!acik); }
+  function otoAyarla(acik) { return yaz('konumOto', !!acik); }
   function mesafeKm(a, b) {
     const R = 6371, r = Math.PI / 180;
     const dLa = (b.enlem - a.enlem) * r, dLo = (b.boylam - a.boylam) * r;

@@ -29,8 +29,8 @@ test.beforeEach(async ({ page }) => {
 });
 test.afterEach(async ({ page }) => { expect(page.hatalar).toEqual([]); });
 
-test('Kayıt: iki video var; dosyalar sınırların içinde, klasörde fazlalık yok', () => {
-  expect(VIDEOLAR.map(v => v.kimlik)).toEqual(expect.arrayContaining(['ay-evreleri', 'mars-geri']));
+test('Kayıt: üç video var; dosyalar sınırların içinde, klasörde fazlalık yok', () => {
+  expect(VIDEOLAR.map(v => v.kimlik)).toEqual(expect.arrayContaining(['ay-evreleri', 'mars-geri', 'en-yakin-kis']));
   expect(new Set(VIDEOLAR.map(v => v.kimlik)).size).toBe(VIDEOLAR.length);
   expect(SINIR_VIDEO).toBe(4 * 1024 * 1024);
   for (const v of VIDEOLAR) {

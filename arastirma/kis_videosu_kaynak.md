@@ -60,7 +60,7 @@ Günberi anı iki hesapta 25 dakika ayrılır; uzaklık o saatlerde çok az değ
 | Temmuza göre beş milyon kilometre daha yakınız. | https://science.nasa.gov/earth/earth-observatory/milutin-milankovitch/ : "the Earth is 5 million kilometers closer to Sun at perihelion than at aphelion." |
 | Ama bu, uzaklığın yalnızca yüzde üçü. | https://aa.usno.navy.mil/faq/seasons_orbit : "the distance to the Sun at perihelion is only about 3% less than its distance at aphelion." |
 | Asıl neden, Dünya'nın yan yatık dönmesi. | https://spaceplace.nasa.gov/seasons/en/ : "Earth's tilted axis causes the seasons." Eğiklik 23,4°: https://science.nasa.gov/earth/facts/ |
-| Ocakta bizim yarımküremiz, Güneş'ten öteye bakıyor. | https://www.weather.gov/fsd/season : "The northern hemisphere is tipped away from the Sun, producing short days and a low sun angle."; 3 Ocak'ta Güneş'in dik açıklığı −22,8° |
+| Ocakta bizim yarım küremiz, Güneş'ten öteye bakıyor. | https://www.weather.gov/fsd/season : "The northern hemisphere is tipped away from the Sun, producing short days and a low sun angle."; 3 Ocak'ta Güneş'in dik açıklığı −22,8° |
 | Işık yere yatık geliyor, aynı ışık daha geniş bir alana yayılıyor. | https://www.weather.gov/lmk/seasons : "When the sun is lower in the sky, the light gets more spread out over the surface of the earth" |
 | Üstelik gündüz, altı saate yakın daha kısa. | 41° K için, 5 Temmuz'a göre 5 sa 43 dk; güneyde fark daha küçüktür |
 | Aynı gün Avustralya'da, yazın ortası. | https://www.bom.gov.au/news-and-media/solstices-equinoxes-and-the-seasons : "summer – the warmest 3 months: December, January and February" |
