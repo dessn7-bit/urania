@@ -6,7 +6,7 @@ Araç: `araclar/deney_video.js mars_geri` · sahne: `araclar/sahneler/mars.js` �
 
 | Ne | Dosya | Boy | Neden bu sürüm |
 |---|---|---|---|
-| Mars | `Mars_Viking_ClrMosaic_global_925m.tif` (USGS, "Mars Viking Global Color Mosaic 925m") | 23059×11530, 8192×4096'ya küçültülür | Açılışta Mars'ın çapı 1520 piksel. Kürenin ortasında 1 piksel = 1/760 radyan; bunun için çevrede 2π·760 ≈ 4775 piksel gerekir. 4096 yetmez, 8192 yeter. Aynı haritanın daha küçük resmî bir kopyası bulunamadı (WMS'deki renkli harita başka bir üründür: MDIM 2.1). |
+| Mars | `Mars_Viking_ClrMosaic_global_925m.tif` (USGS, "Mars Viking Global Color Mosaic 925m") | 23059×11530, 8192×4096'ya küçültülür | Açılışta Mars'ın çapı 1520 piksel. Kürenin ortasında 1 piksel = 1/760 radyan; bunun için çevrede 2π·760 ≈ 4775 piksel gerekir. 4096 yetmez, 8192 yeter. Aynı haritanın USGS sayfasındaki küçük kopyaları (1024×512 ve daha küçüğü) bu iş için yetersizdir; yeterli boyda küçük bir kopya bulunamadı (WMS'deki renkli harita başka bir üründür: MDIM 2.1). |
 | Dünya (en çok yaklaşık 150 piksel) | `NE2_50M_SR_W.zip` (Natural Earth II) | 2048×1024'e küçültülür | Kamu malı, atıf istemez; ayrıntı `ay_videosu_kaynak.md`. |
 
 - Mars haritası: https://astrogeology.usgs.gov/search/map/mars_viking_global_color_mosaic_925m . Sayfadaki kayıt: "Access Constraints: public domain", "Use Constraints: None" (sayfa bir denemede 403 verdi, sonra açıldı). USGS'nin genel kuralı (https://www.usgs.gov/information-policies-and-instructions/acknowledging-or-crediting-usgs): "Most U.S. Geological Survey (USGS) information resides in the Public Domain and may be used without restriction." ve "we ask that proper credit be given".
