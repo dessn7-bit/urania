@@ -109,7 +109,7 @@ test('İlk ziyarette service worker devralmadan izlenen video da sonradan önbel
   expect(S.d.video).toEqual(['bütün']);
 });
 
-test('İlk ziyarette video inerken service worker devralırsa ileri sarma yine çalışıyor', async ({ page }) => {
+for (const duraklat of [false, true]) test(`İlk ziyarette video inerken service worker devralırsa ileri sarma çalışıyor (${duraklat ? 'duraklatılmışken kendiliğinden başlamıyor' : 'oynarken sürüyor'})`, async ({ page }) => {
   test.setTimeout(120000);
   S.d.yavas = 1200;   // ~40 sn'de iner
   await page.goto(S.url + '/index.html#ders/d3');
@@ -119,7 +119,13 @@ test('İlk ziyarette video inerken service worker devralırsa ileri sarma yine �
   await page.evaluate(() => navigator.serviceWorker.register('./sw.js').then(() => null));
   await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 30000 });
   S.d.yavas = 60;
-  await vd.evaluate(x => { x.currentTime = 33; });
+  if (duraklat) {
+    await vd.evaluate(x => { x.pause(); window.__basladi = 0; x.addEventListener('play', () => { window.__basladi++; }); window.__kuruldu = new Promise(c => x.addEventListener('emptied', c, { once: true })); x.currentTime = 33; });
+    await page.evaluate(() => window.__kuruldu);   // hata oldu, oynatıcı yeniden kuruldu
+    await page.waitForTimeout(2500);
+    expect(await vd.evaluate(x => [x.paused, window.__basladi])).toEqual([true, 0]);
+    await vd.evaluate(x => x.play());
+  } else await vd.evaluate(x => { x.currentTime = 33; });
   await expect.poll(() => an(vd), { timeout: 40000 }).toBeGreaterThan(33.3);
   await expect(page.locator('.vd-not:visible')).toHaveCount(0);
 });

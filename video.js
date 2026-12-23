@@ -86,12 +86,13 @@
   }, true);
   document.addEventListener('error', e => {
     if (!bizimMi(e)) return;
-    /* Ortada kopan oynatma (ör. service worker tam o sırada devraldı) bir kez kaldığı yerden kendiliğinden yeniden kurulur */
-    const v = e.target, t = v.currentTime;
+    /* Ortada kopan oynatma (ör. service worker tam o sırada devraldı) bir kez kaldığı yerden yeniden kurulur;
+       duraklatılmışsa duraklatılmış kalır */
+    const v = e.target, t = v.currentTime, oynuyordu = !v.paused;
     if (t > 0 && navigator.onLine !== false && !v.dataset.yeniden) {
       v.dataset.yeniden = '1';
       v.load(); v.currentTime = t;
-      const p = v.play(); if (p) p.catch(() => { /* error olayı notu gösterir */ });
+      const p = oynuyordu && v.play(); if (p) p.catch(() => { /* error olayı notu gösterir */ });
       return;
     }
     notGoster(v, navigator.onLine === false ? CEVRIMDISI : 'Video açılamadı. Bağlantını denetleyip yeniden dene.');

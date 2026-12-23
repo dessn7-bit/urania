@@ -620,9 +620,9 @@ html.kirmizi figure.cizim .kz-nokta > * { stroke-dasharray: 1 4; stroke-linecap:
    En az 360 px yükseklik (figure.cizim svg kuralı): en uzun çizimde (oran 1,14) yazı ≥ 10 px; sığmazsa kaydırılır. */
 /* Kısa videolar (video.js): dikey (9:16), telefonda ekranı kaplamaz; yer en-boy oranıyla önceden ayrılır */
 .video-kart { margin: 18px 0 20px; padding: 12px 12px 10px; background: var(--levha); border: 1px solid var(--cizgi); border-radius: var(--r); }
-.vd-cerceve { --vd-en: max(110px, min(270px, 62vh * 9 / 16)); position: relative; width: min(100%, var(--vd-en)); aspect-ratio: 9 / 16; margin: 0 auto; overflow: hidden; background: #05090f; border-radius: var(--r); }
-@supports (height: 1svh) { .vd-cerceve { --vd-en: max(110px, min(270px, 62svh * 9 / 16)); } }
-/* Yatay telefonda üst ve alt çubuk arasına sığar (boy ekranın %62'si); not dar çerçeveye sığmayacağı için orada genişler, boyu aynı kalır */
+.vd-cerceve { --vd-en: max(126px, min(270px, 62vh * 9 / 16)); position: relative; width: min(100%, var(--vd-en)); aspect-ratio: 9 / 16; margin: 0 auto; overflow: hidden; background: #05090f; border-radius: var(--r); }
+@supports (height: 1svh) { .vd-cerceve { --vd-en: max(126px, min(270px, 62svh * 9 / 16)); } }
+/* Yatay telefonda üst ve alt çubuk arasına sığar (boy ekranın %62'si). 126 px: Chrome 120 px ve altında oynatma düğmesini kaldırıyor; not dar çerçeveye sığmayacağı için orada genişler, boyu aynı kalır */
 @media (max-height: 480px) { .vd-cerceve:has(.vd-not:not([hidden])) { width: min(100%, 420px); height: calc(var(--vd-en) * 16 / 9); aspect-ratio: auto; } }
 .video-kart video { display: block; width: 100%; height: 100%; }
 .video-kart video[hidden], .vd-not[hidden] { display: none; }

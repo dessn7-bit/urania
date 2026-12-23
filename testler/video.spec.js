@@ -190,7 +190,7 @@ test('Video listesi okunamazsa ders ve deney videosuz açılıyor', async ({ pag
   await expect(page.locator('#deneyKap canvas').first()).toBeVisible();
 });
 
-for (const [ad, en, boy] of [['dar telefon', 320, 640], ['telefon', 390, 844], ['yatay telefon', 844, 390], ['kısa yatay telefon', 740, 320], ['tablet', 820, 1180], ['geniş ekran', 1440, 900]]) {
+for (const [ad, en, boy] of [['dar telefon', 320, 640], ['telefon', 390, 844], ['yatay telefon', 844, 390], ['kısa yatay telefon', 800, 360], ['en kısa yatay telefon', 740, 320], ['tablet', 820, 1180], ['geniş ekran', 1440, 900]]) {
   test(`Yer: ${ad} (${en}×${boy}) — taşma yok, ekranı kaplamıyor, oynatınca sayfa zıplamıyor`, async ({ page }) => {
     await page.setViewportSize({ width: en, height: boy });
     for (const v of VIDEOLAR) for (const r of ['ders/' + v.ders, 'deney/' + v.deney]) {
@@ -204,8 +204,8 @@ for (const [ad, en, boy] of [['dar telefon', 320, 640], ['telefon', 390, 844], [
       });
       expect([o.yatay, o.tasan], r).toEqual([0, 0]);
       expect(Math.abs(o.oran - 9 / 16)).toBeLessThan(0.01);
-      expect(o.en).toBeGreaterThanOrEqual(109);
-      expect(o.boy, 'üst ve alt çubuk arasına sığar').toBeLessThanOrEqual(boy - 118);
+      expect(o.en, 'Chrome 120 px ve altında oynatma düğmesini kaldırıyor').toBeGreaterThanOrEqual(126);
+      if (boy >= 360) expect(o.boy, 'üst ve alt çubuk arasına sığar').toBeLessThanOrEqual(boy - 118);
       expect(o.en).toBeLessThanOrEqual(271);
       if (boy > en) expect(o.boy, 'telefonda ekranı kaplamaz').toBeLessThan(boy * 0.65);
     }
