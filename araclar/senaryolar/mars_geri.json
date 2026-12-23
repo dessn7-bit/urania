@@ -1,0 +1,70 @@
+{
+  "sahne": "mars",
+  "betikler": ["lib/astronomy.browser.min.js", "gok.js"],
+  "sure": 38.3,
+  "crf": 13,
+  "baslangic": "2026-11-01T00:00:00Z",
+  "gozlem": { "enlem": 41, "boylam": 29 },
+  "izBasG": 13,
+  "tarihY": 440,
+  "marsRenk": [1, 0.95, 0.82],
+  "dokular": {
+    "mars": { "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mars_Viking_ClrMosaic_global_925m.tif", "sha256": "5b3c6bea36cec0ec65b9ce5927db6b1c555c5fae60a227c774f9fcaecdf5bb33", "kucuk": "78efe5a434e08e8cc090b59b15282db5bf6834cb469b7657aafc84e870534caa", "en": 8192, "boy": 4096, "bicim": "rgba" },
+    "dunya": { "url": "https://naturalearth.s3.amazonaws.com/50m_raster/NE2_50M_SR_W.zip", "sha256": "7e0e07089b699a3cccad98dd1b2446390d8e3f8c5006359d477a329cebcafaa9", "zipIci": "NE2_50M_SR_W/NE2_50M_SR_W.tif", "en": 2048, "boy": 1024, "bicim": "rgba" }
+  },
+  "degerler": {
+    "zamanG": [[0, 13], [1, 14.2], [2.2, 23], [4.6, 60], [5.8, 70.2], [6.5, 71.8], [8.4, 111], [10.1, 148.5], [10.6, 151.6], [13.4, 151.7]],
+    "zamanY": [[11.9, -45], [15.6, 3], [20.4, 70.5], [26.6, 151.6], [30.9, 208], [32, 222]],
+    "zamanS": [[0, 114.735], [29, 114.735], [38.3, 114.757]],
+    "boylam": [[0, 145.4], [1, 145.7], [3.4, 151.5], [5.9, 154], [11.7, 149.5], [13.5, 149], [18.5, 150.5], [24, 152.5], [30.4, 151]],
+    "el": [[0, 78], [13.7, 78], [18.1, 34], [27, 33.4], [31, 32]],
+    "uz": [[0, 3.75], [13.6, 3.75], [18.1, 4.25], [27, 4.1], [31, 3.9]],
+    "kal": [[0, 83.6], [1, 83.9], [3.4, 86.6], [11.4, 86.8], [12.9, 4.8], [14.1, 5], [18.1, 26.6], [27, 26.2], [31, 27.5]],
+    "yan": [[0, 0], [14.4, 0], [18.5, -0.12], [27, 0.12], [31, 0]],
+    "odak": [[0, 3200], [1, 3050], [3.4, 2150], [11.3, 2080], [12.9, 1060], [14.4, 1070], [18.1, 1400], [27, 1420], [31, 1300], [38.3, 1300]],
+    "ufuk": [[0, 0], [29.6, 0], [31.4, 1]],
+    "azimut": [[0, 94], [30, 94], [38.3, 95]],
+    "yukseklik": [[0, 20.5], [30, 20.5], [38.3, 21.8]],
+    "rL": [[0, 6.633], [0.8, 6.58], [1.8, 6.0], [2.7, 4.3], [3.4, 2.5], [4.1, 0]],
+    "orta": [[0, -62], [4, -98]],
+    "nokta": [[0, 0], [2.9, 0], [3.7, 1]],
+    "gok": [[0, 1], [11.3, 1], [11.6, 0]],
+    "sistem": [[0, 0], [11.9, 0], [12.6, 1], [29.5, 1], [30, 0]],
+    "cizgi": [[0, 0], [16.5, 0], [17.6, 1], [29.4, 1], [29.9, 0]],
+    "izY": [[0, 0], [17.1, 0], [17.7, 1], [29.8, 1], [30.7, 0]],
+    "izBas": [[0, 19]],
+    "aslan": [[0, 0], [2.6, 0], [4.2, 1], [38.3, 1]],
+    "yer": [[0, 0], [30, 0], [31, 1]],
+    "yildiz": [[0, 1.1], [11.8, 1.1], [13.4, 0.62], [15.5, 0.62], [18.5, 0.9], [30, 1], [32, 1.15]],
+    "tarihG": [[0, 0], [2.6, 0], [3.3, 1], [29.7, 1], [30.2, 0]],
+    "sar": [[0, 0], [11.5, 0], [12.2, 1]],
+    "adG": [[0, 0], [4.6, 0], [5.2, 1], [11.2, 1], [11.5, 0]],
+    "adY": [[0, 0], [13.2, 0], [13.8, 1], [26.7, 1], [27.3, 0]],
+    "adGok": [[0, 0], [17.9, 0], [18.5, 1], [26.7, 1], [27.3, 0]],
+    "tarihS": [[0, 0], [30.6, 0], [31.2, 1], [33.8, 1], [34.2, 0]],
+    "adlar": [[0, 0], [31.4, 0], [32.1, 1]],
+    "donus": [[0, 0], [11.9, 0], [31, 260]]
+  },
+  "yazilar": [
+    { "bas": 0, "son": 5.9, "satirlar": ["Mars neden geri gidiyor?"], "kaynak": "soru; yanıtı 3.–5. yazılarda. Geri hareket: NASA APOD 16.12.2003, https://science.nasa.gov/image-article/apod-2003-december-16-retrograde-mars/ : \"Mars appeared to move backwards in the sky, a phenomenon called retrograde motion\"" },
+    { "bas": 5.9, "son": 11.9, "satirlar": ["81 gün geri gidecek."], "kaynak": "Astronomy Engine: tutulum boylamı 10.01.2027 13.01 UT'de durur, 01.04.2027 14.11 UT'de yeniden artar; 81,05 gün. Konumlar JPL Horizons ile karşılaştırıldı (arastirma/mars_videosu_kaynak.md)" },
+    { "bas": 11.9, "son": 15.6, "satirlar": ["Aslında geri gitmiyor."], "kaynak": "NASA What's Up: October 2022, https://science.nasa.gov/resource/whats-up-october-2022/ : \"even though it's still moving forward in its orbit\"" },
+    { "bas": 15.6, "son": 21.1, "satirlar": ["Dünya iç şeritte, daha hızlı."], "kaynak": "NASA What's Up: October 2022, https://science.nasa.gov/resource/whats-up-october-2022/ : \"Earth is on the inner, faster track.\" Ortalama hızlar 29,78 ve 24,08 km/sn: NASA Mars Fact Sheet, https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" },
+    { "bas": 21.1, "son": 27.1, "satirlar": ["Sollayınca geride kalıyor gibi."], "kaynak": "NASA StarChild, https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question46.html : \"as you pass them, they APPEAR to be moving backward relative to you\"" },
+    { "bas": 27.1, "son": 30.4, "satirlar": ["Nisan'da yeniden ileri."], "kaynak": "Astronomy Engine: 01.04.2027 14.11 UT'den sonra tutulum boylamı yeniden artar" },
+    { "bas": 30.4, "son": 34.2, "satirlar": ["Şubat akşamları doğuya bak."], "kaynak": "Astronomy Engine, 41° K 29° D, 21.00 TSİ: Mars'ın yönü 5 Şubat'ta 83°, 28 Şubat'ta 102° (doğu 90°); yüksekliği 13°–38°" }
+  ],
+  "etiketler": [
+    { "bas": 12.2, "son": 30, "yazi": "Gezegenler büyütüldü", "x": 540, "y": 508, "kaynak": "çizimin kendisi: yörüngeler gerçek ölçekte, Güneş, Dünya ve Mars büyütülmüş" }
+  ],
+  "kapanis": { "bas": 34.3, "ad": "Urania · Kaynak:", "kaynak": "NASA · USGS" },
+  "seslendirme": [
+    { "bas": 0.1, "son": 5.6, "metin": "Mars, on Ocak'ta gökyüzünde duracak ve geri gitmeye başlayacak." },
+    { "bas": 6.1, "son": 11.6, "metin": "Seksen bir gün boyunca, yıldızların arasında geri geri gidecek." },
+    { "bas": 12.1, "son": 15.3, "metin": "Ama Mars aslında hiç geri dönmüyor." },
+    { "bas": 15.8, "son": 20.8, "metin": "Dünya iç şeritte ve daha hızlı. Mars'ı yakalayıp geçiyor." },
+    { "bas": 21.3, "son": 26.8, "metin": "Solladığın araba gibi, Mars da geride kalıyormuş gibi görünüyor." },
+    { "bas": 27.3, "son": 30.1, "metin": "Nisan'da yeniden ileri gidecek." },
+    { "bas": 30.6, "son": 35.5, "metin": "Şubat akşamları doğuya bak. O parlak turuncu ışık, Mars." }
+  ]
+}

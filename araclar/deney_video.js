@@ -23,14 +23,16 @@
      seslendirme: [{ bas, son, metin }]
      crf       isteğe bağlı; koyu renk geçişleri için daha yüksek nitelik (küçük sayı, x264 aq-mode=3)
    Deney yerine sahne (video için baştan çizilen görüntü): `deney`, `kanvas`, `olcek`, `ayarlar`, `paneller` yerine
-     sahne:    araclar/sahneler/<sahne>.js; window.sahneKur({ s, EN, BOY, dokular }) → ciz(değerler, 2B bağlam)
+     sahne:    araclar/sahneler/<sahne>.js; window.sahneKur({ s, EN, BOY, dokular }) → ciz(değerler, 2B bağlam, t, t → değerler)
      betikler: [depo içi yol, …]                              sahneden önce yüklenen uygulama dosyaları (yalnız okunur)
      degerler: { ad: [[t, değer], …] }                        noktalar arasında durmadan akan eğri (monoton kübik)
      dokular:  { ad: { url, sha256, en, boy, bicim, zipIci } }         bir kez indirilir (<çıktı>/doku), özeti her koşuda denetlenir, ffmpeg ile açılır
+               kucuk: ffmpeg'in açamadığı boyda, sıkıştırılmamış TIFF için: küçültülmüş ham pikselin özeti. Büyük dosya satır satır okunup
+               küçültülür; küçüğü de saklanır, özeti tutuyorsa büyüğe yeniden bakılmaz
    Araç şu kuralları denetler, uymayan senaryoda durur: aynı anda en çok iki satır yazı; en az 48 px; üst 220 ve alt 400 px boş;
    her yazı iki kez okunacak süre ekranda; `bekle` koşulları; panel büyütülmüyor. */
 const fs = require('fs'), path = require('path'), http = require('http'), crypto = require('crypto'), zlib = require('zlib');
-const { spawn } = require('child_process');
+const { spawn } = require('child_process'), { pipeline } = require('stream/promises'), { Readable } = require('stream');
 const { chromium } = require('@playwright/test');
 
 const KOK = path.join(__dirname, '..');
@@ -139,7 +141,8 @@ function kareKur({ s, EN, BOY, UST, ALT, KENAR, YAZI, ETIKET, SOLMA }) {
     const h = n[i + 1][0] - n[i][0], u = (t - n[i][0]) / h, u2 = u * u, u3 = u2 * u;
     return (2 * u3 - 3 * u2 + 1) * n[i][1] + (u3 - 2 * u2 + u) * h * m(i) + (3 * u2 - 2 * u3) * n[i + 1][1] + (u3 - u2) * h * m(i + 1);
   }
-  function sahneCiz(t) { const d = {}; Object.entries(s.degerler).forEach(([ad, n]) => { d[ad] = egri(n, t); }); window.__sahne(d, c); }
+  const degerler = t => { const d = {}; Object.entries(s.degerler).forEach(([ad, n]) => { d[ad] = egri(n, t); }); return d; };
+  function sahneCiz(t) { window.__sahne(degerler(t), c, t, degerler); }
   function panelCiz(t) {
     const el = kaynakCv.getBoundingClientRect(), G = Math.round(kaynakCv.width * s.olcek), Y = Math.round(kaynakCv.height * s.olcek);
     if (Math.abs(el.width - s.kanvasGenislik) > 0.5) throw new Error('kanvas genişliği ' + el.width);
@@ -215,13 +218,48 @@ function zipten(b, ad) {                              // tek dosya; merkez dizin
   }
   throw new Error('zip içinde yok: ' + ad);
 }
+/* Sıkıştırılmamış, renk düzlemleri ayrı, 8 bit RGB TIFF → en×boy RGBA; satır satır, alan ortalamasıyla (bütün dosya belleğe alınmaz) */
+function tifftenKucult(dosya, en, boy) {
+  const f = fs.openSync(dosya, 'r'), oku = (n, yer) => { const b = Buffer.alloc(n); if (fs.readSync(f, b, 0, n, yer) !== n) throw new Error('TIFF kısa: ' + dosya); return b; };
+  try {
+    const dizin = oku(8, 0).readUInt32LE(4), n = oku(2, dizin).readUInt16LE(0), a = oku(12 * n, dizin + 2), e = {};
+    for (let i = 0; i < n; i++) e[a.readUInt16LE(12 * i)] = { tur: a.readUInt16LE(12 * i + 2), n: a.readUInt32LE(12 * i + 4), v: a.readUInt32LE(12 * i + 8) };
+    const sayi = t => (e[t].tur === 3 ? e[t].v & 65535 : e[t].v), G = sayi(256), Y = sayi(257);
+    if (sayi(259) !== 1 || sayi(277) !== 3 || sayi(284) !== 2 || sayi(278) !== 1 || e[273].tur !== 4 || e[273].n !== 3 * Y) throw new Error('beklenmeyen TIFF biçimi: ' + dosya);
+    const yer = oku(12 * Y, e[273].v), cikti = Buffer.alloc(en * boy * 4, 255), satir = new Float64Array(en);
+    for (let d = 0; d < 3; d++) {
+      let onceki = -1;
+      for (let y = 0; y < boy; y++) {
+        const ust = y * Y / boy, alt = (y + 1) * Y / boy, top = new Float64Array(en);
+        for (let r = Math.floor(ust); r < Math.min(Y, Math.ceil(alt)); r++) {
+          if (r !== onceki) {
+            const b = oku(G, yer.readUInt32LE(4 * (d * Y + r))); onceki = r;
+            for (let x = 0; x < en; x++) { const sol = x * G / en, sag = (x + 1) * G / en; let t = 0; for (let i = Math.floor(sol); i < Math.min(G, Math.ceil(sag)); i++) t += b[i] * (Math.min(i + 1, sag) - Math.max(i, sol)); satir[x] = t / (sag - sol); }
+          }
+          const pay = Math.min(r + 1, alt) - Math.max(r, ust); for (let x = 0; x < en; x++) top[x] += satir[x] * pay;
+        }
+        for (let x = 0; x < en; x++) cikti[4 * (y * en + x) + d] = Math.round(top[x] / (alt - ust));
+      }
+    }
+    return cikti;
+  } finally { fs.closeSync(f); }
+}
+async function buyukHarita(dosya, k) {
+  const kucuk = `${dosya}_${k.en}x${k.boy}.${k.bicim}`, ozet = async yol => { const h = crypto.createHash('sha256'); for await (const b of fs.createReadStream(yol)) h.update(b); return h.digest('hex'); };
+  if (fs.existsSync(kucuk) && await ozet(kucuk) === k.kucuk) return fs.readFileSync(kucuk);
+  const o = await ozet(dosya); if (o !== k.sha256) throw new Error(`harita özeti tutmuyor: ${dosya}\n  beklenen ${k.sha256}\n  bulunan  ${o}`);
+  const ham = tifftenKucult(dosya, k.en, k.boy), b = crypto.createHash('sha256').update(ham).digest('hex');
+  if (b !== k.kucuk) throw new Error(`küçültülmüş haritanın özeti tutmuyor: ${dosya}\n  beklenen ${k.kucuk}\n  bulunan  ${b}`);
+  fs.writeFileSync(kucuk, ham); return ham;
+}
 async function dokuHazirla(klasor, k) {
   const dosya = path.join(klasor, path.basename(new URL(k.url).pathname));
   if (!fs.existsSync(dosya)) {
     console.log('indiriliyor:', k.url);
     const y = await fetch(k.url); if (!y.ok) throw new Error(`harita indirilemedi (${y.status}): ${k.url}`);
-    fs.mkdirSync(klasor, { recursive: true }); fs.writeFileSync(dosya + '.yarim', Buffer.from(await y.arrayBuffer())); fs.renameSync(dosya + '.yarim', dosya);
+    fs.mkdirSync(klasor, { recursive: true }); await pipeline(Readable.fromWeb(y.body), fs.createWriteStream(dosya + '.yarim')); fs.renameSync(dosya + '.yarim', dosya);
   }
+  if (k.kucuk) return buyukHarita(dosya, k);
   const veri = fs.readFileSync(dosya), ozet = crypto.createHash('sha256').update(veri).digest('hex');
   if (ozet !== k.sha256) throw new Error(`harita özeti tutmuyor: ${dosya}\n  beklenen ${k.sha256}\n  bulunan  ${ozet}`);
   const girdi = k.zipIci ? path.join(klasor, path.basename(k.zipIci)) : dosya; if (k.zipIci) fs.writeFileSync(girdi, zipten(veri, k.zipIci));
