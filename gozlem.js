@@ -165,6 +165,7 @@
             <div class="alan"><label for="gkSQM">Gök parlaklığı, elle (kadir/yay sn²)</label><input id="gkSQM" inputmode="decimal" placeholder="boş: atlastan" autocomplete="off"></div>
             <div class="alan"><label for="gkGozBebegi">Göz bebeği çapı (mm)</label><input id="gkGozBebegi" inputmode="decimal" placeholder="boş: 6,5" autocomplete="off"></div>
           </div>
+          <p class="alan-hata" id="gkKAyarHata" role="alert" hidden></p>
           <p class="soluk kucuk" id="gkSQMNot">Gök parlaklığı boş bırakılırsa ışık kirliliği atlasından okunur (Falchi 2016; 2014–2015 uydu verisi, yaklaşık). SQM ölçümün varsa ya da atlas bu yeri kapsamıyorsa 15–22,5 arası bir değer yaz. Göz bebeği: boşsa 40 yaş için 6,5 mm alınır (Schaefer 1990 bağıntısı); karanlıkta ölçtüysen 2–9 arası gir.</p>
           <div class="cip-grup" style="justify-content:space-between">
             <button type="button" class="dugme" id="gkKSifirla">Varsayılana dön (İstanbul)</button>
@@ -212,7 +213,7 @@
     durum.meteorDurum = G.meteorDurumu(G.meteorTakvimi(durum.veri.meteor, temsil), temsil, durum.gzl, durum.gece, { zirveGecesi: false });
     durum.ayGece = G.ayDurumu(temsil, durum.gzl);
     durum.gezegenGece = G.gezegenlerBuGece(temsil, durum.gzl, durum.gece);
-    /* Olaylar (120 gün) ve Algol (30 gün) ağır: önce sayfa çizilsin, sonra arka arkaya hesaplansın */
+    /* Olaylar (120 gün) ve Algol (30 gün) ağır: önce sayfa ekrana gelsin, sonra arka arkaya hesaplansın */
     const sira = ++geceSira, gzl = durum.gzl, baz = bazAn();
     durum.olaylar = null; durum.algol = null; durum.algolGece = null;
     listeleriYaz(true);
@@ -221,7 +222,7 @@
     ayYaz();
     buyukYaz();
     issYaz(yerDegisti);   // geçişler "şimdi"ye ve konuma bağlı: yalnız tarih değiştiyse baştan hesaplanmaz
-    setTimeout(() => {
+    goruntudenSonra(() => {
       if (sira !== geceSira) return;
       /* Algol: bu gece (planda) ve önümüzdeki 30 gün (listede) */
       /* Liste başlığı "önümüzdeki 30 gün" diyor: seçili geceden bağımsız olarak şimdiden */
@@ -236,12 +237,29 @@
         durum.meteorDurum = G.meteorDurumu(G.meteorTakvimi(durum.veri.meteor, temsil), temsil, gzl, durum.gece);
         meteorYaz();
       }, 0);
-      setTimeout(() => {
-        if (sira !== geceSira) return;
-        durum.olaylar = G.olaylar(baz, gzl, 120, { hedefler: durum.veri.hedefler, yildizlar: durum.veri.yildizlar });
+      parcaParca(G.olayAdim(baz, gzl, 120, { hedefler: durum.veri.hedefler, yildizlar: durum.veri.yildizlar }), () => sira === geceSira, ls => {
+        durum.olaylar = ls;
         olayYaz();
         planYaz();   // kavuşumlar plana da düşer
-      }, 0);
+      });
+    });
+  }
+  /* Bir sonraki kare çizildikten sonra çalıştırır; sayfa arkadaysa kare çizilmez, beklemeden */
+  function goruntudenSonra(is) {
+    let oldu = false;
+    const bir = () => { if (!oldu) { oldu = true; is(); } };
+    if (!document.hidden) requestAnimationFrame(() => setTimeout(bir, 0));
+    setTimeout(bir, document.hidden ? 0 : 3000);
+  }
+  /* Uzun hesabı (Gok.olayAdim) ≈25 ms'lik parçalarla yürütür: 120 günün kavuşumları telefonda saniyeler sürüyor, o arada
+     sayfa çizilir ve dokunuş yanıt alır. Sayfa arkadayken zamanlayıcılar seyrektir, tek seferde biter. */
+  function parcaParca(adim, gecerliMi, bitti) {
+    setTimeout(function tur() {
+      if (!gecerliMi()) return;
+      const son = performance.now() + 25;
+      let a;
+      do a = adim.next(); while (!a.done && (document.hidden || performance.now() < son));
+      if (a.done) bitti(a.value); else setTimeout(tur, 0);
     }, 0);
   }
   let geceSira = 0;
@@ -1325,10 +1343,18 @@
     const ek = document.createElement('span'); ek.className = 'konum-ek';
     ek.textContent = ' (' + U.sayi(k.enlem, 2) + '°, ' + U.sayi(k.boylam, 2) + '°) · ' + kaynak + ' · gök: ' + kadirAciklama(durum.limitKadir) + (k.saatDilimi !== 'Europe/Istanbul' || k.dilimYaklasik ? ' · saatler: ' + U.dilimAdi(k.saatDilimi) + (k.dilimYaklasik && !/yaklaşık/.test(U.dilimAdi(k.saatDilimi)) ? ' (boylamdan yaklaşık; yaz saati ve sınırlar hesaba katılmadı)' : '') : '');
     s.replaceChildren(ad, ek);
+    /* Otomatik konum depoya yazılamadıysa sessiz kalınmaz: bu oturumda geçerlidir, sonra unutulur */
+    if (U.otoAcik() && d.yazilamadi) {
+      const u = document.createElement('span'); u.className = 'alan-hata'; u.setAttribute('role', 'status'); u.style.display = 'block';
+      u.textContent = 'Konum kaydedilemedi: tarayıcının depolama alanı dolu ya da kapalı. Uygulama kapanınca bu yer unutulur.';
+      s.append(u);
+    }
   }
 
   /* ---- Konum paneli ---- */
   let gpsDilim = null, dilimElle = false, dilimOnerildi = false;
+  let gpsNo = 0, gpsBekliyor = false, adElle = false;   // geç gelen GPS yanıtı elle yazılanı ezmesin: eski numaralı yanıt yok sayılır
+  function gpsBirak() { gpsNo++; gpsBekliyor = false; }
   /* Saat dilimi listesi: tarayıcının IANA listesi (yoksa birkaç yaygın dilim) */
   function dilimListesi() {
     let ls = [];
@@ -1352,7 +1378,7 @@
     dilimDoldur(gpsDilim || U.dilimTahmin(boylam, enlem)); dilimOnerildi = !gpsDilim;
   }
   function konumPaneli() {
-    gpsDilim = null; dilimElle = false; dilimOnerildi = false;
+    gpsDilim = null; dilimElle = false; dilimOnerildi = false; adElle = false; gpsBirak();
     dilimDoldur(U.konum().saatDilimi);
     const p = el.querySelector('#gkKonumPanel');
     const k = U.konum();
@@ -1364,6 +1390,7 @@
     durumYazK('');
     el.querySelector('#gkKHata').hidden = true;
     el.querySelectorAll('#gkKEnlem, #gkKBoylam').forEach(i => { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); });
+    ayarHata([]);
     const oto = el.querySelector('#gkKOto');
     oto.checked = U.otoAcik();
     otoGoster(oto.checked);
@@ -1385,6 +1412,24 @@
     });
     return e && b ? { enlem, boylam } : null;
   }
+  /* Aralık dışı gök parlaklığı ya da göz bebeği sessizce silinmez: kayıt durur, nedeni alanların altında yazar. Boş = varsayılan. */
+  const AYAR_ALANLARI = [
+    ['#gkSQM', 15, 22.5, 'Gök parlaklığı 15 ile 22,5 arasında bir sayı olmalı (ör. 20,5). Boş bırakırsan atlastan okunur.'],
+    ['#gkGozBebegi', 2, 9, 'Göz bebeği çapı 2 ile 9 mm arasında bir sayı olmalı (ör. 6,5). Boş bırakırsan 6,5 alınır.']
+  ];
+  function ayarHata(bozuk) {
+    const h = el.querySelector('#gkKAyarHata');
+    h.textContent = bozuk.map(x => x[3]).join(' '); h.hidden = !bozuk.length;
+    AYAR_ALANLARI.forEach(x => {
+      const g = el.querySelector(x[0]), kotu = bozuk.includes(x);
+      if (kotu) { g.setAttribute('aria-invalid', 'true'); g.setAttribute('aria-describedby', 'gkKAyarHata'); } else { g.removeAttribute('aria-invalid'); g.removeAttribute('aria-describedby'); }
+    });
+  }
+  function ayarGecerli() {
+    const bozuk = AYAR_ALANLARI.filter(([sec, az, cok]) => { const m = el.querySelector(sec).value, d = sayiOku(m); return m.trim() !== '' && !(d >= az && d <= cok); });
+    ayarHata(bozuk);
+    return !bozuk.length;
+  }
   /* Durum satırı: hata (izin yok, geçersiz sayı) uyarı renginde; bilgi ("Konum alınıyor…") soluk */
   function durumYazK(metin, hata) {
     const d = el.querySelector('#gkKDurum');
@@ -1402,17 +1447,29 @@
     el.querySelector('#gkGps').addEventListener('click', () => {
       if (!navigator.geolocation) { durumYazK('Bu tarayıcı konum vermiyor; enlem ve boylamı elle yaz.', true); return; }
       durumYazK('Konum alınıyor…');
+      gpsBirak(); gpsBekliyor = true;
+      const no = gpsNo;
       navigator.geolocation.getCurrentPosition(pos => {
+        if (no !== gpsNo) return;
+        gpsBekliyor = false;
         el.querySelector('#gkKEnlem').value = pos.coords.latitude.toFixed(3).replace('.', ',');
         el.querySelector('#gkKBoylam').value = pos.coords.longitude.toFixed(3).replace('.', ',');
-        el.querySelector('#gkKAd').value = 'Bulunduğum yer';
+        if (!adElle) el.querySelector('#gkKAd').value = 'Bulunduğum yer';
         gpsDilim = Intl.DateTimeFormat().resolvedOptions().timeZone;
         if (!dilimElle) dilimDoldur(gpsDilim);
         durumYazK('Konum alındı (±' + Math.round(pos.coords.accuracy) + ' m). Kaydet\'e bas.');
       }, err => {
+        if (no !== gpsNo) return;
+        gpsBekliyor = false;
         durumYazK(err.code === 1 ? 'Konum izni verilmedi. Tarayıcı ayarlarından izin ver ya da elle yaz.' : 'Konum alınamadı; elle yaz.', true);
       }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });
     });
+    el.querySelector('#gkKAd').addEventListener('input', () => { adElle = true; });
+    el.querySelectorAll('#gkKEnlem, #gkKBoylam').forEach(i => i.addEventListener('input', () => {
+      if (!gpsBekliyor) return;
+      gpsBirak();
+      durumYazK('Elle yazdığın geçerli; beklenen GPS yanıtı kullanılmayacak.');
+    }));
     el.querySelector('#gkKOto').addEventListener('change', e => otoGoster(e.target.checked));
     el.querySelector('#gkKDilim').addEventListener('change', () => { dilimElle = true; });
     /* Vazgeç gönderim düğmesi değil: Enter formun ilk gönderim düğmesi olan Kaydet'e basar */
@@ -1420,11 +1477,13 @@
     el.querySelectorAll('#gkKEnlem, #gkKBoylam').forEach(i => i.addEventListener('change', dilimOner));
     el.querySelector('#gkKSifirla').addEventListener('click', () => {
       const v = U.VARSAYILAN_KONUM;
+      if (gpsBekliyor) durumYazK('');
+      gpsBirak(); adElle = false;
       el.querySelector('#gkKAd').value = v.ad;
       el.querySelector('#gkKEnlem').value = String(v.enlem).replace('.', ',');
       el.querySelector('#gkKBoylam').value = String(v.boylam).replace('.', ',');
-      gpsDilim = null;
-      if (!dilimElle) dilimDoldur(v.saatDilimi);
+      gpsDilim = null; dilimElle = false; dilimOnerildi = false;   // elle seçilmiş saat dilimi de geri döner
+      dilimDoldur(v.saatDilimi);
     });
     /* Geçersiz girişte panel kapanmaz, otomatik konum ayarı da değişmez */
     /* Kayıt reddedilince pencere iletiye kayar: aynı noktaya hemen ikinci dokunuş "Varsayılana dön"e gelip yazılanları silmesin */
@@ -1435,8 +1494,15 @@
     };
     el.querySelector('#gkKKaydet').addEventListener('click', e => {
       el.querySelector('#gkKHata').hidden = true;   // önceki denemenin iletisi
-      if (el.querySelector('#gkKOto').checked || konumGecerli()) return;
+      const konumIyi = el.querySelector('#gkKOto').checked || !!konumGecerli(), ayarIyi = ayarGecerli();
+      if (konumIyi && ayarIyi) return;
       e.preventDefault();
+      if (konumIyi) {
+        el.querySelector('#gkSQM[aria-invalid="true"], #gkGozBebegi[aria-invalid="true"]').focus();
+        el.querySelector('#gkKAyarHata').scrollIntoView({ block: 'nearest' });
+        dokunusBeklet();
+        return;
+      }
       durumYazK('Enlem −90 ile 90, boylam −180 ile 180 arasında bir sayı olmalı (ör. 41,02 ya da −33,87).', true);
       (el.querySelector('#gkKEnlem[aria-invalid="true"]') || el.querySelector('#gkKBoylam')).focus();
       el.querySelector('#gkKDurum').scrollIntoView({ block: 'nearest' });   // uyarı alanın üstünde: telefonda ekran dışında kalıyordu
@@ -1447,7 +1513,7 @@
     el.querySelector('#gkKonumForm').addEventListener('submit', e => {
       e.preventDefault();
       const oto = el.querySelector('#gkKOto').checked, gec = oto ? null : konumGecerli();
-      if (!oto && !gec) return;   // Kaydet düğmesi zaten engeller
+      if ((!oto && !gec) || !ayarGecerli()) return;   // Kaydet düğmesi zaten engeller
       if (!panelKaydet(oto, gec)) {
         const hata = el.querySelector('#gkKHata');
         hata.hidden = false;

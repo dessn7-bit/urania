@@ -17,6 +17,7 @@ const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
+const { ozetYaz } = require('./surum');
 
 const KOK = path.join(__dirname, '..');
 const LISTE = path.join(KOK, 'veri', 'videolar.json');
@@ -75,7 +76,7 @@ function bolumBul(ders, metin) {
 const deneyVarMi = id => oku('simulasyon.js').includes("{ id: '" + id + "', grup:");
 
 /* sw.js'in yeni metni (yazmaz). Var olan satır sonu korunur (Windows'ta CRLF, Actions'ta LF). degisti: SURUM gerekirse artar */
-function swHazirla(videolar, degisti) {
+function swHazirla(videolar, degisti, yeniler) {
   const f = path.join(KOK, 'sw.js'), ham = fs.readFileSync(f, 'utf8'), nl = ham.includes('\r\n') ? '\r\n' : '\n';
   let t = ham.replace(/\r\n/g, '\n').replace(/^ {2}'\.\/video\/.*\n/gm, '');
   const satir = "  './video/" + videolar.flatMap(v => [v.kapak, v.altyazi]).map(x => x.replace(/^video\//, '')).join("', './video/") + "',\n";
@@ -90,7 +91,8 @@ function swHazirla(videolar, degisti) {
   if (!yayindaki) console.log('git okunamadı: SURUM elle artırılmalı');
   const yeni = degisti && yayindaki === surum[1] ? Number(surum[1]) + 1 : Number(surum[1]);
   t = t.replace(surum[0], "const SURUM = 'urania-v" + yeni + "'");
-  return { metin: t.replace(/\n/g, nl), surum: 'urania-v' + yeni };
+  /* İçerik özetleri (OZET): yeni kapak, altyazı ve liste henüz diskte değil, içerikleriyle verilir */
+  return { metin: ozetYaz(t, yeniler).replace(/\n/g, nl), surum: 'urania-v' + yeni };
 }
 
 function calistir() {
@@ -156,7 +158,7 @@ function calistir() {
     const altyazi = vtt(sen.seslendirme), listeMetni = JSON.stringify(liste, null, 1) + '\n';
     const ayni = (f, m) => { try { return fs.readFileSync(path.join(KOK, f)).toString('latin1').replace(/\r\n/g, '\n') === Buffer.from(m).toString('latin1').replace(/\r\n/g, '\n'); } catch (e) { return false; } };
     const degisti = !(ayni(v.dosya, veri) && ayni(v.kapak, kapak) && ayni(v.altyazi, altyazi) && ayni('veri/videolar.json', listeMetni));
-    const sw = swHazirla(liste.videolar, degisti);
+    const sw = swHazirla(liste.videolar, degisti, { [v.kapak]: kapak, [v.altyazi]: altyazi, 'veri/videolar.json': listeMetni });
     fs.mkdirSync(KLASOR, { recursive: true });
     fs.readdirSync(KLASOR).filter(f => new RegExp('^' + kimlik + '\\.[0-9a-f]{8}\\.mp4$').test(f)).forEach(f => fs.unlinkSync(path.join(KLASOR, f)));
     fs.writeFileSync(path.join(KOK, v.dosya), veri);

@@ -204,3 +204,80 @@ test('İlk kayıt yazılamazsa Vazgeç\'ten sonra varsayılan yer geçerli kalı
   await expect(panel(page)).toBeHidden();
   expect(await page.evaluate(() => [Urania.konum() === Urania.VARSAYILAN_KONUM, localStorage.getItem('urania_konum')])).toEqual([true, null]);
 });
+
+/* ---- v61: dört küçük kusur ---- */
+test('Geç gelen GPS yanıtı elle yazılan enlemi, boylamı ve adı ezmez; yeniden istenince alınır', async ({ page }) => {
+  await page.evaluate(() => { window.__gps = []; navigator.geolocation.getCurrentPosition = (iyi, kotu) => { window.__gps.push({ iyi, kotu }); }; });
+  const yanit = i => page.evaluate(n => window.__gps[n].iyi({ coords: { latitude: 39.92, longitude: 32.85, accuracy: 25 } }), i);
+  await ac(page);
+  await page.click('#gkGps');
+  await expect(durum(page)).toContainText('Konum alınıyor');
+  await yaz(page, '35,68', '139,69');
+  await expect(durum(page)).toContainText('Elle yazdığın geçerli');
+  await yanit(0);
+  expect([await page.inputValue('#gkKEnlem'), await page.inputValue('#gkKBoylam')]).toEqual(['35,68', '139,69']);
+  /* Geç gelen hata da elle yazılanın yanına uyarı koymaz */
+  await page.evaluate(() => window.__gps[0].kotu({ code: 1 }));
+  await expect(durum(page)).toContainText('Elle yazdığın geçerli');
+  /* Yeniden istenirse gelir; bu arada yazılan ad kalır */
+  await page.click('#gkGps');
+  await page.fill('#gkKAd', 'Yayla');
+  await yanit(1);
+  expect([await page.inputValue('#gkKAd'), await page.inputValue('#gkKEnlem')]).toEqual(['Yayla', '39,920']);
+  /* "Varsayılana dön" ve paneli kapatıp açmak da bekleyen yanıtı düşürür */
+  await page.click('#gkGps');
+  await page.click('#gkKSifirla');
+  await yanit(2);
+  expect(await page.inputValue('#gkKEnlem')).toBe('41');
+  await page.click('#gkGps');
+  await page.click('#gkKVazgec');
+  await ac(page);
+  await yanit(3);
+  expect(await page.inputValue('#gkKEnlem')).toBe('41');
+});
+
+test('"Varsayılana dön" elle seçilen saat dilimini de geri alır', async ({ page }) => {
+  await ac(page);
+  await yaz(page, '35,68', '139,69'); await page.selectOption('#gkKDilim', 'Asia/Tokyo');
+  await page.click('#gkKSifirla');
+  expect(await page.inputValue('#gkKDilim')).toBe('Europe/Istanbul');
+  await page.click('#gkKKaydet');
+  await expect(panel(page)).toBeHidden();
+  expect(await depo(page, 'konum')).toMatchObject({ enlem: 41, boylam: 29.1, saatDilimi: 'Europe/Istanbul', dilimYaklasik: false });
+});
+
+for (const oto of [false, true]) test(`Aralık dışı gök parlaklığı ve göz bebeği uyarısız silinmez${oto ? ' (her zaman bulunduğum yer)' : ''}`, async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await ac(page);
+  if (oto) await page.check('#gkKOto');
+  const uyari = page.locator('#gkKAyarHata');
+  for (const [alan, deger, metin] of [['#gkSQM', '30', '15 ile 22,5'], ['#gkSQM', 'abc', '15 ile 22,5'], ['#gkGozBebegi', '12', '2 ile 9 mm']]) {
+    await page.fill(alan, deger);
+    await page.click('#gkKKaydet');
+    await expect(uyari).toContainText(metin);
+    await expect(uyari).toBeInViewport({ ratio: 0.95 });
+    await expect(page.locator(alan)).toHaveAttribute('aria-invalid', 'true');
+    expect(await page.inputValue(alan)).toBe(deger);
+    await expect(panel(page)).toBeVisible();
+    await expect(page.locator('#gkKonumForm')).toHaveCSS('pointer-events', 'auto');
+    await page.fill(alan, '');
+  }
+  await page.fill('#gkSQM', '20,5');
+  await page.click('#gkKKaydet');
+  await expect(panel(page)).toBeHidden();
+  expect([await depo(page, 'sqmElle'), await depo(page, 'gozBebegi')]).toEqual([20.5, null]);
+});
+
+test('"Her zaman bulunduğum yer" açıkken konum yazılamazsa uyarı çıkar; yer açılınca yazılır ve uyarı kalkar', async ({ page }) => {
+  await page.evaluate(() => { window.__dolu = 'konum'; });
+  await ac(page);
+  await page.check('#gkKOto');
+  await page.click('#gkKKaydet');
+  const serit = page.locator('#gkKonum');
+  await expect(serit).toContainText('GPS, ±25 m');
+  await expect(serit).toContainText('Konum kaydedilemedi');
+  expect(await depo(page, 'konum')).toBeNull();
+  await page.evaluate(() => { window.__dolu = null; return Urania.konumuBul(true); });
+  await expect(serit).not.toContainText('Konum kaydedilemedi');
+  expect(await depo(page, 'konum')).toMatchObject({ enlem: 39.92, boylam: 32.85, oto: true });
+});

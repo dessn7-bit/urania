@@ -107,4 +107,20 @@ async function vsxServisi(page, s = {}) {
   });
 }
 
-module.exports = { havaSessiz, havaServisleri, vsxServisi, HAVA_FIX, celestrak, disAgiKes, xssGozcu, xssDurumu, ISTASYON, SON30, kok: path.join(__dirname, '..') };
+/* v61: yeni sürüm kurulup bekler. Bunu bekler, "Yenile"nin yaptığı gibi etkinleştirir ve sayfayı yeniler. */
+async function swGecir(page) {
+  await page.evaluate(async () => {
+    const k = await navigator.serviceWorker.getRegistration();
+    await k.update();
+    const w = k.installing || k.waiting;
+    if (!w) throw new Error('yeni işçi yok');
+    await new Promise((coz, red) => {
+      const bak = () => { if (w.state === 'installed') w.postMessage('etkinles'); if (w.state === 'activated') coz(); if (w.state === 'redundant') red(new Error('kurulamadı')); };
+      w.addEventListener('statechange', bak); bak();
+    });
+  });
+  await page.reload();
+  await page.evaluate(() => { Urania._isciKur(); });   // yayında sayfa bunu kendisi yapar; eski önbelleği silmeyi de o başlatır
+}
+
+module.exports = { swGecir, havaSessiz, havaServisleri, vsxServisi, HAVA_FIX, celestrak, disAgiKes, xssGozcu, xssDurumu, ISTASYON, SON30, kok: path.join(__dirname, '..') };

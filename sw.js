@@ -1,6 +1,10 @@
-/* sw.js — çevrimdışı çalışma. Ağ önce (güncel sürüm gelsin), ağ yoksa önbellek.
-   Dosya eklenince ASSETS'e eklenmeli ve SURUM artırılmalı. */
-const SURUM = 'urania-v60';
+/* sw.js — hızlı açılış ve çevrimdışı çalışma (v61).
+   ASSETS'teki dosyalar ÖNBELLEK ÖNCE: sayfanın sürümünün önbelleğinden hemen verilir, ağ beklenmez. Yeni dosyalar yalnız
+   yeni sürümün kurulumuyla gelir. Ötekiler (haber görselleri vb.) ağ önce; videolar kendi önbelleğinde.
+   Sürümler karışmasın: yeni sürüm arkada kurulur ve BEKLER; açık sayfa eski sürümün önbelleğiyle çalışmayı sürdürür.
+   Kullanıcı "Yenile"ye basınca (uygulama.js 'etkinles' iletisi) ya da bütün sayfalar kapanınca etkinleşir.
+   Dosya eklenince ASSETS'e eklenmeli. ASSETS'teki bir dosya değişince: node araclar/surum.js (SURUM ve OZET). */
+const SURUM = 'urania-v61';
 const ASSETS = [
   './video/ay-evreleri.jpg', './video/ay-evreleri.vtt', './video/mars-geri.jpg', './video/mars-geri.vtt', './video/en-yakin-kis.jpg', './video/en-yakin-kis.vtt',
   './', './index.html', './stil.css', './manifest.json',
@@ -21,19 +25,116 @@ const ASSETS = [
   './font/ibm-plex-sans-latin-600-normal.woff2', './font/ibm-plex-sans-latin-ext-600-normal.woff2'
 ];
 
-self.addEventListener('install', e => {
-  /* cache:'reload': GitHub Pages 10 dk'lık HTTP önbelleği verir; yeni sürüm önbelleğine eski dosyalar girmesin */
-  e.waitUntil(caches.open(SURUM).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
+/* Değişmeyen dosyalar yeni sürüme eski önbellekten taşınır, yeniden inmez. OZET: ASSETS dosyalarının içerik özeti (SHA-256'nın
+   ilk 16 hanesi), ASSETS sırasıyla; araclar/surum.js yazar, testler/acilis.spec.js dosyalarla karşılaştırır. Eski kopya ancak
+   özeti buradakiyle aynıysa taşınır. (ETag işe yaramaz: GitHub Pages her yayında bütün dosyaların ETag'ini değiştirir.)
+   '-': taşınmaz, hep iner (haberler.json: haftalık haber işi yalnız SURUM'u artırır). */
+const OZET = `
+  4b56b5dca2b80ec4 508e95398bf45d56 349c257402dfdd1b 6ed0bff93c5b82bb 1ff5da1182f69cb8 537ba2ec22a4e9c3 ef1d3ea989cc198b
+  ef1d3ea989cc198b 9fffc0ec930a0ab6 718403ed721c8788 2df6bd21c0492455 e63df54cfd8c954f 7a8c58fae957af27 f41139a87941ea01
+  4d039a77df596689 b39a706780870f5a 87c6b7bb3bf2b3f6 2700804cc7aed80b 8b0cb42d6da4e7d4 864cdcb0e6d1e72b 00cb907722b3f51e
+  1f71d8a03b305e0a 14488fc910920924 25b649b33d97e294 0d7724a99672ada4 debebf442e8e771f 829b8caf0c8939b0 2aeec4bc0f24e30d
+  d232c6e2b99f06f6 39226a3854ba785e cade74f93df66289 1408145d4d00357d ee5bfb9b2c309a54 cdd72ef0ebdf6d35 c88e27b2310945de
+  761e9491b35275a4 8545fd3ca486880e 23c0eeb10879a182 bc2b20b8d4bdebfc 14117b625b53e115 49c0b23fa641a7cd 29c48a91f0997beb
+  d788417c87672d66 1e676ada760733b2 9999226db1e5e818 3cdc0a7f4febd760 a939373a81a943cf ba1cecd9e403cbe6 6527883bf89cb30d
+  9705d452efbd1882 f7244843377e136f 8032a224f013b7df 55f224a7e9d2a85b 121b6128c3cc4310 7795c6965686c855 da7c9cd379aa6485
+  a2f098e46880daa0 50e7bccf109cb22b 6e7eb6fe4eebf57d ae33f74d8888930e 8ef933fd06f5500f 64f9d5921ab1f5d2 5c2725be0444aeb2
+  2b46261cdafdb648 01bb0c6d17f09554 6006e4dc8fa10b2f 0ae4b0360e2c0907 4d1c40fc74cf2063 070bf7d01435bbe5 84f242ff300dd629
+  92eecbc4cd867402 d24ea3107b076808 5f204bb681abcb72 b9fc5f8bfb64b4c9 cd9fa15fa075dec3 afcd3eee8c0a3785 3a74386d9c50d00d
+  efa6a63d6a2ada73 281519973317f1c5 c2e6db921d82af12 9260149eba34f02b c254d7a388e0769c 53a8327bfe2103d6 f2e85ceb72095b53
+  a33d218f2d3abc52 322b597b0628f87e 9f692592381b0744 9d59eea98dd9bb83 40673809d9c10101 0f074051f300f696 c65e602a9e669ef2
+  42460b005e2de8ec 2f4026be4a83ad14 85984df225f18773 aa772ac2441f21af - 77ed17a345f82b12 36bf62fc88c1f50b
+  bb00206451a4d363 beac0b356fcdde53 40681a4b7a090ee5 641e5cc75e8a6db5 09f8d4edf30c7d8e 721e3e544610d67e bfbd0f94714bae09
+  935ab994b5459afa e02819ceefdaf6f3 7c44e422a85bf8d3 d4c874126721f23d 39790883f6e451c4 ca88fe2949f0953f a365a4031ffcb38b
+  cebee90d4029f5f3 0747a914d255a5bd c66db6b0b4159b05 cf8daee3b83c1e66 fc4b2566ccd9714a db397149a9f73fd6 f554218b51a0eadc
+  33faca8b5795a0de dea6bd9ca650814a 3b646991d30055a9 c93d2a12aaa280f6 0717336fb31fcdcd 2846035d85100f84 8960851d691c054e
+  b25dfd4f979e442a
+`.match(/-|[0-9a-f]{16}/g) || [];
+
+/* Sürüm önbellekleri: haber görselleri, videolar ve son uydu görüntüsü (havakart.js) dışındaki 'urania-…' önbellekleri */
+const surumMu = k => k.indexOf('urania-') === 0 && ![GORSEL, VIDEO, UYDU].includes(k);
+const ETKIN = './__etkin', SEKMELER = './__sekmeler';   // sürüm önbelleğindeki iki not: "bu sürüm etkinleşti", "bu sürümde kalan sayfalar"
+const eskiSurumler = () => caches.keys().then(ks => ks.filter(k => surumMu(k) && k !== SURUM));
+const bekle = ms => new Promise(coz => setTimeout(coz, ms));
+
+function ozetle(r) {
+  return r.arrayBuffer().then(b => crypto.subtle.digest('SHA-256', b)).then(h => [...new Uint8Array(h, 0, 8)].map(x => x.toString(16).padStart(2, '0')).join(''));
+}
+/* Dosyanın değişmemiş eski kopyası; yoksa null */
+function tasinan(u, ozet, eskiler) {
+  if (!ozet || ozet === '-') return Promise.resolve(null);
+  return eskiler.reduce((soz, ad) => soz.then(r => r || caches.match(u, { cacheName: ad }).then(k => (k ? ozetle(k.clone()).then(o => (o === ozet ? k : null)) : null))), Promise.resolve(null)).catch(() => null);
+}
+async function kur() {
+  const eskiler = await eskiSurumler();
+  const guncelleme = !!self.registration.active;
+  /* Güncelleme açılışla yarışmasın: önce biraz beklenir, sonra dosyalar dörder dörder ve düşük öncelikle alınır */
+  if (guncelleme) await bekle(4000);
+  /* Aynı adla kullanımda olan önbellek ezilmez (SURUM artırılmamış; araclar/surum.js artırır) */
+  if (guncelleme && await caches.match(ETKIN, { cacheName: SURUM })) throw new Error(SURUM + ' zaten kullanımda');
+  await caches.delete(SURUM);   // yarım kalmış önceki kurulum
+  const c = await caches.open(SURUM), sira = ASSETS.map((u, i) => [u, OZET[i]]);
+  const isci = async () => {
+    for (let x = sira.shift(); x; x = sira.shift()) {
+      let r = await tasinan(x[0], x[1], eskiler);
+      if (!r) {
+        /* cache:'reload': GitHub Pages 10 dk'lık HTTP önbelleği verir; yeni sürüm önbelleğine eski dosyalar girmesin */
+        r = await fetch(new Request(x[0], { cache: 'reload', priority: guncelleme ? 'low' : 'auto' }));
+        if (!r.ok) throw new Error(x[0] + ' ' + r.status);
+        /* Yayın sürerken dağıtım ağı yeni sw.js'in yanında bir dosyanın eskisini verebilir: karışık sürüm kurulmaz, sonra yeniden denenir */
+        if (guncelleme && x[1] && x[1] !== '-' && await ozetle(r.clone()) !== x[1]) throw new Error(x[0] + ' bu sürümün dosyası değil');
+      }
+      await c.put(x[0], r);
+    }
+  };
+  try { await Promise.all([isci(), isci(), isci(), isci()]); }
+  catch (h) { sira.length = 0; await caches.delete(SURUM); throw h; }   // yarım sürüm kalmasın; sonraki açılışta yeniden denenir
+  /* v60 ve öncesi beklemeyi bilmez (sayfası yalnız işçi değişince haber verir): oradan geçerken eskisi gibi hemen etkinleşir */
+  if (guncelleme && !(await Promise.all(eskiler.map(ad => caches.match(ETKIN, { cacheName: ad })))).some(Boolean)) await self.skipWaiting();
+}
+self.addEventListener('install', e => { e.waitUntil(kur()); });
+self.addEventListener('message', e => {
+  if (e.data === 'etkinles') e.waitUntil(self.skipWaiting());
+  /* Bekleyerek yapılan temizliği sayfa zamanlar (uygulama.js, haberler.js). İşçi kendi beklerse meşgul sayılır, "Yenile" o süre boyunca
+     yeni sürüme geçemez (doğrulayıcı bulgusu). */
+  if (e.data === 'temizle') e.waitUntil(supur().then(haberBuda).catch(() => { /* sonraki seferde */ }));
 });
+
+/* Birden çok sekme açıkken birinde "Yenile"ye basılırsa ötekiler eski sürümde açık kalır; onların sonradan isteyeceği dosyalar
+   da kendi sürümlerinden verilmeli. Etkinleşme anında açık olan sayfaların kimlikleri eski önbelleğe yazılır; o sayfalar
+   kapanınca eski önbellek silinir. */
+let sekmeSoz = null;   // Map: sayfa kimliği → eski sürümün önbellek adı
+function sekmeler() {
+  if (!sekmeSoz) sekmeSoz = eskiSurumler().then(ks => Promise.all(ks.map(ad => caches.match(SEKMELER, { cacheName: ad }).then(r => (r ? r.json() : [])).then(ids => ids.map(id => [id, ad]))))).then(ls => new Map(ls.flat())).catch(() => new Map());
+  return sekmeSoz;
+}
+const acikSayfalar = () => self.clients.matchAll({ type: 'all' }).then(ls => ls.map(x => x.id));
+async function devral() {
+  const acik = new Set(await acikSayfalar()), bilinen = await sekmeler();
+  for (const ad of await eskiSurumler()) {
+    /* Notu olan ya da hiç etkinleşmemiş (yerini daha yenisi alan) sürümlere dokunulmaz: supur() bakar */
+    if (await caches.match(SEKMELER, { cacheName: ad }) || !(await caches.match(ETKIN, { cacheName: ad }))) continue;
+    const ids = [...acik].filter(id => !bilinen.has(id));
+    await (await caches.open(ad)).put(SEKMELER, new Response(JSON.stringify(ids)));
+  }
+  sekmeSoz = null;
+  await (await caches.open(SURUM)).put(ETKIN, new Response(SURUM));
+}
+/* Sayfası kalmayan eski sürümler silinir. hepsi: etkinleşirken notsuzlar da (v60 ve öncesi, hiç etkinleşmemiş sürümler);
+   öbür zamanlarda notsuz önbellek kurulmakta ya da beklemekte olan yeni sürüm olabilir, dokunulmaz. */
+async function supur(hepsi) {
+  const acik = new Set(await acikSayfalar()), m = await sekmeler();
+  const kalan = new Set([...m].filter(([id]) => acik.has(id)).map(x => x[1]));
+  for (const ad of await eskiSurumler()) if (!kalan.has(ad) && (hepsi || await caches.match(SEKMELER, { cacheName: ad }))) await caches.delete(ad);
+}
 
 /* Haber görselleri (img/haber/*.jpg, ~1,8 MB) ASSETS'te değil: kurulumda hepsi indirilmesin diye görüntülendikçe
    önbelleğe girer. Sürümden BAĞIMSIZ ayrı önbellekte durur, sürüm değişince silinmez (yoksa her güncellemeden sonra
    çevrimdışı Haberler görselsiz kalırdı). Haberden çıkarılan görsel, haber listesine göre bu önbellekten de silinir. */
-const GORSEL = 'urania-haber-gorsel';
+const GORSEL = 'urania-haber-gorsel', UYDU = 'urania-uydu-son';
 const GORSEL_YOL = /\/img\/haber\/[a-z0-9-]+\.jpg$/;
 function gorselMi(url) { try { return GORSEL_YOL.test(new URL(url).pathname); } catch (h) { return false; } }
-/* Budama iki yerde: (1) ağdan her taze veri/haberler.json gelince — haberler haftalık güncellenir ve SURUM artmadan da
-   değişebilir; uygulamanın gösterdiği liste tam olarak budur; (2) activate'te yeni sürüm önbelleğindeki haberler.json'la
+/* Budama iki yerde: (1) ağdan taze veri/haberler.json gelince (tazeHaber); (2) activate'te yeni sürüm önbelleğindeki haberler.json'la
    (kurulumda cache:'reload' ile taze alındı). Liste okunamazsa (bozuk JSON, haberler dizisi yok) hiçbir şey silinmez. */
 function gorselBuda(j) {
   if (!j || !Array.isArray(j.haberler)) return Promise.resolve();
@@ -45,6 +146,8 @@ function gorselBuda(j) {
     return kalsin.has(yol) ? null : c.delete(r);
   })))).catch(() => { /* önbellek açılamadı: sorun değil */ });
 }
+/* Bu sürümün saklanan haber listesiyle budama */
+const haberBuda = () => caches.match('./veri/haberler.json', { cacheName: SURUM }).then(r => (r ? r.json() : null)).then(gorselBuda).catch(() => { /* liste yok ya da bozuk: budama yok */ });
 
 /* Ders ve deney videoları (video/*.mp4, veri/videolar.json) ASSETS'te değil: ilk oynatmada iner ve sürümden BAĞIMSIZ kendi
    önbelleğinde durur (kapak ve altyazı küçük, onlar ASSETS'te). Dosya adında içerik özeti vardır: aynı ad hep aynı içeriktir,
@@ -118,13 +221,48 @@ function videoYanit(e) {
 
 self.addEventListener('activate', e => {
   e.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k.indexOf('urania-') === 0 && k !== SURUM && k !== GORSEL && k !== VIDEO).map(k => caches.delete(k))))   // urania-uydu-son da: uydu görüntüsü sürüm değişince tutulmaz
-      .then(() => caches.open(SURUM).then(c => c.match('./veri/haberler.json')).then(r => (r ? r.json() : null)).then(gorselBuda).catch(() => { /* liste yok ya da bozuk: budama yok */ }))
+    devral().catch(() => { /* not yazılamadı (kota): eski sayfalar yeni sürümden beslenir */ })
+      .then(() => caches.keys()).then(keys => Promise.all(keys.filter(k => k === UYDU).map(k => caches.delete(k))))   // uydu görüntüsü sürüm değişince tutulmaz
+      .then(() => (self.registration.installing ? null : supur(true)))
+      .then(haberBuda)
       .then(() => caches.open(SURUM).then(c => c.match('./veri/videolar.json')).then(r => (r ? r.json() : null)).then(videoBuda).catch(() => { /* liste yok ya da bozuk: budama yok */ }))
       .then(() => self.clients.claim())
   );
 });
+
+const VARLIK = new Set(ASSETS.map(u => new URL(u, self.location).pathname));
+const HABERLER = new URL('./veri/haberler.json', self.location).pathname;
+const agdan = url => fetch(new Request(url, { cache: 'no-cache', credentials: 'same-origin' }));
+/* ASSETS dosyası: isteyen sayfanın sürümünden. Önbellekte eksikse (tarayıcı silmiş olabilir) ağdan gelir ve yerine konur. */
+async function varlik(e, yol) {
+  const gezinme = e.request.mode === 'navigate', m = await sekmeler();
+  if (gezinme) m.delete(e.resultingClientId);   // yeni açılan sayfa hep bu sürümden
+  const ad = (!gezinme && m.get(e.clientId)) || SURUM;
+  if (ad !== SURUM && e.resultingClientId) m.set(e.resultingClientId, ad);   // eski sayfanın başlattığı işçi (ortme_isci.js) da eski sürümden
+  const r = await caches.match(yol, { cacheName: ad });
+  if (r) return r;
+  const yedek = () => caches.match(yol).then(k => k || (gezinme ? caches.match('./index.html') : null));
+  try {
+    const n = await agdan(yol);
+    if (!n.ok) return (await yedek()) || n;
+    const kopya = n.clone();
+    e.waitUntil(caches.open(ad).then(c => c.put(yol, kopya)).catch(() => { /* kota dolu: yanıtı etkilemez */ }));
+    return n;
+  } catch (h) { return (await yedek()) || Response.error(); }
+}
+/* haberler.js'in "?taze" isteği: yeni haber yeni sürümü beklemeden gelir. Hep ağdan; gelen liste sayfanın sürümüne yazılır. */
+async function tazeHaber(e) {
+  const r = await agdan(HABERLER);
+  if (!r.ok) return r;
+  const kopya = r.clone();
+  e.waitUntil(kopya.json().then(async j => {
+    if (!j || !Array.isArray(j.haberler)) return;   // bozuk liste sağlamın yerine geçmesin
+    const c = await caches.open((await sekmeler()).get(e.clientId) || SURUM);
+    await c.put(HABERLER, new Response(JSON.stringify(j), { headers: { 'Content-Type': 'application/json; charset=utf-8' } }));
+    await gorselBuda(j);
+  }).catch(() => { /* bozuk liste ya da kota: eskisi kalır */ }));
+  return r;
+}
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
@@ -135,6 +273,9 @@ self.addEventListener('fetch', e => {
      Uygulama son görüntüyü kendisi (havakart.js, urania-uydu-son, katman başına bir tane, 24 saat) tutar. */
   if (!ayni) return;
   if (videoMu(e.request.url)) { e.respondWith(videoYanit(e)); return; }
+  const adres = new URL(e.request.url);
+  if (adres.pathname === HABERLER && adres.search === '?taze') { e.respondWith(tazeHaber(e)); return; }
+  if (VARLIK.has(adres.pathname)) { e.respondWith(varlik(e, adres.pathname)); return; }
   /* Önbelleğe yazma bitene kadar işçi durdurulmasın; yanıt zaten verildiyse (3 sn yedeği) waitUntil hata atabilir */
   const uzat = p => { try { e.waitUntil(p); } catch (h) { /* olay bitti: yazma yine sürer */ } };
   const onbellek = () => caches.match(e.request, { ignoreSearch: true }).then(r => {
@@ -154,11 +295,7 @@ self.addEventListener('fetch', e => {
       const gorsel = gorselMi(e.request.url);
       /* Görsel sürümsüz önbelleğe; ötekiler sürüm önbelleğine. Arama dizesi atılır (aynı görsel iki kez girmesin). */
       const yaz = caches.open(gorsel ? GORSEL : SURUM).then(c => c.put(gorsel ? e.request.url.split(/[?#]/)[0] : e.request, kopya)).catch(() => { /* kota dolu: yanıtı etkilemez */ });
-      const buda = [[/\/veri\/haberler\.json$/, gorselBuda], [/\/veri\/videolar\.json$/, videoBuda]].find(x => x[0].test(new URL(e.request.url).pathname));
-      if (buda) {
-        const liste = res.clone();
-        uzat(yaz.then(() => liste.json()).then(buda[1]).catch(() => { /* bozuk liste: budama yok */ }));
-      } else uzat(yaz);
+      uzat(yaz);
       return res;
     }
     return onbellek().then(r => (r && r.type !== 'error' ? r : res));

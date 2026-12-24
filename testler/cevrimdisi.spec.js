@@ -8,7 +8,7 @@ const { test, expect } = require('@playwright/test');
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { kok } = require('./yardim');
+const { kok, swGecir } = require('./yardim');
 
 const TUR = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 const SW = fs.readFileSync(path.join(kok, 'sw.js'), 'utf8');
@@ -26,7 +26,7 @@ function sunucuKur() {
     if (!dosya.startsWith(kok + path.sep)) { res.writeHead(403); return res.end(); }
     fs.readFile(dosya, (h, veri) => {
       if (h) { res.writeHead(404); return res.end('yok'); }
-      if (p === '/sw.js' && d.surum) veri = Buffer.from(veri.toString('utf8').replace(/const SURUM = '[^']+'/, "const SURUM = '" + d.surum + "'"));
+      if (p === '/sw.js' && d.surum) veri = Buffer.from(veri.toString('utf8').replace(/const SURUM = '[^']+'/, "const SURUM = '" + d.surum + "'").replace(/const OZET = `[^`]*`/, 'const OZET = ``'));
       res.writeHead(200, { 'Content-Type': TUR[path.extname(dosya)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
       res.end(veri);
     });
@@ -42,7 +42,7 @@ test.beforeEach(async ({ context, page }) => {
   page.on('pageerror', e => page.hatalar.push(String(e)));
   await page.addInitScript(() => { localStorage.setItem('urania_konumOto', 'false'); });
 });
-test.afterEach(() => new Promise(coz => S.s.close(() => coz())));
+test.afterEach(() => { S.s.closeAllConnections(); return new Promise(coz => S.s.close(() => coz())); });
 
 /* SW'yi kaydet (uygulama yalnız https'te kendisi kaydeder; 127.0.0.1 güvenli bağlam sayılır), denetime girsin */
 async function swKur(page) {
@@ -94,20 +94,8 @@ test('Yeni SURUM eski önbellekleri siler; haber görsellerinin kalıcı önbell
   }, [haber.gorsel.dosya]);
   expect(await onbellekler(page)).toEqual(expect.arrayContaining([SURUM, 'urania-v1', 'urania-uydu-son', 'urania-haber-gorsel']));
   S.d.surum = 'urania-test-yeni';
-  /* yeni işçinin "activated" olmasını bekle: önbellek install'da açılır, eskiler activate'te silinir; yalnız önbelleğin
-     varlığını beklemek yarışa açıktı (doğrulayıcı bulgusu) */
-  const durum = await page.evaluate(async () => {
-    const r = await navigator.serviceWorker.getRegistration();
-    await r.update();
-    const w = r.installing || r.waiting;
-    if (!w) return 'yeni işçi yok';
-    if (w.state !== 'activated') await new Promise((coz, red) => {
-      const sure = setTimeout(() => red(new Error('activated olmadı: ' + w.state)), 30000);
-      w.addEventListener('statechange', () => { if (w.state === 'activated') { clearTimeout(sure); coz(); } if (w.state === 'redundant') { clearTimeout(sure); red(new Error('redundant')); } });
-    });
-    return w.state;
-  });
-  expect(durum).toBe('activated');
+  /* yeni işçinin "activated" olması beklenir: önbellek install'da açılır, eskiler etkinleştikten sonra silinir */
+  await swGecir(page);
   expect(await onbellekler(page)).toContain('urania-test-yeni');
   await expect.poll(async () => (await onbellekler(page)).filter(k => k !== 'urania-test-yeni' && k !== 'urania-haber-gorsel').filter(k => /^urania-/.test(k)), { timeout: 30000 }).toEqual([]);
   const ks = await onbellekler(page);

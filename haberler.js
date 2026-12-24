@@ -148,6 +148,34 @@
     return true;
   }
 
+  /* v61: liste önbellekten hemen gösterilir, tazesi arkada ağdan sorulur (sw.js "?taze" isteğini hep ağa sorar ve saklar);
+     böylece yeni haber, uygulamanın yeni sürümü beklenmeden görünür. Service worker yoksa liste zaten ağdan gelmiştir. */
+  const sirala = v => { v.haberler.sort((a, b) => String(b.tarih).localeCompare(String(a.tarih)) || String(b.eklenme).localeCompare(String(a.eklenme))); return v; };
+  let tazeSoz = null, tazeAn = 0, bekleyen = null;
+  function tazeAl() {
+    if (!navigator.serviceWorker || !navigator.serviceWorker.controller || navigator.onLine === false) return Promise.resolve(null);
+    if (!tazeSoz || Date.now() - tazeAn > 5 * 60e3) {
+      tazeAn = Date.now();
+      tazeSoz = fetch('./veri/haberler.json?taze').then(r => (r.ok ? r.json() : null)).then(j => (j && Array.isArray(j.haberler) ? sirala(j) : null))
+        .then(j => { setTimeout(() => { const c = navigator.serviceWorker.controller; if (c) c.postMessage('temizle'); }, 4000); return j; })   // eski listenin o sırada yüklenen görselleri de elensin
+        .catch(() => { tazeSoz = null; return null; });   // bağlantı yok: eski liste durur, sonra yeniden denenir
+    }
+    return tazeSoz;
+  }
+  /* Okuyanın altından liste çekilmez: açık haber, aşağı kaydırılmış sayfa ya da listede odak varsa önce düğme çıkar */
+  const okunuyor = () => !!el.querySelector('details.hb-ac[open]') || (!el.hidden && window.scrollY > 200) || (el.contains(document.activeElement) && document.activeElement.tagName !== 'H1');
+  function tazeUygula() { V = bekleyen; bekleyen = null; ciz(); goster(el, location.hash.split('/').slice(1).join('/')); }
+  function tazele() {
+    tazeAl().then(y => {
+      if (!y || !V || JSON.stringify(y) === JSON.stringify(V)) return;
+      bekleyen = y;
+      if (!okunuyor()) { tazeUygula(); return; }
+      if (el.querySelector('.hb-taze')) return;
+      el.querySelector('.hb-filtre').insertAdjacentHTML('beforebegin', '<p class="hb-taze" role="status"><button type="button" class="dugme dolu">Haber listesi yenilendi, göster</button></p>');
+      el.querySelector('.hb-taze button').addEventListener('click', () => { tazeUygula(); window.scrollTo(0, 0); });
+    });
+  }
+
   async function ilk(kok) {
     el = kok;
     el.innerHTML = '<p class="bos">Haberler yükleniyor…</p>';
@@ -155,11 +183,13 @@
     catch (e) { el.innerHTML = '<div class="hata-kutu" role="alert">Haberler yüklenemedi: ' + U.kacis(e.message) + '. Başka bir sekmeye geçip dönünce yeniden denenir.</div>'; return false; }
     if (!Array.isArray(V.haberler)) V.haberler = [];
     if (oturumSon === null) oturumSon = sonZiyaret();
-    V.haberler.sort((a, b) => String(b.tarih).localeCompare(String(a.tarih)) || String(b.eklenme).localeCompare(String(a.eklenme)));
+    sirala(V);
     U.veri('dersler').then(D => { (D.dersler || []).forEach(x => { dersAdlari[x.id] = x.baslik; }); el.querySelectorAll('.hb-ders a[data-ders]').forEach(a => { a.textContent = dersAdlari[a.dataset.ders] || a.textContent; }); }).catch(() => {});
     el.addEventListener('click', e => {
       const b = e.target.closest('.hb-filtre button'); if (!b) return;
-      U.yaz('haberFiltre', b.dataset.f); ciz();
+      U.yaz('haberFiltre', b.dataset.f);
+      if (bekleyen) { V = bekleyen; bekleyen = null; }
+      ciz();
     });
     el.addEventListener('error', e => { const t = e.target; if (t && t.matches && t.matches('.hb-gorsel img')) t.closest('figure').hidden = true; }, true);   // çevrimdışı ya da eksik görsel
     el.addEventListener('toggle', e => { const art = e.target.closest && e.target.closest('article.haber'); if (art && e.target.matches('details.hb-ac')) acildi(art); }, true);
@@ -168,6 +198,9 @@
   }
   function goster(kok, param) {
     if (!V) return;
+    if (el.hidden) { noktaGuncelle(); return; }   // taze liste, kullanıcı başka sekmedeyken geldi: görülmüş sayılmaz
+    if (bekleyen && !okunuyor()) { tazeUygula(); return; }
+    if (!bekleyen) tazele();
     /* Bozuk % dizisi (#haber/%E0%A4) bölümü hata kutusuna düşürmesin; haber açılmaz, liste görünür (A4-10) */
     if (param) { let id = null; try { id = decodeURIComponent(param); } catch (e) { id = null; } if (id) ac(id); }
     /* Bu ziyaret görüldü: "Yeni" rozetleri sayfada kalır, bir sonraki ziyarette kalkar; sekmedeki nokta hemen söner */
@@ -176,12 +209,13 @@
   }
   /* Açılıştan biraz sonra (ilk çizim bittikten) yeni haber var mı diye bakılır */
   setTimeout(() => {
-    U.veri('haberler').then(v => {
+    const isaretle = v => {
       const son = sonZiyaret();
-      if (!son) return;
+      if (!son || !v) return;
       const var_ = (v.haberler || []).some(h => yeniMi(h, son));
       document.querySelectorAll('[data-sekme="haber"]').forEach(a => a.classList.toggle('yeni-var', var_));
-    }).catch(() => {});
+    };
+    U.veri('haberler').then(v => { isaretle(v); return tazeAl(); }).then(isaretle).catch(() => {});
   }, 2500);
 
   U.modul('haber', { ilk, goster });

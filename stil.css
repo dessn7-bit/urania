@@ -681,8 +681,10 @@ html.kirmizi .video-kart video { filter: url(#kirmiziSuz) brightness(.75); }
 html.kirmizi .sahne canvas { filter: url(#kirmiziSuz); }
 
 /* Yeni sürüm şeridi (sw.js güncellenince) */
-.surum-serit { position: fixed; left: 12px; right: 12px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 12px; align-items: center; justify-content: space-between;
+.surum-serit { position: fixed; left: 12px; right: 12px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 60; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
   background: var(--levha-2); color: var(--parsomen); border: 1px solid var(--pirinc); border-radius: var(--r); padding: 10px 12px; font-size: 14px; }
+.surum-serit > span:first-child { flex: 1 1 150px; }   /* dar ekranda uzun iletide düğmeler alt satıra iner */
+.surum-dugmeler { display: flex; flex: none; gap: 8px; }
 @media (min-width: 760px) { .surum-serit { left: auto; max-width: 420px; } }
 /* Alt menü 860 px'e kadar görünür: şerit 760–859 px'te bottom: 16px ile Defter/Hesap sekmelerinin üstüne biniyordu */
 @media (min-width: 860px) { .surum-serit { bottom: 16px; } }
@@ -894,6 +896,7 @@ html.kirmizi .sz-harf { border-color: var(--girdi-kenar); }
 /* ---- Haberler ---- */
 .hb-filtre { margin: 14px 0 4px; }
 .hb-filtre .dugme .soluk { font-weight: 400; margin-left: 2px; }
+.hb-taze { margin: 14px 0 0; position: sticky; top: calc(68px + env(safe-area-inset-top)); z-index: 5; width: fit-content; }   /* aşağı kaydırılmış sayfada da görünsün */
 .hb-ay { margin-top: 26px; }
 .haber { border-top: 1px solid var(--cizgi); padding: 16px 0 10px; }
 .hb-ay + .haber { border-top: 0; padding-top: 6px; }

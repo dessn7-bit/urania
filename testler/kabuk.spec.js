@@ -183,30 +183,37 @@ test('A4-13: sayıya sığmayan girdi (1e400) "çok büyük" der, "pozitif sayı
   await expect(page.locator('#uzS')).toContainText('Pozitif bir sayı yaz.');
 });
 
-test('A4-14: yeni sürüm etkinleşince sayfa görünmüyorsa kendiliğinden yenilenir; görünürken şerit, form açıkken yenilenmez', async ({ page }) => {
-  await page.goto('/index.html#gok');
-  await expect(page.locator('#gkOzet p').first()).toBeVisible();
-  const sonuc = await page.evaluate(() => {
-    let gizli = false; const r = [];
-    Object.defineProperty(document, 'hidden', { configurable: true, get: () => gizli });
-    const yenile = () => r.push('yenilendi');
-    Urania._surumDegisti(yenile);                       // görünür: şerit
-    r.push(document.getElementById('surumSerit') ? 'serit' : 'yok');
-    gizli = true; document.dispatchEvent(new Event('visibilitychange'));   // arka plana geçti: yenilenir
-    return r;
-  });
-  expect(sonuc).toEqual(['serit', 'yenilendi']);
-  /* Defter formu açıkken arka plana geçmek yenilemez */
+test('Yeni sürüm şeridi (v61): sayfa kendiliğinden yenilenmez; "Yenile" yarım Defter yazısı varken önce sorar; "Sonra" şeridi kaldırır', async ({ page }) => {
   await page.goto('/index.html#defter');
   await page.locator('#dfYeni').click();
-  const r2 = await page.evaluate(() => {
-    const r = [];
+  await page.locator('#dfNot').fill('yarım yazı');
+  await page.evaluate(() => {
+    window.__r = 0;
+    Urania._surumDegisti(() => { window.__r++; });
     Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
-    Urania._surumDegisti(() => r.push('yenilendi'));
-    document.dispatchEvent(new Event('visibilitychange'));
-    return [r.length, !!document.getElementById('surumSerit')];
+    document.dispatchEvent(new Event('visibilitychange'));   // arka plana geçmek de yenilemez
   });
-  expect(r2).toEqual([0, true]);
+  const serit = page.locator('#surumSerit');
+  await expect(serit).toContainText('Urania güncellendi.');
+  /* Yazı varken ilk dokunuş yalnız uyarır (başka sekmeye geçilmiş olsa da) */
+  await page.goto('/index.html#hesap');
+  await serit.locator('[data-yenile]').click();
+  await expect(serit).toContainText('kaydetmediğin bir yazı var');
+  /* Dar telefonda düğmeler şeritten taşmaz */
+  await page.setViewportSize({ width: 320, height: 700 });
+  expect(await serit.evaluate(s => s.scrollWidth - s.clientWidth)).toBeLessThanOrEqual(0);
+  expect(await page.evaluate(() => window.__r)).toBe(0);
+  await page.goto('/index.html#defter');
+  await expect(page.locator('#dfNot')).toHaveValue('yarım yazı');
+  await serit.locator('[data-yenile]').click();
+  expect(await page.evaluate(() => window.__r)).toBe(1);
+  /* Yazı yokken ilk dokunuş yeniler; "Sonra" kaldırır */
+  await page.evaluate(() => { document.getElementById('surumSerit').remove(); document.getElementById('dfNot').value = ''; Urania._surumDegisti(() => { window.__r++; }); });
+  await serit.locator('[data-yenile]').click();
+  expect(await page.evaluate(() => window.__r)).toBe(2);
+  await page.evaluate(() => { document.getElementById('surumSerit').remove(); Urania._surumDegisti(); });
+  await serit.locator('[data-sonra]').click();
+  await expect(serit).toHaveCount(0);
 });
 
 test('A3B-08: ünite sınavında şıklar karışır; doğru şık işaretlenir, harf karışmaya göre söylenir', async ({ page }) => {

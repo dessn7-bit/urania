@@ -57,39 +57,41 @@
   <a href="#haber" data-sekme="haber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a1 1 0 011 1v14a2 2 0 002 2H6a2 2 0 01-2-2V5a1 1 0 011-1z"/><path d="M17 9h2a1 1 0 011 1v9a2 2 0 01-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>Haberler</span></a>
 </nav>
 
-<script src="./tani.js"></script>
-<script src="./lib/astronomy.browser.min.js"></script>
-<script src="./lib/geomag.min.js"></script>
-<script src="./lib/satellite.min.js"></script>
-<script src="./gok.js"></script>
-<script src="./uygulama.js"></script>
-<script src="./icerik.js"></script>
-<script src="./video.js"></script>
-<script src="./ortme.js"></script>
-<script src="./plan.js"></script>
-<script src="./gorunurluk.js"></script>
-<script src="./hava.js"></script>
-<script src="./havakart.js"></script>
-<script src="./degisen.js"></script>
-<script src="./uydu.js"></script>
-<script src="./harita.js"></script>
-<script src="./bulucu.js"></script>
-<script src="./ay.js"></script>
-<script src="./apophis.js"></script>
-<script src="./gozlem.js"></script>
-<script src="./deneyler2.js"></script>
-<script src="./simulasyon.js"></script>
-<script src="./okunus.js"></script>
-<script src="./ses.js"></script>
-<script src="./kartlar.js"></script>
+<!-- Hepsi defer: birlikte iner, yine bu sırayla çalışır. CSP meta etiketi Chrome'un ön tarayıcısını kapattığı için defer'siz
+     betikler tek tek iniyordu (v61). Yeni betik de defer ile eklenir (testler/acilis.spec.js denetler). -->
+<script defer src="./tani.js"></script>
+<script defer src="./lib/astronomy.browser.min.js"></script>
+<script defer src="./lib/geomag.min.js"></script>
+<script defer src="./lib/satellite.min.js"></script>
+<script defer src="./gok.js"></script>
+<script defer src="./uygulama.js"></script>
+<script defer src="./icerik.js"></script>
+<script defer src="./video.js"></script>
+<script defer src="./ortme.js"></script>
+<script defer src="./plan.js"></script>
+<script defer src="./gorunurluk.js"></script>
+<script defer src="./hava.js"></script>
+<script defer src="./havakart.js"></script>
+<script defer src="./degisen.js"></script>
+<script defer src="./uydu.js"></script>
+<script defer src="./harita.js"></script>
+<script defer src="./bulucu.js"></script>
+<script defer src="./ay.js"></script>
+<script defer src="./apophis.js"></script>
+<script defer src="./gozlem.js"></script>
+<script defer src="./deneyler2.js"></script>
+<script defer src="./simulasyon.js"></script>
+<script defer src="./okunus.js"></script>
+<script defer src="./ses.js"></script>
+<script defer src="./kartlar.js"></script>
 <!-- Ders çizimleri (cizim*.js, ~200 KB) yalnız Dersler açılınca yüklenir: dersler.js → Urania.betikler -->
-<script src="./sozluk.js"></script>
-<script src="./dersler.js"></script>
-<script src="./hesap.js"></script>
-<script src="./defter.js"></script>
-<script src="./gorevler.js"></script>
-<script src="./haberler.js"></script>
-<script src="./ar.js"></script>
-<script src="./baslat.js"></script>
+<script defer src="./sozluk.js"></script>
+<script defer src="./dersler.js"></script>
+<script defer src="./hesap.js"></script>
+<script defer src="./defter.js"></script>
+<script defer src="./gorevler.js"></script>
+<script defer src="./haberler.js"></script>
+<script defer src="./ar.js"></script>
+<script defer src="./baslat.js"></script>
 </body>
 </html>

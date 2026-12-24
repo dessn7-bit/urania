@@ -265,10 +265,14 @@ test('Elle SQM ve göz bebeği: konum panelinden girilir, özet "elle girilen de
   /* Karanlık gökte dürbün sınırı Kadıköy'den daha sönük */
   const sinir = (await page.locator('#gkEnSonuk').innerText()).match(/yaklaşık ([\d,]+) kadir/);
   expect(Number(sinir[1].replace(',', '.'))).toBeGreaterThan(9.5);
-  /* Geçersiz değer (30) yok sayılır → atlas */
+  /* Geçersiz değer (30) uyarır (v61); boş → atlas */
   await page.locator('#gkKonumDegis').click();
   await page.locator('#gkSQM').fill('30');
   await page.locator('#gkGozBebegi').fill('');
+  await page.locator('#gkKKaydet').click();
+  await expect(page.locator('#gkKAyarHata')).toContainText('15 ile 22,5');
+  await page.locator('#gkSQM').fill('');
+  await expect(page.locator('#gkKonumForm')).toHaveCSS('pointer-events', 'auto');
   await page.locator('#gkKKaydet').click();
   await expect(page.locator('#gkGokParlakligi')).toContainText('yapay ışık modeli');
   expect(await page.evaluate(() => localStorage.getItem('urania_sqmElle'))).toBeNull();

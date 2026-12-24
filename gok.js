@@ -577,7 +577,10 @@
   /* Tüm kavuşumlar: zaman'dan gunSayisi gün ileriye. gzl verilirse her olaya buradan görüş (gorus) eklenir.
      Döndürülen olay: { tur: 'kavusum', cisimler: [a, b], adlar, ayli, gezegen (Ay'lı çiftte), enYakin: {zaman, ayrim},
        cokYakin, gorus, gorunur, zaman (görüş anı; yoksa en yakın an), baslik } */
-  function kavusumlar(zaman, gunSayisi, veri, gzl, secenek) {
+  const kavusumlar = (...a) => bitir(kavusumAdim(...a));
+  /* Uzun hesaplar adım adım da yürür (v61): her yield bir mola yeridir, sayfa arada çizilir (gozlem.js parcaParca) */
+  function bitir(adim) { let a; do a = adim.next(); while (!a.done); return a.value; }
+  function* kavusumAdim(zaman, gunSayisi, veri, gzl, secenek) {
     const sec = Object.assign({ esik: DURBUN_ALANI }, secenek || {});
     const t0 = A.MakeTime(zaman);
     const gun = gunSayisi || 120;
@@ -592,6 +595,7 @@
     const vek = {};
     ['Moon'].concat(KAVUSUM_GEZEGENLERI).forEach(c => { vek[c] = new Array(nSa + 1); });
     for (let h = 0; h <= nSa; h++) {
+      if (h % 6 === 0) yield;
       const t = t0.AddDays(h / 24);
       vek.Moon[h] = A.GeoVector('Moon', t, true);
       KAVUSUM_GEZEGENLERI.forEach(c => { vek[c][h] = A.GeoVector(c, t, true); });
@@ -600,7 +604,7 @@
     sabit.forEach(s => { sabitV[s.id] = A.VectorFromSphere(new A.Spherical(s.dec, s.ra, 1), t0); });
     const v = (c, h) => typeof c === 'string' ? vek[c][h] : sabitV[c.id];
     const sonuc = [];
-    ciftler.forEach(c => {
+    for (const c of ciftler) {
       const ayli = c[0] === 'Moon' || c[1] === 'Moon';
       const adimSa = ayli ? 1 : 6;
       let s0 = null, s1 = null, h1 = -1;   // s0: iki önceki, s1: önceki örnek
@@ -630,10 +634,12 @@
             o.zaman = o.gorus ? o.gorus.zaman : enYakin.zaman;
             sonuc.push(o);
           }
+          yield;
         }
         s0 = s1; s1 = s; h1 = h;
       }
-    });
+      yield;
+    }
     return sonuc.sort((x, y) => x.enYakin.zaman - y.enYakin.zaman);
   }
   /* Aynı olay iki kez listelenmesin: Ay'ın gezegeni örtmesi (ortme.js) zaten listedeyse Ay–gezegen kavuşumu düşer.
@@ -644,12 +650,14 @@
   }
 
   /* ---- Yaklaşan olaylar ---- */
-  function olaylar(zaman, gzl, gunSayisi, veri) {
+  const olaylar = (...a) => bitir(olayAdim(...a));
+  function* olayAdim(zaman, gzl, gunSayisi, veri) {
     const son = new Date(zaman.getTime() + (gunSayisi || 120) * 86400e3);
     const ls = [];
     ayCeyrekleri(zaman, Math.ceil((gunSayisi || 120) / 7.38) + 2).forEach(q => {
       if ((q.ceyrek === 0 || q.ceyrek === 2) && q.zaman <= son) ls.push({ tur: 'ay', zaman: q.zaman, baslik: q.ad });
     });
+    yield;
     /* Ay tutulması: Türkiye'den görünürlüğü, tutulmanın ortasında Ay'ın ufkun üstünde olup olmadığıyla kontrol edilir. */
     let le = A.SearchLunarEclipse(zaman);
     for (let i = 0; i < 3 && le && tarih(le.peak) < son; i++) {
@@ -663,6 +671,7 @@
       ls.push({ tur: 'tutulma', zaman: tepe, baslik: tur, not: ayAlt > 0 ? 'Buradan görünür (tutulma ortasında Ay ufkun ' + Math.round(ayAlt) + '° üstünde).' : (kismen ? 'Kısmen görünür: tutulmanın ' + (kenar[0] > 0 ? 'başında Ay batmadan önce' : 'sonunda Ay doğduktan sonra') + ' izlenebilir.' : 'Tutulma boyunca Ay buradan ufkun altında.'), gorunur: ayAlt > 0 || kismen });
       le = A.NextLunarEclipse(le.peak);
     }
+    yield;
     let se = A.SearchLocalSolarEclipse(zaman, gzl);
     for (let i = 0; i < 2 && se && tarih(se.peak.time) < son; i++) {
       const tur = { partial: 'Parçalı güneş tutulması', annular: 'Halkalı güneş tutulması', total: 'Tam güneş tutulması' }[se.kind] || 'Güneş tutulması';
@@ -672,6 +681,7 @@
       ls.push({ tur: 'tutulma', zaman: tarih(se.peak.time), baslik: tur, not: alt > 0 ? 'Buradan görünür; en büyük anda Güneş ' + Math.round(alt) + '° yükseklikte. Güneşe asla filtresiz bakma.' : (kismen ? 'Kısmen görünür: ' + (basAlt > 0 ? 'Güneş batarken' : 'Güneş doğarken') + ' tutulmuş hâlde. Güneşe asla filtresiz bakma.' : 'Buradan görünmez (Güneş ufkun altında).'), gorunur: alt > 0 || kismen, ortulme: se.obscuration });
       se = A.NextLocalSolarEclipse(se.peak.time, gzl);
     }
+    yield;
     /* Mira'nın en parlak hâli (Güneş'e uzaklığıyla görünürlük notu) */
     {
       const md = miraDurumu(zaman);
@@ -690,16 +700,18 @@
       [['mar_equinox', 'İlkbahar ekinoksu'], ['jun_solstice', 'Yaz gün dönümü'], ['sep_equinox', 'Sonbahar ekinoksu'], ['dec_solstice', 'Kış gün dönümü']]
         .forEach(([k, ad]) => ls.push({ tur: 'mevsim', zaman: tarih(s[k]), baslik: ad }));
     });
+    yield;
     ['Mercury', 'Venus'].forEach(c => {
       for (let e = A.SearchMaxElongation(c, zaman), n = 0; e && tarih(e.time) <= son && n < 6; e = A.SearchMaxElongation(c, new Date(tarih(e.time).getTime() + 86400e3)), n++)
         ls.push({ tur: 'gezegen', zaman: tarih(e.time), baslik: TR_AD[c] + ' en büyük uzanımda', not: (e.visibility === 'morning' ? 'Sabah gökyüzünde' : 'Akşam gökyüzünde') + ', Güneş\'ten ' + e.elongation.toFixed(1).replace('.', ',') + '° uzakta.' });
     });
+    yield;
     ['Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune'].forEach(c => {
       const t = karsiKonum(c, tarih(A.SearchRelativeLongitude(c, 0, zaman)));
       if (t) ls.push({ tur: 'gezegen', zaman: t, baslik: TR_AD[c] + ' karşı konumda', not: 'Bütün gece görünür, yılın en parlak ve en yakın hâli.' });
     });
     /* Kavuşumlar: yalnız buradan görülebilenler (görüş anı listede; en yakın an olayın içinde) */
-    kavusumlar(zaman, gunSayisi || 120, veri, gzl).forEach(k => { if (k.gorunur) ls.push(k); });
+    (yield* kavusumAdim(zaman, gunSayisi || 120, veri, gzl)).forEach(k => { if (k.gorunur) ls.push(k); });
     return ls.filter(o => o.zaman && o.zaman >= zaman && o.zaman <= son).sort((a, b) => a.zaman - b.zaman);
   }
 
@@ -735,7 +747,7 @@
     A, DER, GEZEGENLER, TR_AD, YON_UZUN, DURBUN_ALANI, KAVUSUM_GEZEGENLERI, KAVUSUM_COK_YAKIN,
     gozlemci, yon, ufukMatrisi, birimVektor, ufkaCevir, sabitAltAz, cisimAltAz, takimyildiz,
     yerelOgle, geceAraligi, ayDurumu, ayCeyrekleri, evreAdi, enYuksek, ornekler, enYuksekSabit, gezegenlerBuGece, hedeflerBuGece,
-    meteorDurumu, meteorTakvimi, miraDurumu, gunesBoylamJ2000, aktifMi, olaylar, gezegenKadir, jupiterUydulari, jupiterYaricap,
+    meteorDurumu, meteorTakvimi, miraDurumu, gunesBoylamJ2000, aktifMi, olaylar, olayAdim, gezegenKadir, jupiterUydulari, jupiterYaricap,
     kavusumlar, kavusumSabitleri, kavusumAyrim, kavusumGorus, gorusAniSec, GORUS_KARANLIK, kavusumOrtmeyleAyni, azOrta
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = Gok;

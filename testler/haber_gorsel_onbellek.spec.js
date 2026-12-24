@@ -7,7 +7,7 @@ const { test, expect } = require('@playwright/test');
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { kok } = require('./yardim');
+const { kok, swGecir } = require('./yardim');
 
 test.use({ serviceWorkers: 'allow' });
 
@@ -26,7 +26,7 @@ function sunucuKur() {
     if (!dosya.startsWith(kok + path.sep)) { res.writeHead(403); return res.end(); }
     fs.readFile(dosya, (h, veri) => {
       if (h) { res.writeHead(404); return res.end('yok'); }
-      if (p === '/sw.js' && d.surum) veri = Buffer.from(veri.toString('utf8').replace(/const SURUM = '[^']+'/, "const SURUM = '" + d.surum + "'"));
+      if (p === '/sw.js' && d.surum) veri = Buffer.from(veri.toString('utf8').replace(/const SURUM = '[^']+'/, "const SURUM = '" + d.surum + "'").replace(/const OZET = `[^`]*`/, 'const OZET = ``'));
       if (p === '/veri/haberler.json' && d.haberler) veri = Buffer.from(JSON.stringify(d.haberler));
       res.writeHead(200, { 'Content-Type': TUR[path.extname(dosya)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
       res.end(veri);
@@ -40,7 +40,7 @@ test.beforeEach(async ({ context }) => {
   S = await sunucuKur();
   await context.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, r => r.abort());   // SW istekleri de context rotasından geçer
 });
-test.afterEach(() => new Promise(coz => S.s.close(() => coz())));
+test.afterEach(() => { S.s.closeAllConnections(); return new Promise(coz => S.s.close(() => coz())); });
 
 /* SW'yi kaydet, sayfa denetime girsin, haberleri aç */
 async function swIleAc(page) {
@@ -68,9 +68,9 @@ const gorselOnbellek = page => page.evaluate(async ad => {
 const onbellekler = page => page.evaluate(() => caches.keys());
 async function surumDegistir(page, yeni) {
   S.d.surum = yeni;
-  await page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); await r.update(); });
-  await expect.poll(() => onbellekler(page), { timeout: 20000 }).toContain(yeni);
-  /* activate bitti: eski sürüm önbelleği silindi */
+  await swGecir(page);
+  expect(await onbellekler(page)).toContain(yeni);
+  /* eski sürümün son sayfası da gitti: önbelleği silinir */
   await expect.poll(async () => (await onbellekler(page)).filter(k => /^urania-v/.test(k)), { timeout: 20000 }).toEqual([]);
 }
 
@@ -118,7 +118,7 @@ test('Haberden çıkarılan görsel önbellekten temizlenir (haber listesi yenil
   await expect(page.locator('.hb-gorsel img').first()).toBeAttached();
   await expect.poll(() => gorselOnbellek(page), { timeout: 10000 }).not.toContain(y1);
   expect(await gorselOnbellek(page), 'listede kalan görsel silinmez').toContain(y2);
-  /* (2) Sürüm değişince activate'te (sayfa yenilenmeden; yeni sürümün haberler.json'u kurulumda alınır) */
+  /* (2) Sürüm değişince activate'te (yeni sürümün haberler.json'u kurulumda alınır) */
   S.d.haberler = cikar(y2);
   await surumDegistir(page, 'urania-test-yeni');
   await expect.poll(() => gorselOnbellek(page), { timeout: 10000 }).not.toContain(y2);
@@ -130,7 +130,9 @@ test('Bozuk haber listesi görsel önbelleğini boşaltmaz', async ({ page }) =>
   const [y] = await gorselleriGor(page, 1);
   await expect.poll(() => gorselOnbellek(page)).toContain(y);
   S.d.haberler = { bozuk: true };   // haberler dizisi yok
-  await page.evaluate(() => fetch('./veri/haberler.json').then(r => r.text()));
+  await page.evaluate(() => fetch('./veri/haberler.json?taze').then(r => r.text()));
   await page.waitForTimeout(500);
   expect(await gorselOnbellek(page)).toContain(y);
+  /* Bozuk liste saklanan sağlam listenin yerine de geçmez */
+  expect(await page.evaluate(() => fetch('./veri/haberler.json').then(r => r.json()).then(j => j.haberler.length))).toBe(HABER.haberler.length);
 });

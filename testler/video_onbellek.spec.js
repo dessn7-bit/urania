@@ -7,7 +7,7 @@ const { test, expect } = require('@playwright/test');
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { kok } = require('./yardim');
+const { kok, swGecir } = require('./yardim');
 
 test.use({ serviceWorkers: 'allow' });
 
@@ -26,7 +26,7 @@ function sunucuKur() {
     if (d.kapali) return req.socket.destroy();
     fs.readFile(dosya, (h, veri) => {
       if (h) { res.writeHead(404); return res.end('yok'); }
-      if (p === '/sw.js' && d.surum) veri = Buffer.from(veri.toString('utf8').replace(/const SURUM = '[^']+'/, "const SURUM = '" + d.surum + "'"));
+      if (p === '/sw.js' && d.surum) veri = Buffer.from(veri.toString('utf8').replace(/const SURUM = '[^']+'/, "const SURUM = '" + d.surum + "'").replace(/const OZET = `[^`]*`/, 'const OZET = ``'));
       if (p === '/veri/videolar.json' && d.liste) veri = Buffer.from(JSON.stringify(d.liste));
       const bas = { 'Content-Type': TUR[uz] || 'application/octet-stream', 'Cache-Control': 'no-cache' };
       let kod = 200;
@@ -252,22 +252,18 @@ test('Sürüm değişince video önbelleği kalıyor; listeden çıkan video sil
   await izle(page, MARS);
   const surum = async yeni => {
     S.d.surum = yeni;
-    await page.evaluate(async () => { await (await navigator.serviceWorker.getRegistration()).update(); });
+    await swGecir(page);
     await expect.poll(() => page.evaluate(() => caches.keys().then(ks => ks.filter(k => /^urania-(v\d|t-)/.test(k)))), { timeout: 45000 }).toEqual([yeni]);
   };
-  await surum('urania-t-bir');
-  expect(await saklanan(page)).toEqual([AY.dosya, MARS.dosya]);
-  /* Bozuk liste: silme yok */
+  /* Liste yeni sürümle gelir (v61). Bozuk liste: silme yok */
   S.d.liste = { videolar: 'bozuk' };
-  await page.reload();
+  await surum('urania-t-bir');
   await page.waitForTimeout(800);
   expect(await saklanan(page)).toEqual([AY.dosya, MARS.dosya]);
-  /* Liste sayfa açılırken yenilenince */
   S.d.liste = { videolar: [MARS] };
-  await page.reload();
-  await expect.poll(() => saklanan(page), { timeout: 10000 }).toEqual([MARS.dosya]);
-  /* Yeni sürüm kurulunca (activate) */
-  S.d.liste = { videolar: [] };
   await surum('urania-t-iki');
+  await expect.poll(() => saklanan(page), { timeout: 10000 }).toEqual([MARS.dosya]);
+  S.d.liste = { videolar: [] };
+  await surum('urania-t-uc');
   await expect.poll(() => saklanan(page), { timeout: 10000 }).toEqual([]);
 });

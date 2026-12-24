@@ -325,6 +325,7 @@
       setTimeout(bak, 0);
     }
     baslikYaz();
+    return ilkSoz;   // bölüm ilk kez kuruluyorsa kurulumun bitişi (açılışta service worker bunu bekler)
   }
   function baslikOdak(el) {
     const h = el.querySelector('h1');
@@ -355,7 +356,7 @@
   /* ---- Otomatik konum: telefon nerdeyse orası (varsayılan açık) ----
      Başarısız olursa son bilinen konum, o da yoksa varsayılan kullanılır.
      Yer adı OpenStreetMap Nominatim ters kodlamasından; ~1 km'lik hücre başına bir kez sorulur. */
-  const konumDurum = { kaynak: null, hata: null, hassasiyet: null, zaman: null };
+  const konumDurum = { kaynak: null, hata: null, hassasiyet: null, zaman: null, yazilamadi: false };
   function otoAcik() { return oku('konumOto', true) !== false; }
   function otoAyarla(acik) { return yaz('konumOto', !!acik); }
   function mesafeKm(a, b) {
@@ -413,14 +414,14 @@
         konumDurum.hata = null; konumDurum.kaynak = 'gps'; konumDurum.hassasiyet = c.accuracy; konumDurum.zaman = new Date();
         T('GPS konumu', 'tamam', '±' + Math.round(c.accuracy) + ' m');
         const adOnbellek = nesneOku('yerAdlari')[hucre(yeni.enlem, yeni.boylam)];
-        if (!once.oto || mesafeKm(once, yeni) > 0.3) {
-          konumYaz({ ad: adOnbellek || 'Bulunduğun yer', enlem: yeni.enlem, boylam: yeni.boylam, yukseklik: c.altitude ? yukseklikSinir(Math.round(c.altitude)) : 0, saatDilimi: Intl.DateTimeFormat().resolvedOptions().timeZone, oto: true });
+        if (!once.oto || konumDurum.yazilamadi || mesafeKm(once, yeni) > 0.3) {
+          konumDurum.yazilamadi = !konumYaz({ ad: adOnbellek || 'Bulunduğun yer', enlem: yeni.enlem, boylam: yeni.boylam, yukseklik: c.altitude ? yukseklikSinir(Math.round(c.altitude)) : 0, saatDilimi: Intl.DateTimeFormat().resolvedOptions().timeZone, oto: true });
         }
         konumBildir();
         if (!adOnbellek) {
           const ad = await yerAdi(yeni.enlem, yeni.boylam);
           const simdi = konum();
-          if (ad && simdi.oto && mesafeKm(simdi, yeni) < 0.5) { konumYaz(Object.assign({}, simdi, { ad })); konumBildir(); }
+          if (ad && simdi.oto && mesafeKm(simdi, yeni) < 0.5) { konumDurum.yazilamadi = !konumYaz(Object.assign({}, simdi, { ad })); konumBildir(); }
         }
         bitir(); coz(konum());
       }, err => {
@@ -452,40 +453,72 @@
       kirmiziUygula(yeni);
     });
     window.addEventListener('hashchange', goster);
-    goster();
+    const ilkEkran = goster();
     konumuBul();
     document.addEventListener('visibilitychange', () => { if (!document.hidden) konumuBul(); });
     setInterval(() => { if (!document.hidden) konumuBul(); }, 10 * 60e3);
-    if ('serviceWorker' in navigator && location.protocol === 'https:') {
-      const vardi = !!navigator.serviceWorker.controller;
-      navigator.serviceWorker.addEventListener('controllerchange', () => { if (vardi) surumDegisti(); });
-      navigator.serviceWorker.register('./sw.js').catch(() => { /* çevrimdışı önbellek olmadan da çalışır */ });
-    }
+    if (location.protocol === 'https:') isciKur(ilkEkran);
   }
-  /* Yeni sürüm etkinleşince açık sayfadaki eski kodla sonradan yüklenen yeni dosyalar karışmasın (denetim A4-14):
-     sayfa görünmüyorsa (arka planda) ve açık bir form yoksa hemen, görünüyorsa bir sonraki arka plana geçişte kendiliğinden
-     yenilenir; o ana kadar "Yenile" şeridi durur. Yazılmakta olan defter kaydı kaybolmasın diye form açıkken
-     kendiliğinden yenilenmez. */
-  function yenilemeGuvenli() {
-    if (!document.hidden) return false;
-    /* Açık (görünen) form: defter kaydı, konum penceresi. Gizli ya da kapalı pencere içindeki form sayılmaz. */
-    return ![...document.querySelectorAll('.bolum:not([hidden]) form')].some(f => !f.hidden && f.getClientRects().length > 0);
+
+  /* ---- Service worker ve yeni sürüm (v61) ----
+     Yeni sürüm arkada kurulup bekler (sw.js); açık sayfa kendi sürümünün dosyalarıyla çalışmayı sürdürür, kendiliğinden
+     yenilenmez. Hazır olunca şerit çıkar: "Yenile" yeni sürüme geçirir; basılmazsa uygulama kapanıp açılınca kendiliğinden geçer. */
+  let kayit = null, geciliyor = false, sonDenetim = 0;
+  function isciKur(ilkEkran) {
+    const sw = navigator.serviceWorker;
+    if (!sw) return Promise.resolve();
+    const vardi = !!sw.controller;   // ilk ziyaretin ilk kurulumu "güncellendi" sayılmaz
+    sw.addEventListener('controllerchange', () => { if (geciliyor) location.reload(); else if (vardi) surumDegisti(); });
+    const izle = w => {
+      if (!w) return;
+      const bak = () => { if (w.state === 'installed' && sw.controller) surumDegisti(); };
+      bak(); w.addEventListener('statechange', bak);
+    };
+    const denetle = () => { sonDenetim = Date.now(); if (kayit) kayit.update().catch(() => { /* bağlantı yok: sonraki denetimde */ }); };
+    /* Kurulum (ilk ziyarette ≈ 7 MB) ilk ekranın dosyalarıyla yarışmasın: ekran dolunca başlar, en geç 10 sn sonra */
+    return Promise.race([Promise.resolve(ilkEkran).catch(() => { /* bölüm hatası ekranda */ }), new Promise(coz => setTimeout(coz, 10e3))])
+      .then(() => sw.register('./sw.js')).then(k => {
+        kayit = k;
+        k.addEventListener('updatefound', () => izle(k.installing));
+        izle(k.waiting); izle(k.installing);
+        denetle();
+        /* "Yenile"den önceki sayfanın önbelleği artık boşta: silinsin (yavaş cihazda sayfa geç gider: bir kez daha) */
+        [5e3, 20e3].forEach(ms => setTimeout(temizle, ms));
+        /* Günlerce açık kalan uygulama da yeni sürümü görsün: öne gelince, en çok saatte bir */
+        document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - sonDenetim > 3600e3) denetle(); });
+      }).catch(() => { /* çevrimdışı önbellek olmadan da çalışır */ });
   }
-  let surumBekliyor = false;
+  function temizle() { const c = navigator.serviceWorker && navigator.serviceWorker.controller; if (c) c.postMessage('temizle'); }
+  function yeniSurumeGec() {
+    if (!kayit || !kayit.waiting) { location.reload(); return; }   // başka bir sekme zaten geçirmiş
+    geciliyor = true;
+    kayit.waiting.postMessage('etkinles');
+    setTimeout(() => location.reload(), 15e3);   // işçi değişmezse de sayfa takılı kalmasın
+  }
+  /* Defter formunda kaydedilmemiş yazı (form açıkken başka sekmeye geçilmiş de olabilir) */
+  function yarimYazi() {
+    const f = document.getElementById('dfForm');
+    return !!f && !f.hidden && [...f.querySelectorAll('textarea, input:not([type="datetime-local"])')].some(a => a.value.trim() !== '');
+  }
   function surumDegisti(yenile) {
-    const yeniden = yenile || (() => location.reload());
-    if (yenilemeGuvenli()) { yeniden(); return; }
-    if (!document.getElementById('surumSerit')) {
-      const d = document.createElement('div');
-      d.id = 'surumSerit'; d.className = 'surum-serit'; d.setAttribute('role', 'status');
-      d.innerHTML = 'Urania güncellendi. <button type="button" class="dugme dolu">Yenile</button>';
-      d.querySelector('button').addEventListener('click', () => yeniden());
-      document.body.appendChild(d);
-    }
-    if (!surumBekliyor) {
-      surumBekliyor = true;
-      document.addEventListener('visibilitychange', () => { if (yenilemeGuvenli()) yeniden(); });
-    }
+    if (document.getElementById('surumSerit')) return;
+    const d = document.createElement('div');
+    d.id = 'surumSerit'; d.className = 'surum-serit'; d.setAttribute('role', 'status');
+    d.innerHTML = '<span>Urania güncellendi.</span><span class="surum-dugmeler"><button type="button" class="dugme" data-sonra>Sonra</button><button type="button" class="dugme dolu" data-yenile>Yenile</button></span>';
+    const dugme = d.querySelector('[data-yenile]');
+    let soruldu = false;
+    dugme.addEventListener('click', () => {
+      if (yarimYazi() && !soruldu) {
+        soruldu = true;
+        d.querySelector('span').textContent = 'Defter\'de kaydetmediğin bir yazı var. Yenilersen silinir.';
+        dugme.textContent = 'Yine de yenile';
+        return;
+      }
+      dugme.disabled = true; dugme.textContent = 'Yenileniyor…';
+      (yenile || yeniSurumeGec)();
+    });
+    d.querySelector('[data-sonra]').addEventListener('click', () => d.remove());
+    document.body.appendChild(d);
   }
 
   if (window.Tani) moduller.tani = window.Tani._modul;
@@ -493,7 +526,7 @@
 
   window.Urania = {
     modul(ad, tanim) { moduller[ad] = tanim; },
-    basla, _surumDegisti: surumDegisti, oku, nesneOku, diziOku, yaz, sil, anahtarlar, konum, konumYaz, VARSAYILAN_KONUM, konumuBul, konumDurum, otoAcik, otoAyarla, dilimTahmin, dilimAdi, veri, betikler, guvenliUrl, icsMetni, icsIndir, ek,
+    basla, _surumDegisti: surumDegisti, _isciKur: isciKur, oku, nesneOku, diziOku, yaz, sil, anahtarlar, konum, konumYaz, VARSAYILAN_KONUM, konumuBul, konumDurum, otoAcik, otoAyarla, dilimTahmin, dilimAdi, veri, betikler, guvenliUrl, icsMetni, icsIndir, ek,
     sayi, bilimsel, saat, gun, gunHafta, tamTarih, kadir, derece, kacGun, kacis
   };
 })();
