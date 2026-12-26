@@ -1,0 +1,102 @@
+[
+ {
+  "id": "2026-12-22-voyager-1-bilim-verisi",
+  "tarih": "2026-12-22",
+  "eklenme": "2026-12-26",
+  "tur": "gorev",
+  "baslik": "Voyager 1 bir aylık sessizliğin ardından yeniden bilim verisi gönderiyor",
+  "ozet": [
+   "NASA'nın 1977'de fırlatılan Voyager 1 aracı, bir aydan uzun bir aradan sonra yeniden bilim verisi gönderiyor. Görev ekibi 17 Aralık'ta araca bilim cihazlarının verisini yollamaya başlama komutunu gönderdi; bu verinin ilk parçası 19 Aralık'ta Dünya'ya ulaştı. Araç 14 Kasım'dan beri ne bilim ne de mühendislik verisi yolluyordu. Sorunun çözümünde 45 yıl önceki benzer bir arızanın kayıtları yol gösterdi.",
+   "Sorun 14 Kasım'da fark edildi. NASA'nın uzak araçlarla haberleşen anten ağı Derin Uzay Ağı'nın Avustralya'nın Canberra kentindeki anteni araca kilitlendi, ama yalnızca \"taşıyıcı sinyal\" aldı. Taşıyıcı sinyal, verileri normalde Dünya'ya taşıyan temel radyo dalgasıdır; bu kez üzerinde hiçbir bilgi yoktu. NASA'ya göre sinyalin gelmesi iyi bir işaretti: Aracı Dünya'ya dönük tutan yönelim bilgisayarı, anten ve verici çalışıyordu. Verinin yokluğu ise sorunun, araçtaki aygıtlardan gelen verileri toplayıp gönderime uygun biçime sokan bilgisayarda olduğunu düşündürüyordu. Bu bilgisayarın adı uçuş verisi alt sistemi.",
+   "Bu sessizlik, Voyager 1'in Dünya'dan bir ışık günü uzaklığa ulaştığı günlere denk geldi (Urania'daki 29 Ekim tarihli habere bakın). Işığın bir günde aldığı bu yol yaklaşık 25,9 milyar kilometre. Radyo dalgaları da bir tür ışık olduğundan, gönderilen her komut araca bir günde varıyor, yanıtı da bir gün sonra geliyor. Yani ekip her denemenin sonucunu ancak iki gün sonra görebiliyor; NASA bu yüzden arızayı çözmenin haftalar sürebileceğini baştan söylemişti.",
+   "8 Aralık'ta ilk adım atıldı: Araç, mühendislik verisi denen sağlık bilgilerini yeniden göndermeye başladı. CNN'in aktardığına göre bu veri aracın sıcaklığını, güç düzeyini ve bilgisayarlarının durumunu içeriyor. Ekip bunun için uçuş verisi alt sistemini yeniden başlattı ve \"durum vektörleri\" denen bir ayar listesini doğru değerlerine getirdi. Bu ayarların bozulması, veri gönderimini kesen hataya yol açmıştı. Ayarların neden bozulduğu ise hâlâ araştırılıyor.",
+   "Çözümün anahtarı aracın kendi geçmişindeydi. Voyager 1, taşıyıcı sinyal gönderip veri göndermemeyi daha önce iki kez yaşamıştı: 1981'de ve 2023'te. İkisinin nedeni farklıydı. Ekip 1981 ve 2023 olaylarının kayıtlarını karşılaştırdı; çözüme götüren 1981 kayıtları oldu, çünkü o zamanki kesintinin nedeni de yanlış ayarlanmış durum vektörleriydi. Görev müdürü Kareem Badaruddin CNN'e sorunun 1981'dekine çok benzediğini, eski belgelerin hem neyin yanlış olduğuna dair bir fikir hem de bir düzeltme yöntemi verdiğini söyledi. Mühendisler, aracın bilim işlemlerine güvenle dönebileceğinden emin olana kadar onu yalnızca mühendislik verisi gönderilen bir modda tuttu.",
+   "Bilim verisiyle birlikte araç, üç bilgisayarından ikisinin belleğinin tam dökümünü de gönderdi. Ekip bu dökümleri inceleyip iki sistemin sağlıklı olduğunu doğrulayacak; üçüncü bilgisayarın, yani komutları yürüten bilgisayarın dökümü de ardından gelecek. Küçük bir sorun kalıyor: Mühendisler, bu bilgisayarın saatinin uçuş verisi alt sisteminin saatiyle artık uyumlu olmadığını tahmin ediyor. Badaruddin, araca gönderilen bir zamanlama testinin saatin sıfırlanması gerekip gerekmediğini göstereceğini, aracın nereye bakacağını belirleyen kayıtlı komut dizisinin zamanlamasının da düzeltileceğini söylüyor. Her iki düzeltme 2027'nin ilk haftaları için planlandı.",
+   "NASA'ya göre saatler uyumsuz olsa da araç anteni Dünya'yla haberleşecek kadar doğru yöneltebiliyor. Ancak anten ayarları her biri birkaç hafta süren gruplar hâlinde yapıldığı için yönelimin tam olarak inceltilmesi birkaç ay alabilir.",
+   "Voyager 1 saatte yaklaşık 61.000 kilometre hızla yol alıyor. 2012'de Güneş'in parçacıklarla ve manyetik alanla çevresinde oluşturduğu, kozmik ışınları saptıran dev balonu (helyosfer) terk edip yıldızlararası uzaya giren ilk araç oldu; ikizi Voyager 2 aynı sınırı 2018'de geçti. Bu bölgeyi doğrudan ölçen başka araç olmadığı için her yeni veri paketi benzersiz."
+  ],
+  "neden_onemli": "Voyager 1 yıldızlararası uzayı yerinde ölçen iki araçtan biri; bilim verisinin yeniden akması, neredeyse 50 yaşındaki aracın bu eşsiz ölçümleri sürdürebileceğini gösteriyor.",
+  "kesinlik": "kesin",
+  "ilgili_dersler": [
+   "d23",
+   "d4"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "NASA Voyager blogu: NASA's Voyager 1 Returns Science Data to Earth Again",
+    "url": "https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/",
+    "tarih": "2026-12-22"
+   },
+   {
+    "ad": "NASA Voyager blogu: NASA's Voyager 1 Sending Data to Earth Again",
+    "url": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/",
+    "tarih": "2026-12-10"
+   },
+   {
+    "ad": "NASA Voyager blogu: Voyager 1 Engineers Analyze Data Issue, Ready to Confirm Light-day",
+    "url": "https://science.nasa.gov/blogs/voyager/2026/11/18/voyager-1-engineers-analyze-data-issue-ready-to-confirm-light-day/",
+    "tarih": "2026-11-18"
+   },
+   {
+    "ad": "CNN (Jacopo Prisco): Voyager 1 comes back to life thanks to a 45-year-old fix",
+    "url": "https://kesq.com/cnn-other/2026/12/23/voyager-1-comes-back-to-life-thanks-to-a-45-year-old-fix/",
+    "tarih": "2026-12-23"
+   }
+  ],
+  "gorsel": {
+   "dosya": "img/haber/2026-12-22-voyager-1-bilim-verisi.jpg",
+   "alt": "Mor ve turkuaz renkli yıldızlı bir arka plan önünde, büyük çanak anteni ve uzun kollarıyla siluet hâlinde Voyager uzay aracı.",
+   "aciklama": "Sanatçı çizimi: İkiz Voyager araçlarından biri derin uzayda. Büyük çanak, Dünya ile haberleşen anten. Arka plandaki renkli bulutlar gerçek bir gözlem değil, süsleme amaçlı.",
+   "kredi": "NASA/JPL-Caltech",
+   "lisans": "Kamu malı (NASA)",
+   "kaynak_url": "https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/"
+  }
+ },
+ {
+  "id": "2026-12-23-curiosity-en-uzun-gorev",
+  "tarih": "2026-12-23",
+  "eklenme": "2026-12-26",
+  "tur": "gorev",
+  "baslik": "Curiosity, Mars yüzeyinde en uzun süre çalışan görev oldu ve yeni bir özçekim yaptı",
+  "ozet": [
+   "NASA'nın Curiosity gezgini 23 Aralık 2026'da Mars yüzeyinde en uzun süre çalışan görev oldu. 2012'de Gale Krateri'ne inen araç o gün görevinin 5.112'nci Mars gününe ulaştı; bu, rekoru elinde tutan NASA'nın Opportunity gezgininin çalıştığı süreden bir gün fazla. Curiosity bu dönüm noktasını, beş yıldır ilk kez çektiği bir özçekimle (kendi portresiyle) karşıladı.",
+   "Mars'ta bir gün Dünya'dakinden biraz uzundur: 24 saat 39 dakika sürer. Gökbilimciler bu Mars gününe \"sol\" der ve görevlerin süresini sol olarak sayar. NASA'nın görev sayfasına göre Curiosity 26 Kasım 2011'de fırlatıldı ve 6 Ağustos 2012'de Mars'a indi. İnişinden iki yıl sonra, krater tabanından yaklaşık 5 kilometre yükselen Sharp Dağı'nın eteklerine tırmanmaya başladı. 26 Ağustos 2026'da tırmanışında 1 kilometre yüksekliğe ulaşarak bir rekor daha kırmıştı.",
+   "Yeni özçekim, \"Valle Grande\" (Büyük Vadi) adı verilen bir vadide çekildi. Fotoğrafta tozla kaplı gezginin arkasında \"Cordillera\" adlı bir tepe yükseliyor. Uzaktaki tozlu pusun içinden de Gale Krateri'nin kuzey kenarı seçiliyor. Curiosity bu noktada kısa süre önce bir kayaya delik açıp örnek aldı; bilim insanları burada, kristalleşmiş tortudan oluşmuş, pirinç tanesi büyüklüğünde pulcuklar gördü.",
+   "Bir gezginin özçekimi tek bir fotoğraf değil. Görüntüler, 2,5 metre uzunluğundaki robot kolun ucundaki yakın çekim kamerasıyla çekiliyor. NASA'nın benzetmesiyle kol bir özçekim çubuğu gibi çalışıyor, ama aracı farklı açılardan görebilmek için onlarca kez yer değiştirmesi gerekiyor. NASA'ya göre bu özçekimin ilk bölümü 11 Aralık'ta (5.101'inci sol) çekilen 57 kareden oluşuyor; her kare için kolun bir kez hareket etmesi gerekti. Kareler Dünya'da birleştirildi. 17 Aralık'ta (5.106'ncı sol) aracın direğindeki ana kamera, karenin üst kısmındaki manzarayı tamamlamak için ikinci bir dizi fotoğraf çekti. Renkler, sahnenin Dünya'daki ışık koşullarında insan gözüne nasıl görüneceğine göre ayarlandı.",
+   "Özçekimler bu kadar seyrek çünkü kol, hareketlerini fren düzenekleriyle denetliyor ve bu frenler aşınıyor. NASA'nın Jet İtki Laboratuvarı'ndaki (JPL) mühendisler son yıllarda frenleri korumak için kol hareketlerini çoğunlukla bilimsel çalışmalara ayırıyor. 2012'deki ilk Curiosity özçekiminin kol hareketlerini tasarlayan gezgin sürücüsü Joseph Carsten, bu kez yöntemi frenlere binen yükü sıradan bir bilim gününe yakın bir düzeye indirecek biçimde uyarladı.",
+   "Carsten, gezginin kendi portresinin çok etkileyici bir görüntü dizisi olduğunu ve bunu baştan beri izleyip şimdi de bir parçası olmanın kariyerinin doruk noktalarından biri olduğunu söylüyor. Ona göre Curiosity'nin hâlâ değerli bilim verisi toplaması, aracı yapan ve yöneten herkesin başarısı. (Alıntı NASA bülteninden özetlenerek çevrilmiştir.)",
+   "Curiosity'yi NASA adına JPL yapıp yönetiyor; yakın çekim kamerasını ve ana kamerayı ise San Diego'daki Malin Space Science Systems şirketi yaptı ve işletiyor. Gezginin ana sorusu, Mars'ın bir zamanlar mikrop denen tek hücreli canlılara uygun koşullara sahip olup olmadığı. Araç görevinin başlarında geçmişte yaşanabilir ortamlar bulunduğuna dair kimyasal ve mineral kanıtlar buldu ve Mars'ın canlılara ev sahipliği yapmış olabileceği döneme ait kaya kayıtlarını incelemeyi sürdürüyor."
+  ],
+  "neden_onemli": "Mars yüzeyinde 14 yılı aşan bir çalışma, tek bir aracın gezegenin bir zamanlar canlılara uygun olup olmadığını kaya katmanlarında uzun süre izleyebildiğini gösteriyor; aşınmayı azaltan yöntemler görevin daha da uzamasına yardım ediyor.",
+  "kesinlik": "kesin",
+  "ilgili_dersler": [
+   "d36",
+   "d23"
+  ],
+  "kaynaklar": [
+   {
+    "ad": "NASA/JPL: NASA's Curiosity Mars Rover Becomes Longest-Operating Surface Mission",
+    "url": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
+    "tarih": "2026-12-23"
+   },
+   {
+    "ad": "NASA: Mars Science Laboratory: Curiosity Rover (görev sayfası)",
+    "url": "https://science.nasa.gov/mission/msl-curiosity/",
+    "tarih": "2026-12-23"
+   },
+   {
+    "ad": "Popular Science (Andrew Paul): NASA's Curiosity rover sets Martian record",
+    "url": "https://www.popsci.com/science/nasa-curiosity-mars-rover-longest-mission/",
+    "tarih": "2026-12-23"
+   }
+  ],
+  "gorsel": {
+   "dosya": "img/haber/2026-12-23-curiosity-en-uzun-gorev.jpg",
+   "alt": "Tozlu, kahverengi Mars zemininde düz kaya plakaları arasında duran altı tekerlekli Curiosity gezgini; arkada alçak tepeler ve pembemsi, puslu gökyüzü.",
+   "aciklama": "Gerçek fotoğraf (birleştirilmiş): Curiosity'nin Valle Grande'deki özçekimi. Gezgin, robot kolunun ucundaki kamerayla 11 Aralık'ta çektiği 57 kareden oluşuyor; üstteki manzara 17 Aralık'ta direkteki ana kamerayla tamamlandı. Renkler, sahnenin Dünya'daki ışıkta göze nasıl görüneceğine göre ayarlandı.",
+   "kredi": "NASA/JPL-Caltech/MSSS",
+   "lisans": "Kamu malı (NASA)",
+   "kaynak_url": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/"
+  }
+ }
+]

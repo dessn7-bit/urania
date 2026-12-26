@@ -69,11 +69,13 @@ test('Makale denetimi (fixture): yayımlanmış makalelerin künyesi dolar; Bete
   const canli = JSON.parse(fs.readFileSync(path.join(kok, 'veri', 'haberler.json'), 'utf8'));
   /* Fixture 10 Kasım kaydı; sonradan Crossref'te gerçekten değişen künyeler canlı veride güncellendi, karşılaştırmadan çıkarılır:
      2026-12-05: Science basılı sayısı (cilt 394, s. 990–995, 26 Kasım) Crossref'e girdi, published-online alanı kaldırıldı.
-     2026-12-12: Teghaza 001 makalesinin basılı sayısı (cilt 394, s. 1232–1237, 10 Aralık) Crossref'e girdi, published-online alanı kaldırıldı. */
-  const SONRADAN_GUNCELLENEN = new Set(['2026-10-08-webb-en-uzak-frb', '2026-10-29-teghaza-001-mars-goktasi']);
+     2026-12-12: Teghaza 001 makalesinin basılı sayısı (cilt 394, s. 1232–1237, 10 Aralık) Crossref'e girdi, published-online alanı kaldırıldı.
+     2026-12-26: Unite süpernova makalesi PASA'da hakemli yayımlandı (cilt 43, e153, 22 Aralık); etiket "ön sonuç"/"aday" kalır. */
+  const SONRADAN_GUNCELLENEN = new Set(['2026-10-08-webb-en-uzak-frb', '2026-10-29-teghaza-001-mars-goktasi', '2026-09-04-supernova-unite-karanlik-enerji']);
   for (const h of veri.haberler.filter(x => x.makale && !SONRADAN_GUNCELLENEN.has(x.id))) expect(bul(canli, h.id), h.id).toMatchObject({ kesinlik: h.kesinlik, makale: h.makale });
   expect(bul(canli, '2026-10-08-webb-en-uzak-frb').makale).toMatchObject({ doi: '10.1126/science.adz2675', cilt: '394', sayfa: '990-995', hakemli: true });
   expect(bul(canli, '2026-10-29-teghaza-001-mars-goktasi').makale).toMatchObject({ doi: '10.1126/science.adz5646', cilt: '394', sayfa: '1232-1237', hakemli: true });
+  expect(bul(canli, '2026-09-04-supernova-unite-karanlik-enerji')).toMatchObject({ kesinlik: 'ön sonuç', kesinlik_neden: 'aday', makale: { doi: '10.1017/pasa.2026.10280', cilt: '43', sayfa: 'e153', hakemli: true } });
 });
 
 test('Yalnız hakem eksikliğinden "ön sonuç" (neden "hakem") olan ön baskı dergide yayımlanınca "kesin" olur ve görünür not eklenir; ikinci koşu değişmez', () => {

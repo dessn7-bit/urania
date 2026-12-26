@@ -4,7 +4,7 @@
    Sürümler karışmasın: yeni sürüm arkada kurulur ve BEKLER; açık sayfa eski sürümün önbelleğiyle çalışmayı sürdürür.
    Kullanıcı "Yenile"ye basınca (uygulama.js 'etkinles' iletisi) ya da bütün sayfalar kapanınca etkinleşir.
    Dosya eklenince ASSETS'e eklenmeli. ASSETS'teki bir dosya değişince: node araclar/surum.js (SURUM ve OZET). */
-const SURUM = 'urania-v61';
+const SURUM = 'urania-v62';
 const ASSETS = [
   './video/ay-evreleri.jpg', './video/ay-evreleri.vtt', './video/mars-geri.jpg', './video/mars-geri.vtt', './video/en-yakin-kis.jpg', './video/en-yakin-kis.vtt',
   './', './index.html', './stil.css', './manifest.json',
